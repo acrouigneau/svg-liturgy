@@ -1,0 +1,26 @@
+\version "2.20.0"
+\language "italiano"
+
+stemOff = \hide Staff.Stem
+stemOn  = \undo \stemOff
+
+\header {
+  %title = "Psaume 134 (lundi IV, laudes)"
+  %tagline = ##f
+  copyright = "Psalmodie du séminaire de Paris"
+}
+
+\score {
+  \new Staff \with { \remove "Time_signature_engraver" }
+  \relative
+  {
+    \key sol \major
+    \cadenzaOn
+    \stemOff sol'1 si \stemOn la4
+    \bar "|"
+    \stemOff sol1 mi \stemOn re8 mi sol4
+    \bar "||"
+    \stemOff sol1^\markup{+} \stemOn mi4
+    \bar "|."
+  }
+}

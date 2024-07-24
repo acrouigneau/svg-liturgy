@@ -1,0 +1,23 @@
+\version "2.20.0"
+\language "italiano"
+
+stemOff = \hide Staff.Stem
+stemOn  = \undo \stemOff
+
+\header {
+  %title = "Psaume 113 A"
+  %tagline = ##f
+  copyright = "Psalmodie du séminaire de Paris"
+}
+
+\score {
+  \new Staff \with { \remove "Time_signature_engraver" }
+  \relative
+  {
+    \key sol \major
+    \cadenzaOn
+    mi'1 la4 \bar "|"
+    la1 \stemUp si8 sol la4 \bar "||"
+    mi1^\markup{ +  } re4 \bar "|."
+  }
+}

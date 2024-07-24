@@ -1,0 +1,26 @@
+\version "2.20.0"
+\language "italiano"
+
+stemOff = \hide Staff.Stem
+stemOn  = \undo \stemOff
+
+\header {
+  %title = "Psaume 86"
+  %tagline = ##f
+  copyright = "3G"
+}
+
+\score {
+  \new Staff \with { \remove "Time_signature_engraver" }
+  \relative
+  {
+    \key sol \major
+    \cadenzaOn
+    \stemOff do''1 \stemOn si8 do la4
+    \bar "|"
+    \stemOff si1 sol \stemOn la4
+    \bar "||"
+    \stemOff do1^\markup{+} \stemOn la4
+    \bar "|."
+  }
+}

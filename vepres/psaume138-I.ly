@@ -1,0 +1,25 @@
+\version "2.20.0"
+\language "italiano"
+
+stemOff = \hide Staff.Stem
+stemOn  = \undo \stemOff
+
+\header {
+  %title = "Psaume 138 I"
+  %tagline = ##f
+  copyright = "F"
+}
+
+voltaOption =     \markup {\text {"(3)"}}
+
+\score {
+  \new Staff \with { \remove "Time_signature_engraver" }
+  \relative
+  {
+    \key sol \major
+    \cadenzaOn
+    si'1 la8 si do si4 \bar "|"
+    si1 sol8 mi la4 \bar "||"
+    si1^\markup{ + } la4 \bar "|."
+  }
+}

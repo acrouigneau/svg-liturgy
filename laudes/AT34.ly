@@ -1,0 +1,26 @@
+\version "2.20.0"
+\language "italiano"
+
+stemOff = \hide Staff.Stem
+stemOn  = \undo \stemOff
+
+\header {
+  %title = "Cantique de l'Ancien Testament 34"
+  %tagline = ##f
+  copyright = "P23"
+}
+
+\score {
+  \new Staff \with { \remove "Time_signature_engraver" }
+  \relative
+  {
+    \key sol \major
+    \cadenzaOn
+    \stemOff sol'1 \stemOn fad4
+    \bar "|"
+    \stemOff la1 sol1 \stemOn mi4
+    \bar "||"
+    \stemOff sol1^\markup{ + } \stemOn mi4
+    \bar "|."
+  }
+}

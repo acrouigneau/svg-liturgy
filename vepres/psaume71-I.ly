@@ -1,0 +1,23 @@
+\version "2.20.0"
+\language "italiano"
+
+stemOff = \hide Staff.Stem
+stemOn  = \undo \stemOff
+
+\header {
+  %title = "Psaume 71-I"
+  %tagline = ##f
+  copyright = "Psalmodie du séminaire de Paris"
+}
+
+\score {
+  \new Staff \with { \remove "Time_signature_engraver" }
+  \relative
+  {
+    \key sol \major
+    \cadenzaOn
+    re'1 mi4 \bar "|"
+    sol1 fad8 sol4\bar "||"
+    re1^\markup{ + } si4 \bar "|."
+  }
+}

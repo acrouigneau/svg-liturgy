@@ -1,0 +1,24 @@
+\version "2.20.0"
+\language "italiano"
+
+stemOff = \hide Staff.Stem
+stemOn  = \undo \stemOff
+
+\header {
+  %title = "Psaume 129"
+  %tagline = ##f
+  copyright = "Psalmodie du séminaire de Paris"
+}
+
+voltaOption = \markup \text { v. 5 }
+
+\score {
+  \new Staff \with { \remove "Time_signature_engraver" }
+  \relative
+  {
+    \key sol \major
+    \cadenzaOn
+    mi'1 fad8 sol fad4 \bar "|"
+    fad1 mi8 re mi4 \bar "|."
+  }
+}

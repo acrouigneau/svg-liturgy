@@ -1,0 +1,26 @@
+\version "2.20.0"
+\language "italiano"
+
+stemOff = \hide Staff.Stem
+stemOn  = \undo \stemOff
+
+\header {
+  %title = "Psaume 122"
+  %tagline = ##f
+  copyright = "Psalmodie du séminaire de Paris"
+}
+
+\score {
+  \new Staff \with { \remove "Time_signature_engraver" }
+  \relative
+  {
+    \key sib \major
+    \cadenzaOn
+    \stemOff sib'1 do1 \stemOn sib4
+    \bar "|"
+    \stemOff sib1 la1 \stemOn sol4
+    \bar "||"
+    \stemOff sib1^\markup{+} \stemOn sol4
+    \bar "|."
+  }
+}

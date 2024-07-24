@@ -1,0 +1,26 @@
+\version "2.20.0"
+\language "italiano"
+
+stemOff = \hide Staff.Stem
+stemOn  = \undo \stemOff
+
+\header {
+  %title = "Cantique de l'Ancien Testament 36"
+  %tagline = ##f
+  copyright = "8D(-1/2t)"
+}
+
+\score {
+  \new Staff \with { \remove "Time_signature_engraver" }
+  \relative
+  {
+    \key la \major
+    \cadenzaOn
+    \stemOff la'1 \stemOn si4
+    \bar "|"
+    \stemOff la1 fad \stemOn mi4
+    \bar "||"
+    \stemOff la1^\markup{+} \stemOn fad4
+    \bar "|."
+  }
+}

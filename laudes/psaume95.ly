@@ -1,0 +1,28 @@
+\version "2.20.0"
+\language "italiano"
+
+stemOff = \hide Staff.Stem
+stemOn  = \undo \stemOff
+
+\header {
+  %title = "Psaume 95"
+  %tagline = ##f
+  copyright = "I10"
+}
+
+voltaOption = \markup {1}
+
+\score {
+  \new Staff \with { \remove "Time_signature_engraver" }
+  \relative
+  {
+    \key sol \minor
+    \cadenzaOn
+    \stemOff sol'1 \stemOn la8 sib sol4
+    \bar "|"
+    \stemOff fa1 \stemOn re8 fa sol4
+    \bar "|"
+    \stemOff sol1^\markup{+} \stemOn fa4
+    \bar "|."
+  }
+}
