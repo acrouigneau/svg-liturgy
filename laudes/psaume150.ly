@@ -16,13 +16,13 @@ stemOn  = \undo \stemOff
   {
     \key fa \major
     \cadenzaOn
-    \stemOff la'1 \stemOn do4
+    \stemOff la'\breve \stemOn do4
     \bar "|"
-    \stemOff fa,1 sol1 \stemOn la4
+    \stemOff fa,\breve sol\breve \stemOn la4
     \bar "|"
-    \stemOff sib1 \stemOn la8 sol4
+    \stemOff sib\breve \stemOn la8 sol4
     \bar "|"
-    \stemOff sol1 fa1 \stemOn sol4
+    \stemOff sol\breve fa\breve \stemOn sol4
     \bar "|."
   }
 }

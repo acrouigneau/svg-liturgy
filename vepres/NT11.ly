@@ -13,9 +13,9 @@ Soprane   = \relative {
   re'8 sol la si si4 la sol \bar "|"
   mi4 sol8 la la2 \bar "|"
   do4 ( si) la sol8 mi \bar "|"
-  sol1 \bar "||"
-  re1 si8 re mi4\bar "|"
-  mi1 sol8 fad sol4\bar "||"
+  sol\breve \bar "||"
+  re\breve si8 re mi4\bar "|"
+  mi\breve sol8 fad sol4\bar "||"
   re1^\markup{ + } si4 \bar "|."
 }
 

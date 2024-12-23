@@ -16,17 +16,17 @@ stemOn  = \undo \stemOff
   {
     \key fa \major
     \cadenzaOn
-    \stemOff la'\breve^\markup{1} sol1 \stemOn fa4
+    \stemOff la'\breve ^\markup{1} sol\breve \stemOn fa4
     \bar "|"
-    \stemOff do'\breve^\markup{2} sib1 \stemOn la4
+    \stemOff do'\breve ^\markup{2} sib\breve \stemOn la4
     \bar "|"
-    \stemOff re\breve^\markup{(3)} do1 \stemOn sib4
+    \stemOff re\breve ^\markup{(3)} do\breve \stemOn sib4
     \bar "|"
-    \stemOff do\breve^\markup{(4)} sib1 \stemOn la4
+    \stemOff do\breve ^\markup{(4)} sib\breve \stemOn la4
     \bar "|"
-    \stemOff re,\breve^\markup{5} mi1 \stemOn fa4
+    \stemOff re,\breve ^\markup{5} mi\breve \stemOn fa4
     \bar "|"
-    \stemOff do'\breve^\markup{6} sib1 \stemOn la4
+    \stemOff do'\breve ^\markup{6} sib\breve \stemOn la4
     \bar "|."
   }
 }

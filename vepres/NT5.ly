@@ -19,8 +19,8 @@ Soprane   = \relative {
   do4. do4 do8 \bar "|"
   do4. ( si4.) do2. \bar "||"
   % Ton de la psalmodie
-  sol1 fa8 sol lab4 \bar "|"
-  lab1 sol8 fa sol4 \bar"||"
+  sol\breve fa8 sol lab4 \bar "|"
+  lab\breve sol8 fa sol4 \bar"||"
   sol1^\markup{ + } fa4 \bar "|."
 }
 

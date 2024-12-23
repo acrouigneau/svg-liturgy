@@ -22,7 +22,7 @@ Refrain =
       la4 la8 la si la \bar "|"
       sol8 sol sol \bar "|" }
       \alternative {
-        \volta 1 { mi8 sol la la4. }
+        \volta \breve { mi8 sol la la4. }
         \volta 2 { mi8 sol fad sol2. \bar "||"}
       }
     }
@@ -30,7 +30,7 @@ Refrain =
   \new Lyrics \lyricsto "Sop" {
     \repeat volta 2 { Qu'il soit bé- ni le Dieu et Pè- re de Jé- sus Christ no- tre }
     \alternative {
-      \volta 1 { Maître et Sei- gneur }
+      \volta \breve { Maître et Sei- gneur }
       \volta 2 { Maître et Sei- gneur }
     }
   }

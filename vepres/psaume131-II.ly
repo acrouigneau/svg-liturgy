@@ -5,7 +5,7 @@ stemOff = \hide Staff.Stem
 stemOn  = \undo \stemOff
 
 \header {
-  %title = "Psaume 131 I"
+  %title = "Psaume 13\breve I"
   %tagline = ##f
   copyright = "Psalmodie du séminaire de Paris"
 }
@@ -16,13 +16,13 @@ stemOn  = \undo \stemOff
   {
     \key fa \major
     \cadenzaOn
-    \stemOff fa'1 la1 \stemOn sol4
+    \stemOff fa'\breve la\breve \stemOn sol4
     \bar "|"
-    \stemOff sol1 sib1 \stemOn la4
+    \stemOff sol\breve sib\breve \stemOn la4
     \bar "|"
-    \stemOff la1 re1 \stemOn do4
+    \stemOff la\breve re\breve \stemOn do4
     \bar "|"
-    \stemOff la1 sol1 \stemOn fa4
+    \stemOff la\breve sol\breve \stemOn fa4
     \bar "|."
   }
 }

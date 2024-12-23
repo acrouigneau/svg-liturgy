@@ -18,8 +18,8 @@ voltaOption =     \markup {\text {"(3)"}}
   {
     \key sol \major
     \cadenzaOn
-    si'1 la8 si do si4 \bar "|"
-    si1 sol8 mi la4 \bar "||"
+    si'\breve la8 si do si4 \bar "|"
+    si\breve sol8 mi la4 \bar "||"
     si1^\markup{ + } la4 \bar "|."
   }
 }

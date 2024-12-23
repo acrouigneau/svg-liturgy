@@ -19,19 +19,19 @@ voltaOption = \markup \text {(4), (5)}
     \key mib \major
     \cadenzaOn
     \repeat volta 2{
-    \stemOff sib'1 do \stemOn sib4
+    \stemOff sib'\breve do \stemOn sib4
     \bar "|"
-    \stemOff mib,1 sib' \stemOn lab8 sol4
+    \stemOff mib,\breve sib' \stemOn lab8 sol4
     }
-    \stemOff do,1 re1 \stemOn mib4
+    \stemOff do,\breve re\breve \stemOn mib4
     \bar "|"
     \set Score.repeatCommands = #(list(list 'volta voltaOption))
-    \stemOff mib1 fa \stemOn sol4
+    \stemOff mib\breve fa \stemOn sol4
     \bar "|"
-    \stemOff lab1 \stemOn sol8 fa4
+    \stemOff lab\breve \stemOn sol8 fa4
     \set Score.repeatCommands = #'((volta #f))
     \bar "|"
-    \stemOff sib1 lab \stemOn sol4
+    \stemOff sib\breve lab \stemOn sol4
     \bar "|."
   }
 }

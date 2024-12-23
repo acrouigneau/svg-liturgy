@@ -16,8 +16,8 @@ stemOn  = \undo \stemOff
   {
     \key re \major
     \cadenzaOn
-    re'1 fad la4 \bar "|"
-    la1 si la4 \bar "|"
-    la1 sol la8 fad4 \bar "|."
+    re'\breve fad la4 \bar "|"
+    la\breve si la4 \bar "|"
+    la\breve sol la8 fad4 \bar "|."
   }
 }

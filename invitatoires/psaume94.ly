@@ -16,17 +16,17 @@ stemOn  = \undo \stemOff
   {
     \key re \major
     \cadenzaOn
-    \stemOff re'1^\markup { 1 } fad1 \stemOn la4
+    \stemOff re'1^\markup { \breve } fad\breve \stemOn la4
     \bar "|"
-    \stemOff la1^\markup { 2 } si1 \stemOn la4
+    \stemOff la1^\markup { 2 } si\breve \stemOn la4
     \bar "|"
-    \stemOff la4^\markup { 3 } fad1 sold1 \stemOn fad4
+    \stemOff la4^\markup { 3 } fad\breve sold\breve \stemOn fad4
     \bar "|"
-    \stemOff fad4^\markup { 4 } mi fad1 \stemOn re4
+    \stemOff fad4^\markup { 4 } mi fad\breve \stemOn re4
     \bar "|"
-    \stemOff si4^\markup { (5) } re mi1 \stemOn re4
+    \stemOff si4^\markup { (5) } re mi\breve \stemOn re4
     \bar "|"
-    \stemOff re4^\markup { (6) } sol mi1 \stemOn re4
+    \stemOff re4^\markup { (6) } sol mi\breve \stemOn re4
     \bar "|."
   }
 }

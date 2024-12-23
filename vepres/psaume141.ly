@@ -16,8 +16,8 @@ stemOn  = \undo \stemOff
   {
     \key sol \major
     \cadenzaOn
-    do''1 si8 do la4 \bar "|"
-    si1 sol la4 \bar "||"
+    do''\breve si8 do la4 \bar "|"
+    si\breve sol la4 \bar "||"
     do1^\markup{ + } la4 \bar "|."
   }
 }

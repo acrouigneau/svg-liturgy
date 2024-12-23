@@ -18,9 +18,9 @@ voltaOption = \markup {1}
   {
     \key sol \minor
     \cadenzaOn
-    \stemOff sol'1 \stemOn la8 sib sol4
+    \stemOff sol'\breve \stemOn la8 sib sol4
     \bar "|"
-    \stemOff fa1 \stemOn re8 fa sol4
+    \stemOff fa\breve \stemOn re8 fa sol4
     \bar "|"
     \stemOff sol1^\markup{+} \stemOn fa4
     \bar "|."

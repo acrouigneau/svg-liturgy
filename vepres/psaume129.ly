@@ -18,7 +18,7 @@ voltaOption = \markup \text { v. 5 }
   {
     \key sol \major
     \cadenzaOn
-    mi'1 fad8 sol fad4 \bar "|"
-    fad1 mi8 re mi4 \bar "|."
+    mi'\breve fad8 sol fad4 \bar "|"
+    fad\breve mi8 re mi4 \bar "|."
   }
 }

@@ -27,9 +27,9 @@ stemOn  = \undo \stemOff
     re2.
 
     \bar "||"
-    \stemOff la'1 sib \stemOn la4
+    \stemOff la'\breve sib \stemOn la4
     \bar "|"
-    \stemOff la1 fa \stemOn sol4
+    \stemOff la\breve fa \stemOn sol4
     \bar "|."
   }
   \addlyrics{

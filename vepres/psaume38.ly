@@ -16,9 +16,9 @@ stemOn  = \undo \stemOff
   {
     \key sol \major
     \cadenzaOn
-    \stemOff si'1 \stemOn la8 sol4
+    \stemOff si'\breve \stemOn la8 sol4
     \bar "|"
-    \stemOff la1 mi1 \stemOn sol4
+    \stemOff la\breve mi\breve \stemOn sol4
     \bar "||"
     \stemOff si1^\markup{ + } \stemOn la4
     \bar "|."

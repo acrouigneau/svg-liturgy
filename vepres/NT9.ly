@@ -17,11 +17,11 @@ Soprane   = \relative {
   sol2  \bar "|"
   fad4 fad8 sol \bar "|"
   mi4 re\bar "|"
-  mi1 \bar "|."
-  mi1 fad8 sol4 \bar "|"
-  la1 si8 do8 si4 \bar "|"
-  do1 re8 do si4 \bar "|"
-  la1 si8 do si4 \bar "|."
+  mi\breve \bar "|."
+  mi\breve fad8 sol4 \bar "|"
+  la\breve si8 do8 si4 \bar "|"
+  do\breve re8 do si4 \bar "|"
+  la\breve si8 do si4 \bar "|."
 }
 
 Refrain =
