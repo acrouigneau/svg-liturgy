@@ -6,8 +6,8 @@ stemOn  = \undo \stemOff
 
 \header {
   %title = "Psaume 117"
-  %tagline = ##f
-  copyright = "I36"
+  tagline = ##f
+  %copyright = "I36"
 }
 
 voltaOption = \markup {}

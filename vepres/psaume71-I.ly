@@ -6,8 +6,8 @@ stemOn  = \undo \stemOff
 
 \header {
   %title = "Psaume 71-I"
-  %tagline = ##f
-  copyright = "Psalmodie du séminaire de Paris"
+  tagline = ##f
+  %copyright = "Psalmodie du séminaire de Paris"
 }
 
 \score {

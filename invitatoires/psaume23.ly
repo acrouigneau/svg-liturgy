@@ -6,8 +6,8 @@ stemOn  = \undo \stemOff
 
 \header {
   %title = "Psaume 23"
-  %tagline = ##f
-  copyright = "I36"
+  tagline = ##f
+  %copyright = "I36"
 }
 
 \score {
@@ -16,11 +16,9 @@ stemOn  = \undo \stemOff
   {
     \key sol \major
     \cadenzaOn
-    \stemOff si'1
-    \stemOn sol8 ~ si8
-    la4
+    \stemOff si'1 sol8 si8 \stemOn la4
     \bar "|"
-    \stemOff si\breve \stemOn sol8 mi8 la4
+    \stemOff si\breve sol8 mi8 \stemOn la4
     \bar "||"
     \stemOff si\breve ^\markup{ + } \stemOn la4
     \bar "|."

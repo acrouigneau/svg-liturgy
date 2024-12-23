@@ -3,8 +3,8 @@
 
 \header {
   %title = "Cantique du Nouveau Testament 6"
-  %tagline = ##f
-  copyright = "CLH 186"
+  tagline = ##f
+  %copyright = "CLH 186"
 }
 
 armure = { \key do \minor }

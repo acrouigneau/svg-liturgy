@@ -3,8 +3,8 @@
 
 \header {
   %title = "Cantique du Nouveau Testament 8"
-  %tagline = ##f
-  copyright = "Psalmodie du séminaire de Paris"
+  tagline = ##f
+  %copyright = "Psalmodie du séminaire de Paris"
 }
 
 armureTreble = {\clef "treble" \key la \minor \cadenzaOn}

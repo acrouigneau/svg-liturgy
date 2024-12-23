@@ -3,8 +3,8 @@
 
 \header {
   %title = "Cantique du Nouveau Testament 12"
-  %tagline = ##f
-  copyright = "CLH 175"
+  tagline = ##f
+  %copyright = "CLH 175"
 }
 
 armure = { \key sol \minor \cadenzaOn  }

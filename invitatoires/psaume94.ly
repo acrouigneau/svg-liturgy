@@ -6,8 +6,8 @@ stemOn  = \undo \stemOff
 
 \header {
   %title = "Psaume 94"
-  %tagline = ##f
-  copyright = "Psalmodie du séminaire de Paris"
+  tagline = ##f
+  %copyright = "Psalmodie du séminaire de Paris"
 }
 
 \score {
@@ -16,7 +16,7 @@ stemOn  = \undo \stemOff
   {
     \key re \major
     \cadenzaOn
-    \stemOff re'\breve ^\markup { \breve } fad\breve \stemOn la4
+    \stemOff re'\breve ^\markup { 1 } fad\breve \stemOn la4
     \bar "|"
     \stemOff la\breve ^\markup { 2 } si\breve \stemOn la4
     \bar "|"

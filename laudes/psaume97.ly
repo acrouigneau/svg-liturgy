@@ -6,8 +6,8 @@ stemOn  = \undo \stemOff
 
 \header {
   %title = "Psaume 97"
-  %tagline = ##f
-  copyright = "XC"
+  tagline = ##f
+  %copyright = "XC"
 }
 
 \score {
