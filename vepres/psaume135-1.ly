@@ -20,17 +20,17 @@ voltaOption =     \markup {\text {"(2)"}}
     \cadenzaOn
     \stemOff la'\breve \stemOn sold4  fad4
     \bar "|"
-    \stemOff si1^\markup{TOUS} la\breve \stemOn sold4
+    \stemOff si\breve ^\markup{TOUS} la\breve \stemOn sold4
     \bar "|"
     \set Score.repeatCommands = #(list(list 'volta voltaOption))
     \stemOff la\breve \stemOn fad8 la si4
     \bar "|"
-    \stemOff dod1^\markup{TOUS} la\breve \stemOn si4
+    \stemOff dod\breve ^\markup{TOUS} la\breve \stemOn si4
     \set Score.repeatCommands = #'((volta #f))
     \bar "|"
     \stemOff sold\breve la\breve \stemOn fad8 mi re4
     \bar "|"
-    \stemOff re1^\markup{TOUS} fad\breve \stemOn mi4
+    \stemOff re\breve ^\markup{TOUS} fad\breve \stemOn mi4
     \bar "|."
   }
 }

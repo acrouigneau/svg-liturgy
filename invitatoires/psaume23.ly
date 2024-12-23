@@ -22,7 +22,7 @@ stemOn  = \undo \stemOff
     \bar "|"
     \stemOff si\breve \stemOn sol8 mi8 la4
     \bar "||"
-    \stemOff si1^\markup{ + } \stemOn la4
+    \stemOff si\breve ^\markup{ + } \stemOn la4
     \bar "|."
   }
 }

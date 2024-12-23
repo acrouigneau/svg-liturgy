@@ -18,6 +18,6 @@ stemOn  = \undo \stemOff
     \cadenzaOn
     do''\breve si8 do la4 \bar "|"
     si\breve sol la4 \bar "||"
-    do1^\markup{ + } la4 \bar "|."
+    do\breve ^\markup{ + } la4 \bar "|."
   }
 }

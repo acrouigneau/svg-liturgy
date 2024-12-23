@@ -16,7 +16,7 @@ Soprane   = \relative {
   sol\breve \bar "||"
   re\breve si8 re mi4\bar "|"
   mi\breve sol8 fad sol4\bar "||"
-  re1^\markup{ + } si4 \bar "|."
+  re\breve ^\markup{ + } si4 \bar "|."
 }
 
 Refrain =

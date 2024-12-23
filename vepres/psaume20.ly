@@ -18,6 +18,6 @@ stemOn  = \undo \stemOff
     \cadenzaOn
     la'\breve sol8 la si4 \bar "|"
     la\breve si8 sol mi4 \bar "||"
-    la1^\markup{ + } sol4 \bar "|."
+    la\breve ^\markup{ + } sol4 \bar "|."
   }
 }

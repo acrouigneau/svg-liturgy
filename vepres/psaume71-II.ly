@@ -18,6 +18,6 @@ stemOn  = \undo \stemOff
     \cadenzaOn
     re'\breve mi4 \bar "|"
     sol\breve fad8 sol4\bar "||"
-    re1^\markup{ + } si4 \bar "|."
+    re\breve ^\markup{ + } si4 \bar "|."
   }
 }

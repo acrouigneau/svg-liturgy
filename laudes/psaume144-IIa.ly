@@ -22,7 +22,7 @@ voltaOption = \markup \text {}
     \bar "|"
     \stemOff la\breve \stemOn sol8 fad sol4
     \bar "|"
-    \stemOff si1^\markup{+} \stemOn la4
+    \stemOff si\breve ^\markup{+} \stemOn la4
     \bar "|."
   }
 }

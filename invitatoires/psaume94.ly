@@ -16,9 +16,9 @@ stemOn  = \undo \stemOff
   {
     \key re \major
     \cadenzaOn
-    \stemOff re'1^\markup { \breve } fad\breve \stemOn la4
+    \stemOff re'\breve ^\markup { \breve } fad\breve \stemOn la4
     \bar "|"
-    \stemOff la1^\markup { 2 } si\breve \stemOn la4
+    \stemOff la\breve ^\markup { 2 } si\breve \stemOn la4
     \bar "|"
     \stemOff la4^\markup { 3 } fad\breve sold\breve \stemOn fad4
     \bar "|"

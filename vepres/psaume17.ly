@@ -20,7 +20,7 @@ stemOn  = \undo \stemOff
     \bar "|"
     fa\breve sol\breve la4
     \bar "||"
-    la1^\markup{+} sol4
+    la\breve ^\markup{+} sol4
     \bar "|."
   }
 }

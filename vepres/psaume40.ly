@@ -19,6 +19,6 @@ stemOn  = \undo \stemOff
     \stemOff la'\breve do\breve \stemOn si4
     \bar "|"
     \stemOff la\breve sol\breve \stemOn mi4 \bar "||"
-    la1^\markup{ + } sol4 \bar "|."
+    la\breve ^\markup{ + } sol4 \bar "|."
   }
 }

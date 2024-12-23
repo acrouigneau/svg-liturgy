@@ -17,7 +17,7 @@ Soprane   = \relative {
   sol4. \bar "||"
   lab\breve sib8 lab sol4 \bar "|"
   fa\breve fa8 lab sol4 \bar "||"
-  lab1^\markup{ + } fa4 \bar "|."
+  lab\breve ^\markup{ + } fa4 \bar "|."
 }
 
 Refrain =

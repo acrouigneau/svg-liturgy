@@ -21,7 +21,7 @@ Soprane   = \relative {
   % Ton de la psalmodie
   sol\breve fa8 sol lab4 \bar "|"
   lab\breve sol8 fa sol4 \bar"||"
-  sol1^\markup{ + } fa4 \bar "|."
+  sol\breve ^\markup{ + } fa4 \bar "|."
 }
 
 Refrain =

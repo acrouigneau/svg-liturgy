@@ -18,7 +18,7 @@ stemOn  = \undo \stemOff
     \cadenzaOn
     la'\breve sib8 sol la4 \bar "|"
     la\breve sol8 fa sol4 \bar "||"
-    \stemOff sol1^\markup{ + } \stemOn mi4
+    \stemOff sol\breve ^\markup{ + } \stemOn mi4
     \bar "|."
   }
 }

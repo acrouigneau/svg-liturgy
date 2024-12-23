@@ -17,7 +17,7 @@ Soprane = \relative {
   la4. ( la4) \bar "||"
   fa\breve mi8 fa8 sol4 \bar "|"
   sol\breve la8 sol fa4\bar "|"
-  fa1^\markup{ + } mi4 \bar "|."
+  fa\breve ^\markup{ + } mi4 \bar "|."
 }
 
 
