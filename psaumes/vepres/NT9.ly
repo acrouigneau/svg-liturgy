@@ -1,4 +1,5 @@
-\version "2.20.0"
+\version "2.24.3"
+\include "../paramGen.ily"
 \language "italiano"
 
 \header {
@@ -7,32 +8,41 @@
   %copyright = "CLH 183"
 }
 
-armure = { \key sol \major }
+timeLine = {
+  \global
+  \key sol \major
+  \partial 4*2
+}
 
 Soprane   = \relative {
-  si'4 la8 si \bar "|"
-  do4 si8 la \bar "|"
-  si4. mi,8 \bar "|"
-  la4 la8 si \bar "|"
-  sol2  \bar "|"
-  fad4 fad8 sol \bar "|"
-  mi4 re\bar "|"
-  mi\breve \bar "|."
+  si'4 la8 si
+  do4 si8 la
+  si4. mi,8
+  la4 la8 si
+  sol2
+  fad4 fad8 sol
+  mi4 re
+  mi1 \bar "|." \break
+  \cadenzaOn
   mi\breve fad8 sol4 \bar "|"
-  la\breve si8 do8 si4 \bar "|"
-  do\breve re8 do si4 \bar "|"
-  la\breve si8 do si4 \bar "|."
+  la\breve si8[ do8] si4 \bar "|"
+  do\breve re8[ do] si4 \bar "|"
+  la\breve si8[ do] si4 \bar "|."
 }
 
 Refrain =
-\lyricmode { Gloire à l'A- gneau im- mo- lé por- tant nos pé- chés. Gloire à l'A- gneau de Dieu. }
+\lyricmode {
+  Gloi -- re~à l’A -- gneau im -- mo -- lé por -- tant nos pé -- chés.
+  Gloi -- re~à l’A -- gneau de Dieu.
+}
 
 \score {
   \new ChoirStaff <<
-  \new Staff <<
-  \armure \cadenzaOn
-  \new Voice = "Sop"  { \voiceOne  \Soprane }
-  \new Lyrics \lyricsto "Sop" { \Refrain   }
+    \new Staff <<
+      \timeLine
+      \new Voice = "Sop"  { \voiceOne  \Soprane }
+      \new Lyrics \lyricsto "Sop" { \Refrain   }
+    >>
   >>
-  >>
+  \layout { ragged-last = ##t}
 }

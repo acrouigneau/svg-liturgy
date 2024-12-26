@@ -1,4 +1,5 @@
-\version "2.20.0"
+\version "2.24.3"
+\include "../paramGen.ily"
 \language "italiano"
 
 \header {
@@ -7,33 +8,55 @@
   %copyright = "Psalmodie du séminaire de Paris"
 }
 
-armureTreble = {\clef "treble" \key la \minor \cadenzaOn}
-armureBass = {\clef "bass" \key la \minor \cadenzaOn}
+timeLine = {
+  \global
+  \clef "treble"
+  \key la \minor
+  \cadenzaOn
+}
 
-Soprane = \relative { la'4 la la la sol sol fa2     mi  mi4  mi   mi mi mi2 mi\fermata    \bar "|." }
-Alto    = \relative { mi'4 mi mi mi mi  mi  do2     sol sol4 sol  la la la2 sold\fermata  \bar "|." }
+Soprane = \relative {
+  \timeLine
+  la'4 la la la sol sol fa2
+  mi \breathe mi4  mi   mi mi mi2 mi\fermata \bar "|."
+}
+Alto = \relative {
+  \timeLine
+  mi'4 mi mi mi mi  mi  do2
+  sol sol4 sol  la la la2 sold
+}
 
-Tenor   = \relative { do'4  do do do si  si  la( si) do2 do4  do   do do si2 si\fermata    \bar "|." }
-Basse   = \relative { la,4 la la la mi' mi  fa2     do  do4  do  la la mi'2 mi\fermata    \bar "|." }
+Tenor = \relative {
+  \timeLine
+  \clef bass
+  do'4  do do do si  si  la( si) do2 \breathe do4  do
+  do do si2 si
+}
+Basse   = \relative {
+  \timeLine \clef bass
+  la,4 la la la mi' mi  fa2
+  do  do4  do  la la mi'2 mi\fermata
+}
 
-Refrain =
-\lyricmode { C'est par tes souf- fran- ces, Sei- gneur, que nous som- mes sau- vés. }
+refrainWords =
+\lyricmode {
+  \GlobalLyrics
+  C’est par tes souf -- fran -- ces, Sei -- gneur, que nous som -- mes sau -- vés.
+}
 
 \score {
   \new ChoirStaff
   <<
-  \new Staff \with {\remove "Time_signature_engraver"}
+    \new Staff \with {\remove "Time_signature_engraver"}
     <<
-  \armureTreble
-  \new Voice = "Soprano"  { \voiceOne  \Soprane }
-  \new Voice = "Alto" { \voiceTwo \Alto }
-  \new Lyrics \lyricsto "Soprano" { \Refrain   }
+      \new Voice = "Soprano"  { \voiceOne  \Soprane }
+      \new Voice = "Alto" { \voiceTwo \Alto }
+      \new Lyrics \lyricsto "Soprano" { \refrainWords   }
     >>
-  \new Staff \with {\remove "Time_signature_engraver"}
+    \new Staff \with {\remove "Time_signature_engraver"}
     <<
-  \armureBass
-  \new Voice = "Tenor"  { \voiceThree  \Tenor }
-  \new Voice = "Basse" { \voiceFour \Basse }
+      \new Voice = "Tenor"  { \voiceThree  \Tenor }
+      \new Voice = "Basse" { \voiceFour \Basse }
     >>
   >>
 }

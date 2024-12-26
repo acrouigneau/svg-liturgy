@@ -1,4 +1,5 @@
-\version "2.20.0"
+\version "2.24.3"
+\include "../paramGen.ily"
 \language "italiano"
 
 \header {
@@ -7,32 +8,43 @@
   %copyright = "CLH 173"
 }
 
-armure = { \key do \minor  \time 3/4}
+timeLine = {
+  \global
+  \key do \minor
+  \time 6/8
+  \partial 8*3
+}
 
-Soprane   = \relative {
-  do'8 re \bar "|"
-  mib4. ( mib8) mib fa8 \bar "|"
-  fa4. ( fa8) fa sol \bar "|"
-  lab4. ( lab8) sol fa \bar "|"
-  sol4. ( sol8) sol sib \bar "|"
-  \stemDown
-  do4. do4 do8 \bar "|"
-  do4. ( si4.) do2. \bar "||"
+sopMusic = \relative {
+  si'8\rest do,8 re
+  mib4.~mib8 mib fa8
+  fa4.~fa8 fa sol
+  lab4.~lab8 sol fa
+  sol4.~ sol8 \breathe sol sib
+  do4. do4 do8
+  do4. ( si4.) do2. \bar "|." \break
+
   % Ton de la psalmodie
-  sol\breve fa8 sol lab4 \bar "|"
-  lab\breve sol8 fa sol4 \bar"||"
+  \cadenzaOn
+  sol\breve fa8[ sol] lab4 \bar "|"
+  lab\breve sol8[ fa] sol4 \bar"||"
   sol\breve ^\markup{ + } fa4 \bar "|."
 }
 
-Refrain =
-\lyricmode { Jé- sus Christ est Sei- gneur, à la gloi- re du Père à la gloi- re du Pè- re }
+refrainWords =
+\lyricmode {
+  \GlobalLyrics
+  Jé -- sus -- Christ est Sei -- gneur, à la gloi -- re du Père,
+  à la gloi -- re du Pè __ re.
+}
 
 \score {
   \new ChoirStaff <<
-  \new Staff <<
-  \armure \cadenzaOn
-  \new Voice = "Soprano"  { \voiceOne  \Soprane }
-  \new Lyrics \lyricsto "Soprano" { \Refrain   }
+    \new Staff <<
+      \timeLine
+      \new Voice = "Soprano"  { \voiceOne \sopMusic }
+      \new Lyrics \lyricsto "Soprano" { \refrainWords   }
+    >>
   >>
-  >>
+  \layout { ragged-last = ##t }
 }

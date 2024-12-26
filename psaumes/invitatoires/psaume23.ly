@@ -1,8 +1,6 @@
-\version "2.20.0"
+\version "2.24.3"
+\include "../paramGen.ily"
 \language "italiano"
-
-stemOff = \hide Staff.Stem
-stemOn  = \undo \stemOff
 
 \header {
   %title = "Psaume 23"
@@ -14,13 +12,14 @@ stemOn  = \undo \stemOff
   \new Staff \with { \remove "Time_signature_engraver" }
   \relative
   {
+    \global
     \key sol \major
     \cadenzaOn
-    \stemOff si'1 sol8 si8 \stemOn la4
+    si'1 sol8[ si8] la4
     \bar "|"
-    \stemOff si\breve sol8 mi8 \stemOn la4
+    si\breve sol8[ mi8] la4
     \bar "||"
-    \stemOff si\breve ^\markup{ + } \stemOn la4
+    si\breve ^\markup{ + } la4
     \bar "|."
   }
 }

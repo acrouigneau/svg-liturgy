@@ -1,4 +1,5 @@
-\version "2.20.0"
+\version "2.24.3"
+\include "../paramGen.ily"
 \language "italiano"
 
 \header {
@@ -7,9 +8,6 @@
   %copyright = "Psalmodie du séminaire de Paris"
 }
 
-Refrain =
-\lyricmode { Qu’il soit bé -- ni le Dieu et Pè -- re de Jé -- sus Christ no -- tre Maître et Sei -- gneur }
-
 \score {
 
   \new ChoirStaff <<
@@ -17,24 +15,26 @@ Refrain =
       \time 6/8
       \key sol \major
       \new Voice = "Sop"  {
+        \global
         \relative {
           \repeat volta 2 {
-            re'8 sol la \bar "|"
-            si4. si8 do si \bar "|"
-            la4 la8 la si la \bar "|"
-            sol8 sol sol \bar "|"
+            re'8 sol la
+            si4. si8 do si
+            la4 la8 la si la
+            sol8 sol sol
           }
           \alternative {
             \volta 1 { mi8 sol la la4. }
-            \volta 2 { mi8 sol fad sol4. \bar "||"}
+            \volta 2 { mi8 sol fad sol4. \bar "|."}
           }
         }
       }
       \new Lyrics \lyricsto "Sop" {
+        \GlobalLyrics
         \repeat volta 2 { Qu’il soit bé -- ni le Dieu et Pè -- re de Jé -- sus Christ no -- tre }
         \alternative {
-          \volta 1 { Maître et Sei -- gneur }
-          \volta 2 { Maître et Sei -- gneur }
+          \volta 1 { Maî -- tre~et Sei -- gneur }
+          \volta 2 { Maî -- tre~et Sei -- gneur }
         }
       }
     >>

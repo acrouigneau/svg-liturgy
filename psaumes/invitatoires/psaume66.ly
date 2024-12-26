@@ -1,4 +1,5 @@
-\version "2.20.0"
+\version "2.24.3"
+\include "../paramGen.ily"
 \language "italiano"
 
 stemOff = \hide Staff.Stem
@@ -14,15 +15,16 @@ stemOn  = \undo \stemOff
   \new Staff \with { \remove "Time_signature_engraver" }
   \relative
   {
+    \global
     \key sol \major
     \cadenzaOn
-    \stemOff re'\breve sol \stemOn si4
+    re'\breve sol  si4
     \bar "|"
-    \stemOff si\breve la \stemOn sol4
+    si\breve la  sol4
     \bar "|"
-    \stemOff sol\breve fad\breve \stemOn mi4
+    sol\breve fad\breve  mi4
     \bar "|"
-    \stemOff mi\breve sol \stemOn la4
+    mi\breve sol  la4
     \bar "|."
   }
 }
