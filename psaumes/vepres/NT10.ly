@@ -20,9 +20,12 @@ Soprane = \relative {
   fa4 fa8 sol mi sol
   la4. ( la4) \bar "||" \break
   \cadenzaOn
-  fa\breve mi8 fa8 sol4 \bar "|"
-  sol\breve la8 sol fa4\bar "|"
-  fa\breve _"+" mi4 \bar "|."
+  \stemOff fa\breve mi8[ fa8] sol4
+  \bar "|"
+  \stemOff sol\breve la8[ sol8] fa4
+  \bar "|"
+  \stemOff fa\breve \flexe mi4
+  \bar "|."
 }
 
 

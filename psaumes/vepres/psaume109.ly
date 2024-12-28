@@ -26,6 +26,6 @@
     \cadenzaOn \stemUp
     \stemOff sib'\breve do\breve \stemOn sib4 \bar "|"
     \stemOff sib\breve sol\breve \stemOn \stemDown sib8 do \stemUp sib4 \bar "||"
-    sib\breve _"+" sol4 \bar "|."
+    sib\breve \flexe sol4 \bar "|."
   } >>
 }

@@ -26,6 +26,6 @@
     \cadenzaOn
     \stemOff la'\breve do\breve \stemOn la4 \bar "|"
     la\breve sol fa8 sol la4 \bar "||"
-    la\breve _"+" sol4 \bar "|."
+    la\breve \flexe sol4 \bar "|."
   } >>
 }

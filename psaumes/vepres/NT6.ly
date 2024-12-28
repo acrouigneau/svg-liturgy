@@ -19,11 +19,15 @@ Soprane   = \relative {
   sib4. lab8 sol fa
   sol4.~ sol8 sol lab
   fa4. reb8 fa lab
-  sol4. \bar "|." \break
+  sol4.
+  \bar "|." \break
   \cadenzaOn
-  lab\breve sib8[ lab] sol4 \bar "|"
-  fa\breve fa8[ lab] sol4 \bar "||"
-  lab\breve _"+" fa4 \bar "|."
+  \stemOff lab\breve sib8[ lab] sol4
+  \bar "|"
+  \stemOff fa\breve fa8[ lab] sol4
+  \bar "||"
+  \stemOff lab\breve \flexe fa4
+  \bar "|."
 }
 
 Refrain =

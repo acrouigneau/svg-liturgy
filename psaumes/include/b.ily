@@ -17,7 +17,7 @@
       \bar "|"
       \stemOff lab\breve \stemOn sol8[ fa] sol4
       \bar "||"
-      \stemOff sol\breve _"+" \stemOn fa4
+      \stemOff sol\breve \flexe \stemOn fa4
       \bar "|."
     }
   >>

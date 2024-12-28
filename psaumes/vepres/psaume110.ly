@@ -26,6 +26,6 @@
     \cadenzaOn
     \stemOff fa'\breve sol\breve \stemOn \stemDown la8 sib \stemUp la4 \bar "|"
     \stemOff la\breve fa\breve \stemOn mi8 re4 \bar "||"
-    fa\breve _"+" re4 \bar "|."
+    fa\breve \flexe re4 \bar "|."
   } >>
 }

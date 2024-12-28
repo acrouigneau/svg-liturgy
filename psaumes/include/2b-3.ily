@@ -17,7 +17,7 @@
       \bar "|"
       \stemOff sol\breve sol fad8[ re] mi4
       \bar "||"
-      \stemOff sol\breve _"+" mi4
+      \stemOff sol\breve \flexe mi4
       \bar "|."
     }
   >>

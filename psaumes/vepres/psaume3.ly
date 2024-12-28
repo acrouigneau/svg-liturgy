@@ -28,7 +28,7 @@
     \bar "|"
     \stemOff la\breve fa\breve \stemOn re4
     \bar "||"
-    \stemOff la'\breve _"+" \stemOn sol4
+    \stemOff la'\breve \flexe \stemOn sol4
     \bar "|."
   } >>
 }

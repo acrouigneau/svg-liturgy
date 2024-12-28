@@ -26,6 +26,6 @@
     \cadenzaOn
     la'\breve sol8 fa4 \bar "|"
     fa\breve sol\breve la4 \bar "||"
-    la\breve _"+" sol4 \bar "|."
+    la\breve \flexe sol4 \bar "|."
   } >>
 }

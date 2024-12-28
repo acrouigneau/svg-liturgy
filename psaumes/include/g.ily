@@ -18,7 +18,7 @@
         \bar "|"
         \stemOff do\breve sib\breve la8 sol4
         \bar "||"
-        \stemOff re\breve _"+" do4
+        \stemOff re\breve \flexe do4
         \bar "|."
       }
     }

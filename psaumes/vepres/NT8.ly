@@ -17,8 +17,8 @@ timeLine = {
 
 Soprane = \relative {
   \timeLine
-  la'4 la la la sol sol fa2
-  mi \breathe mi4  mi   mi mi mi2 mi\fermata \bar "|."
+  \stemOff la'4 la la la sol sol fa2  mi \breathe mi4  mi mi mi mi2 mi\fermata
+  \bar "|."
 }
 Alto = \relative {
   \timeLine

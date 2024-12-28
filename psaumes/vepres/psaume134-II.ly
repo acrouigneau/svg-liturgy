@@ -28,7 +28,7 @@
     \bar "|"
     sol\breve mi re8 mi sol4
     \bar "||"
-    sol\breve _"+" mi4
+    sol\breve \flexe mi4
     \bar "|."
   } >>
 }

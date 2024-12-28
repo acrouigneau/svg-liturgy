@@ -13,9 +13,11 @@ timeline = {
   \key sol \minor
 }
 
-Soprane   = \relative {
-  sol'8 sol8 \bar "|"
-  re'4 re8 re re4. re8 \bar "|"
+Soprane  = \relative {
+  \stemOff sol'8 sol8
+  \bar "|"
+  \stemOff re'4 re8 re re4. re8
+  \bar "|"
   do do sib do re2 \bar "|"
   la4 sib do la la \bar "|"
   sib do la2 \bar "|."

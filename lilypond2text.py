@@ -5,6 +5,7 @@
 # usage: ./lilypond2text.py psalmody.ly
 
 import sys
+import os
 import re
 
 pnote = re.compile(r"^([a-z]+)([',]*)(\d?)")
@@ -57,63 +58,74 @@ octaveValues = {
 with open(sys.argv[1], 'r') as f:
     rawLilypond = f.readlines()
 
-for line in rawLilypond:
-    if line.strip() == '}':
-        record = False;
+#####ajout de la partie d'inclusion du ton de psaume
 
-    if record:
-        # The lilypond file should be formated to have notes between a pair of braces
-        # Example:
-        #   [...]
-        #   \relative
-        #   {
-        #     \key sib \major
-        #     \cadenzaOn
-        #     \stemOff sol'\breve sib1 \stemOn la4
-        #     \bar "|"
-        #     \stemOff sol\breve fa1 \stemOn re4
-        #     \bar "||"
-        #     \stemOff sol\breve^\markup{ + } \stemOn fa4
-        #     \bar "|."
-        #   }
-        #   [...]
+def replace_include_with_content(rawLilypond):
+    # Si rawLilypond est une liste, la convertir en une seule chaîne de caractères
+    if isinstance(rawLilypond, list):
+        rawLilypond = ''.join(rawLilypond)
 
-        # Skip flex
-        f = pflex.findall(line)
-        if f:
-            continue
-        
-        # Remove markup
-        line = pmarkup.sub("", line)
-        l = line.strip().split(" ")
+    # Trouver tous les motifs \include "nomduFichier"
+    includes = re.findall(r'\\include\s+"([^"]+)"', rawLilypond)
 
-        # Assert: only lines starting with "\stemOff" contain notes
-        if l[0] == "\stemOff":
-            lineOfNotes = []
+    # Remplacer chaque \include par le contenu du fichier correspondant
+    for include in includes:
+        # Construire le chemin du fichier en ajoutant deux sous-répertoires
 
-            for idx, n in enumerate(l):
-                m = pnote.match(n)
+        include_path = os.path.join('psaumes', include.replace('../', ''))
+        absolute_path = os.path.abspath(include_path)
+        try:
+            with open(include_path, 'r', encoding='utf-8') as include_file:
+                include_content = include_file.read()
+            rawLilypond = rawLilypond.replace(f'\\include "{include}"', include_content)
+        except FileNotFoundError:
+            print(f"Fichier non trouvé: {include_path}")
+    return rawLilypond
+#####fin de l'ajout
 
-                if m:
+#recherche de toutes les lignes commençant par \stemOff
+pattern = re.compile(r'^\s*\\stemOff.*', re.MULTILINE)
+
+matches = pattern.findall(replace_include_with_content(rawLilypond))
+
+#isole et traite chaque ligne trouvée
+for line in matches:
+    # Remove flex
+    line = line.replace(r'\flexe', '')
+    # Remove markup
+    line = re.sub(r'\\markup\{.*?\}', '', line)
+    # Remove fermata
+    line = line.replace(r'\fermata', '')
+    # suppression des crochets
+    line = line.replace(r'[', '')
+    line = line.replace(r']', '')
+    
+    
+    #découpage de la ligne en "mots"
+    lineElements = line.strip().split(" ")
+    
+    lineOfNotes = []
+
+    for idx, n in enumerate(lineElements):
+        m = pnote.match(n)
+
+        if m:
                     # Use english notation
-                    note = englishNotes[m.group(1)]
+            note = englishNotes[m.group(1)]
                     # Assert: relative notation used in the lilypond file
                     # But octave have to be explicit in raw text
-                    octave += int((noteValues[lastNote] - noteValues[m.group(1)])/6) + octaveValues.get(m.group(2), 0)
+            octave += int((noteValues[lastNote] - noteValues[m.group(1)])/6) + octaveValues.get(m.group(2), 0)
                     # All notes have the same duration but black notes
                     # The duraction of the last note should not be altered
-                    duration = "-" if m.group(3) == "4" and idx != len(l) - 1 else ""
+            duration = "-" if m.group(3) == "4" and idx != len(lineElements) - 1 else ""
 
-                    lineOfNotes.append("{}{}{}".format(note, octave, duration))
+            lineOfNotes.append("{}{}{}".format(note, octave, duration))
 
-                    lastNote = m.group(1)
+            lastNote = m.group(1)
         
-            if lineOfNotes:
+        if lineOfNotes:
                 # Concatenate notes from this line
-                psalmodie.append(" ".join(lineOfNotes))
-    
-    if line.strip() == '{':
-        record = True;
+            psalmodie.append(" ".join(lineOfNotes))
 
 # Measures are separated with a "/"
 print(" ".join(psalmodie))

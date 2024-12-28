@@ -26,6 +26,6 @@
     \cadenzaOn
     si'\breve la8 do4 \bar "|"
     si\breve sol si8 la4 \bar "||"
-    si\breve _"+" la4 \bar "|."
+    si\breve \flexe la4 \bar "|."
   } >>
 }

@@ -24,10 +24,14 @@ Soprane   = \relative {
   mi4 re
   mi1 \bar "|." \break
   \cadenzaOn
-  mi\breve fad8 sol4 \bar "|"
-  la\breve si8[ do8] si4 \bar "|"
-  do\breve re8[ do] si4 \bar "|"
-  la\breve si8[ do] si4 \bar "|."
+  \stemOff mi\breve fad8 sol4
+  \bar "|"
+  \stemOff la\breve si8[ do8] si4
+  \bar "|"
+  \stemOff do\breve re8[ do8] si4
+  \bar "|"
+  \stemOff la\breve si8[ do8] si4
+  \bar "|."
 }
 
 Refrain =

@@ -18,9 +18,12 @@ Soprane   = \relative {
   mi4 sol8 la la2
   do4 ( si) la sol8 mi
   sol1 \bar "|." \break \cadenzaOn
-  re\breve si8[ re] mi4\bar "|"
-  mi\breve sol8[ fad] sol4\bar "||"
-  re\breve _"+" si4 \bar "|."
+  \stemOff re\breve si8[ re8] mi4
+  \bar "|"
+  \stemOff mi\breve sol8[ fad8] sol4
+  \bar "||"
+  \stemOff re\breve \flexe si4
+  \bar "|."
 }
 
 refrainWords =

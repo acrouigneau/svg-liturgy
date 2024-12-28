@@ -26,6 +26,6 @@
     \cadenzaOn
     re'\breve mi4 \bar "|"
     sol\breve fad8 sol4\bar "||"
-    re\breve _"+" si4 \bar "|."
+    re\breve \flexe si4 \bar "|."
   } >>
 }

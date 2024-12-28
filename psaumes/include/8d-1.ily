@@ -17,7 +17,7 @@
       \bar "|"
       \stemOff la\breve fad \stemOn mi4
       \bar "||"
-      \stemOff la\breve _"+" \stemOn fad4
+      \stemOff la\breve \flexe \stemOn fad4
       \bar "|."
     }
   >>

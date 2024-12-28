@@ -17,7 +17,7 @@
       \bar "|"
       \stemOff la\breve fa re4
       \bar "||"
-      \stemOff la'\breve _"+" sol4
+      \stemOff la'\breve \flexe sol4
       \bar "|."
     }
   >>
