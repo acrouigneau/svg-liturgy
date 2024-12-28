@@ -1,7 +1,7 @@
-# Liturgie des heures − psaumes
-Psalmodie du séminaire de Paris pour les psaumes de la liturgie des heures.
+# Liturgie des heures − psaumes et cantiques du séminaire de l'Emmanuel
+Psalmodie de la maison Notre-Dame de l'Emmanuel pour les psaumes de la liturgie des heures.
 
-Ce projet à pour but d'afficher dans l'[application du Père Philoux](https://play.google.com/store/apps/details?id=eu.philoux.lh) la psalmodie des psaumes tels qu'ils sont chantés au séminaire de Paris.
+Ce projet à pour but d'afficher dans l'[application du Père Philoux](https://play.google.com/store/apps/details?id=eu.philoux.lh) la psalmodie des psaumes tels qu'ils sont chantés dans la maison Notre-Dame de l'Emmanuel.
 
 ## Usage
 
@@ -12,7 +12,7 @@ La conversion des partitions en fichiers .svg se fait de la façon suivante :
 - Pour un seul psaume : `make psaume94`
 - Pour tous les psaumes : `make all`
 
-Pour les intégrer dans l'application `Liturgie`, copier le contenu de `build` dans le dossier `psaumes/psalmodie/seminaire-Paris` de l'application.
+Pour les intégrer dans l'application `Liturgie`, copier le contenu de `build` dans le dossier `psaumes/psalmodie/emmanuel` de l'application.
 
 ## Notation de la psalmodie
 
