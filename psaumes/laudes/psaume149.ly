@@ -2,8 +2,7 @@
 \include "../paramGen.ily"
 \language "italiano"
 
-stemOff = \hide Staff.Stem
-stemOn  = \undo \stemOff
+
 
 \header {
   %title = "Psaume 149"
@@ -12,9 +11,17 @@ stemOn  = \undo \stemOff
 }
 
 \score {
-  \new Staff \with { \remove "Time_signature_engraver" }
-  \relative
-  {
+<<
+    \new ChordNames \chords {
+      \GlobalChords
+     
+    }
+    \new Staff \with {
+      \remove "Time_signature_engraver"
+      \override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #1.3 instrumentName = \markup {  \box "" }
+    }
+    \relative
+    { \global
     \key fa \major
     \cadenzaOn
     \stemOff la'\breve ^\markup{1} sol\breve \stemOn fa4
@@ -29,5 +36,5 @@ stemOn  = \undo \stemOff
     \bar "|"
     \stemOff do'\breve ^\markup{6} sib\breve \stemOn la4
     \bar "|."
-  }
+  } >>
 }

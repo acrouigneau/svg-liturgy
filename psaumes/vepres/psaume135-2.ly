@@ -2,8 +2,7 @@
 \include "../paramGen.ily"
 \language "italiano"
 
-stemOff = \hide Staff.Stem
-stemOn  = \undo \stemOff
+
 
 \header {
   %title = "Psaume 135-2"
@@ -14,9 +13,17 @@ stemOn  = \undo \stemOff
 voltaOption = \markup {\text {"(2)"}}
 
 \score {
-  \new Staff \with { \remove "Time_signature_engraver" }
-  \relative
-  {
+<<
+    \new ChordNames \chords {
+      \GlobalChords
+     
+    }
+    \new Staff \with {
+      \remove "Time_signature_engraver"
+      \override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #1.3 instrumentName = \markup {  \box "" }
+    }
+    \relative
+    { \global
     \key sib \major
     \cadenzaOn
     re'8^\markup{1} re re\breve fa re4 \bar "|"
@@ -27,5 +34,5 @@ voltaOption = \markup {\text {"(2)"}}
     \set Score.repeatCommands = #'((volta #f)) \bar "|"
     la8 la sib\breve do sib8 do re4 \bar "|"
     re8 re do4 sib la8 sol la4 sol2 \bar "|."
-  }
+  } >>
 }

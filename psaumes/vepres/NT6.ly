@@ -23,7 +23,7 @@ Soprane   = \relative {
   \cadenzaOn
   lab\breve sib8[ lab] sol4 \bar "|"
   fa\breve fa8[ lab] sol4 \bar "||"
-  lab\breve ^\markup{ + } fa4 \bar "|."
+  lab\breve _"+" fa4 \bar "|."
 }
 
 Refrain =

@@ -1,5 +1,5 @@
 #(set-global-staff-size 19)
-#(ly:set-option 'point-and-click #t)
+#(ly:set-option 'point-and-click #f)
 \include "./paperConfig.ily"
 
 global = {
@@ -52,7 +52,7 @@ leftbrace = \markup {
   \lookup "brace80"
 }
 
-stemOff = \hide Staff.Stem
+stemOff = {}
 stemOn  = \undo \stemOff
 
 deuxCroches = {

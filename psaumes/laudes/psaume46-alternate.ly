@@ -2,8 +2,7 @@
 \include "../paramGen.ily"
 \language "italiano"
 
-stemOff = \hide Staff.Stem
-stemOn  = \undo \stemOff
+
 
 \header {
   %title = "Psaume 46 alternatif"
@@ -14,9 +13,17 @@ stemOn  = \undo \stemOff
 voltaOption = \markup \text {(4), (5)}
 
 \score {
-  \new Staff \with { \remove "Time_signature_engraver" }
-  \relative
-  {
+<<
+    \new ChordNames \chords {
+      \GlobalChords
+     
+    }
+    \new Staff \with {
+      \remove "Time_signature_engraver"
+      \override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #1.3 instrumentName = \markup {  \box "" }
+    }
+    \relative
+    { \global
     \key mib \major
     \cadenzaOn
     \repeat volta 2{
@@ -34,5 +41,5 @@ voltaOption = \markup \text {(4), (5)}
     \bar "|"
     \stemOff sib\breve lab \stemOn sol4
     \bar "|."
-  }
+  } >>
 }

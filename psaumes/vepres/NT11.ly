@@ -20,7 +20,7 @@ Soprane   = \relative {
   sol1 \bar "|." \break \cadenzaOn
   re\breve si8[ re] mi4\bar "|"
   mi\breve sol8[ fad] sol4\bar "||"
-  re\breve ^\markup{ + } si4 \bar "|."
+  re\breve _"+" si4 \bar "|."
 }
 
 refrainWords =

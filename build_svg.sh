@@ -20,6 +20,9 @@ mv "${psalm}_psalmodie.cropped.svg" "${psalm}_psalmodie.svg"
 
 # Add psalmody in svg metadata
 metadata="<metadata>\n<description id='psalmodie'>${psalmodie}</description>\n</metadata>\n</svg>"
-
-sed -i '$ d' "${psalm}_psalmodie.svg"
-echo $metadata >> "${psalm}_psalmodie.svg"
+#sed -i '$ d' "${psalm}_psalmodie.svg"
+#echo $metadata >> "${psalm}_psalmodie.svg"
+sed -i '' 's|</svg>|'"$metadata"'|g' "${psalm}_psalmodie.svg"
+#echo "suppression 6 derniers caractères"
+#echo $metadata >> "${psalm}_psalmodie.svg"
+#echo "ajout des metadonnes"

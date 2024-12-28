@@ -22,7 +22,7 @@ Soprane = \relative {
   \cadenzaOn
   fa\breve mi8 fa8 sol4 \bar "|"
   sol\breve la8 sol fa4\bar "|"
-  fa\breve ^\markup{ + } mi4 \bar "|."
+  fa\breve _"+" mi4 \bar "|."
 }
 
 

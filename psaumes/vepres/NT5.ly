@@ -28,7 +28,7 @@ sopMusic = \relative {
   \cadenzaOn
   sol\breve fa8[ sol] lab4 \bar "|"
   lab\breve sol8[ fa] sol4 \bar"||"
-  sol\breve ^\markup{ + } fa4 \bar "|."
+  sol\breve _"+" fa4 \bar "|."
 }
 
 refrainWords =

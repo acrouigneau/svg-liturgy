@@ -2,28 +2,10 @@
 \include "../paramGen.ily"
 \language "italiano"
 
-stemOff = \hide Staff.Stem
-stemOn  = \undo \stemOff
-
 \header {
   %title = "Psaume 148"
   tagline = ##f
   %copyright = "Q3"
 }
 
-\score {
-  \new Staff \with { \remove "Time_signature_engraver" }
-  \relative
-  {
-    \key fa \major
-    \cadenzaOn
-    \stemOff la'\breve \stemOn do4
-    \bar "|"
-    \stemOff fa,\breve sol \stemOn la4
-    \bar "|"
-    \stemOff sib\breve \stemOn la8 sol4
-    \bar "|"
-    \stemOff sol\breve fa \stemOn sol4
-    \bar "|."
-  }
-}
+\include "../include/q3.ily"

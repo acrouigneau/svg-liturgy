@@ -116,4 +116,4 @@ for line in rawLilypond:
         record = True;
 
 # Measures are separated with a "/"
-print("/".join(psalmodie))
+print(" ".join(psalmodie))

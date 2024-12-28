@@ -2,8 +2,7 @@
 \include "../paramGen.ily"
 \language "italiano"
 
-stemOff = \hide Staff.Stem
-stemOn  = \undo \stemOff
+
 
 \header {
   %title = "Psaume 20"
@@ -11,14 +10,4 @@ stemOn  = \undo \stemOff
   %copyright = "4C"
 }
 
-\score {
-  \new Staff \with { \remove "Time_signature_engraver" }
-  \relative
-  {
-    \key do \major
-    \cadenzaOn
-    la'\breve sol8 la si4 \bar "|"
-    la\breve si8 sol mi4 \bar "||"
-    la\breve ^\markup{ + } sol4 \bar "|."
-  }
-}
+\include "../include/4c.ily"
