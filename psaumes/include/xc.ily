@@ -17,7 +17,7 @@
       \bar "|"
       \stemOff la\breve re, \stemOn mi8 fad4
       \bar "||"
-      \stemOff la\breve ^\markup{+} \stemOn fad4
+      \stemOff la\breve \flexe \stemOn fad4
       \bar "|."
     }
   >>

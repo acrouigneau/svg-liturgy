@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="96.24mm" height="16.92mm" viewBox="0.0000 -3.0515 57.6480 10.1374">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="96.24mm" height="16.78mm" viewBox="0.0000 -4.0244 57.6480 10.0542">
 <style type="text/css">
 <![CDATA[
 tspan { white-space: pre; }
@@ -37,12 +37,12 @@ tspan { white-space: pre; }
 <g transform="translate(45.2097, 2.4798)">
 <rect x="0.0000" y="-2.0000" width="0.1966" height="4.0000" ry="0.0000" fill="currentColor"/>
 </g>
-<g transform="translate(8.6400, -0.5400)">
+<g transform="translate(8.6400, -1.5446)">
 <text font-family="Linux Biolinum" font-size="2.0294" text-anchor="start" fill="currentColor">
 <tspan>Sol</tspan>
 </text>
 </g>
-<g transform="translate(11.7918, -0.5400)">
+<g transform="translate(11.7918, -1.5446)">
 <text font-family="Linux Biolinum" font-size="2.0294" text-anchor="start" fill="currentColor">
 <tspan>m</tspan>
 </text>
@@ -66,12 +66,12 @@ c-13 0 -23 11 -23 25z" fill="currentColor"/>
 <path transform="scale(0.0040, -0.0040)" d="M27 41l-1 -66v-11c0 -22 1 -44 4 -66c45 38 93 80 93 139c0 33 -14 67 -43 67c-31 0 -52 -30 -53 -63zM-15 -138l-12 595c8 5 18 8 27 8s19 -3 27 -8l-7 -345c25 21 58 34 91 34c52 0 89 -48 89 -102c0 -80 -86 -117 -147 -169c-15 -13 -24 -38 -45 -38
 c-13 0 -23 11 -23 25z" fill="currentColor"/>
 </g>
-<g transform="translate(15.1199, -0.5400)">
+<g transform="translate(15.1199, -1.5446)">
 <text font-family="Linux Biolinum" font-size="2.0294" text-anchor="start" fill="currentColor">
 <tspan>Ré</tspan>
 </text>
 </g>
-<g transform="translate(17.8763, -0.5400)">
+<g transform="translate(17.8763, -1.5446)">
 <text font-family="Linux Biolinum" font-size="2.0294" text-anchor="start" fill="currentColor">
 <tspan>m</tspan>
 </text>
@@ -81,12 +81,12 @@ c-13 0 -23 11 -23 25z" fill="currentColor"/>
 s-20 9 -20 20v137c-17 -56 -106 -113 -242 -113c-3 0 -209 2 -242 113v-137c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-137c17 56 106 113 242 113zM209 112c-45 0 -69 -34 -69 -88c0 -102 90 -136 135 -136s68 34 68 88
 c0 102 -89 136 -134 136z" fill="currentColor"/>
 </g>
-<g transform="translate(21.5997, -0.5400)">
+<g transform="translate(21.5997, -1.5446)">
 <text font-family="Linux Biolinum" font-size="2.0294" text-anchor="start" fill="currentColor">
 <tspan>Mi</tspan>
 </text>
 </g>
-<g transform="translate(24.6242, -1.5400)">
+<g transform="translate(24.6242, -2.5446)">
 <path transform="scale(0.0033, -0.0033)" d="M31 37l-2 -62v-11c0 -22 2 -43 5 -64c43 38 89 80 89 137c0 32 -14 65 -42 65c-31 0 -49 -32 -50 -65zM-30 450c9 5 20 8 30 8s21 -3 30 -8l-8 -340c25 24 59 38 94 38c50 0 84 -50 84 -104c0 -78 -83 -117 -141 -169c-17 -15 -25 -44 -49 -44c-15 0 -26 13 -26 29z" fill="currentColor"/>
 </g>
 <g transform="translate(21.5997, 3.4798)">
@@ -95,12 +95,12 @@ c0 102 -89 136 -134 136z" fill="currentColor"/>
 <g transform="translate(22.8367, 2.4798)">
 <rect x="-0.0672" y="-2.5000" width="0.1345" height="3.3139" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(26.4815, -0.5400)">
+<g transform="translate(26.4815, -1.5446)">
 <text font-family="Linux Biolinum" font-size="2.0294" text-anchor="start" fill="currentColor">
 <tspan>Do</tspan>
 </text>
 </g>
-<g transform="translate(29.5255, -0.5400)">
+<g transform="translate(29.5255, -1.5446)">
 <text font-family="Linux Biolinum" font-size="2.0294" text-anchor="start" fill="currentColor">
 <tspan>m</tspan>
 </text>
@@ -110,12 +110,12 @@ c0 102 -89 136 -134 136z" fill="currentColor"/>
 s-20 9 -20 20v137c-17 -56 -106 -113 -242 -113c-3 0 -209 2 -242 113v-137c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-137c17 56 106 113 242 113zM209 112c-45 0 -69 -34 -69 -88c0 -102 90 -136 135 -136s68 34 68 88
 c0 102 -89 136 -134 136z" fill="currentColor"/>
 </g>
-<g transform="translate(32.9614, -0.5400)">
+<g transform="translate(32.9614, -1.5446)">
 <text font-family="Linux Biolinum" font-size="2.0294" text-anchor="start" fill="currentColor">
 <tspan>Fa</tspan>
 </text>
 </g>
-<g transform="translate(35.1381, -1.4623)">
+<g transform="translate(35.1381, -2.4670)">
 <text font-family="Linux Biolinum" font-size="1.4349" text-anchor="start" fill="currentColor">
 <tspan>4</tspan>
 </text>
@@ -134,7 +134,7 @@ c0 102 -89 136 -134 136z" fill="currentColor"/>
 <g transform="translate(40.7454, -0.4781)">
 <path transform="scale(0.0040, -0.0040)" d="M0 0v-250h-16v250h16zM0 0c0 -197 207 -336 207 -533c0 -71 -15 -141 -41 -207c-5 -8 -13 -12 -20 -12c-13 0 -26 11 -23 27c26 61 42 126 42 192c0 103 -94 208 -165 283v250z" fill="currentColor"/>
 </g>
-<g transform="translate(42.0064, -0.5400)">
+<g transform="translate(42.0064, -1.5446)">
 <text font-family="Linux Biolinum" font-size="2.0294" text-anchor="start" fill="currentColor">
 <tspan>Sol</tspan>
 </text>
@@ -145,12 +145,12 @@ c0 102 -89 136 -134 136z" fill="currentColor"/>
 <g transform="translate(43.2434, 2.4798)">
 <rect x="-0.0672" y="-2.5000" width="0.1345" height="3.3139" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(46.8596, -0.5400)">
+<g transform="translate(46.8596, -1.5446)">
 <text font-family="Linux Biolinum" font-size="2.0294" text-anchor="start" fill="currentColor">
 <tspan>Sol</tspan>
 </text>
 </g>
-<g transform="translate(50.0114, -0.5400)">
+<g transform="translate(50.0114, -1.5446)">
 <text font-family="Linux Biolinum" font-size="2.0294" text-anchor="start" fill="currentColor">
 <tspan>m</tspan>
 </text>
@@ -160,8 +160,8 @@ c0 102 -89 136 -134 136z" fill="currentColor"/>
 s-20 9 -20 20v137c-17 -56 -106 -113 -242 -113c-3 0 -209 2 -242 113v-137c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-137c17 56 106 113 242 113zM209 112c-45 0 -69 -34 -69 -88c0 -102 90 -136 135 -136s68 34 68 88
 c0 102 -89 136 -134 136z" fill="currentColor"/>
 </g>
-<g transform="translate(46.8596, 7.1761)">
-<text font-family="Linux Libertine" font-size="2.2001" text-anchor="start" fill="currentColor">
+<g transform="translate(46.8596, -0.0719)">
+<text font-family="Linux Libertine" font-weight="bold" font-size="2.2001" text-anchor="start" fill="currentColor">
 <tspan>+</tspan>
 </text>
 </g>
@@ -182,12 +182,12 @@ c0 102 -89 136 -134 136z" fill="currentColor"/>
 <tspan>G</tspan>
 </text>
 </g>
-<g transform="translate(53.3395, -0.5400)">
+<g transform="translate(53.3395, -1.5446)">
 <text font-family="Linux Biolinum" font-size="2.0294" text-anchor="start" fill="currentColor">
 <tspan>Sol</tspan>
 </text>
 </g>
-<g transform="translate(56.0912, -1.4623)">
+<g transform="translate(56.0912, -2.4670)">
 <text font-family="Linux Biolinum" font-size="1.4349" text-anchor="start" fill="currentColor">
 <tspan>4</tspan>
 </text>
@@ -199,6 +199,6 @@ c0 102 -89 136 -134 136z" fill="currentColor"/>
 <rect x="-0.0672" y="-0.5000" width="0.1345" height="3.3139" ry="0.0421" fill="currentColor"/>
 </g>
 <metadata>
-<description id='psalmodie'>D4 D4 F4 D4 F4 G4 C5 C5 Bb4 C5 Bb4 A4 C5 Bb4 A4 G4 D4 D4 D4 C4</description>
+<description id='psalmodie'>D4 F4 G4 C5 Bb4 A4- G4 D4 C4</description>
 </metadata>
 </svg>

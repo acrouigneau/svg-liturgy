@@ -75,10 +75,6 @@ leftbrace = \markup {
   \lookup "brace80"
 }
 
-stemOff = {}
-stemOn  = \undo \stemOff
-flexe = _"+"
-
 deuxCroches = {
   %permet un ligature toutes les 2 croches
   \set Timing.beamExceptions = #'()
@@ -112,6 +108,10 @@ italic = {
   \norm
   \override Lyrics.LyricText.font-shape = #'italic
 }
+
+stemOff = {}
+stemOn  = \undo \stemOff
+flexe = ^\markup{ \bold "+" }
 
 smallStaff = { \magnifyStaff #5/7 }
 

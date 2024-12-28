@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="185.00mm" height="29.17mm" viewBox="0.0000 -0.0210 110.8160 17.4708">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="185.00mm" height="29.07mm" viewBox="0.0000 -0.0210 110.8160 17.4148">
 <style type="text/css">
 <![CDATA[
 tspan { white-space: pre; }
@@ -389,8 +389,8 @@ c0 102 -89 136 -134 136z" fill="currentColor"/>
 s-20 9 -20 20v137c-17 -56 -106 -113 -242 -113c-3 0 -209 2 -242 113v-137c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-137c17 56 106 113 242 113zM209 112c-45 0 -69 -34 -69 -88c0 -102 90 -136 135 -136s68 34 68 88
 c0 102 -89 136 -134 136z" fill="currentColor"/>
 </g>
-<g transform="translate(42.8955, 17.5401)">
-<text font-family="Linux Libertine" font-size="2.2001" text-anchor="start" fill="currentColor">
+<g transform="translate(42.8955, 11.2921)">
+<text font-family="Linux Libertine" font-weight="bold" font-size="2.2001" text-anchor="start" fill="currentColor">
 <tspan>+</tspan>
 </text>
 </g>
@@ -401,6 +401,6 @@ c0 102 -89 136 -134 136z" fill="currentColor"/>
 <rect x="-0.0672" y="-1.5000" width="0.1345" height="3.3139" ry="0.0421" fill="currentColor"/>
 </g>
 <metadata>
-<description id='psalmodie'>F3 F3 E3 F3 E3 F3 F3 E3 F3 G3 G3 G3 A3 G3 A3 G3 G3 A3 G3 F3 F3 F3 F3 E3</description>
+<description id='psalmodie'>F3 E3- F3- G3 G3 A3- G3- F3 F3 E3</description>
 </metadata>
 </svg>

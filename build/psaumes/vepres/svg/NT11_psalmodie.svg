@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="185.00mm" height="30.23mm" viewBox="0.0000 -0.0210 110.8160 18.1103">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="185.00mm" height="29.30mm" viewBox="0.0000 -0.0210 110.8160 17.5493">
 <style type="text/css">
 <![CDATA[
 tspan { white-space: pre; }
@@ -374,8 +374,8 @@ c0 102 -89 136 -134 136z" fill="currentColor"/>
 s-20 9 -20 20v137c-17 -56 -106 -113 -242 -113c-3 0 -209 2 -242 113v-137c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-137c17 56 106 113 242 113zM209 112c-45 0 -69 -34 -69 -88c0 -102 90 -136 135 -136s68 34 68 88
 c0 102 -89 136 -134 136z" fill="currentColor"/>
 </g>
-<g transform="translate(43.1696, 18.1795)">
-<text font-family="Linux Libertine" font-size="2.2001" text-anchor="start" fill="currentColor">
+<g transform="translate(43.1696, 10.9315)">
+<text font-family="Linux Libertine" font-weight="bold" font-size="2.2001" text-anchor="start" fill="currentColor">
 <tspan>+</tspan>
 </text>
 </g>
@@ -389,6 +389,6 @@ c0 102 -89 136 -134 136z" fill="currentColor"/>
 <polygon stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0842" fill="currentColor" stroke="currentColor" points="2.5966 -0.0096 2.5966 0.3862 0.0421 0.1979 0.0421 -0.1979"/>
 </g>
 <metadata>
-<description id='psalmodie'>D3 D3 B2 D3 B2 D3 D3 B2 D3 E3 E3 E3 G3 E3 G3 F#3 E3 G3 F#3 G3 D3 D3 D3 B2</description>
+<description id='psalmodie'>D3 B2- D3- E3 E3 G3- F#3- G3 D3 B2</description>
 </metadata>
 </svg>

@@ -11,21 +11,26 @@
 }
 
 \score {
-<<
+  <<
     \new ChordNames \chords {
       \GlobalChords
-     
+
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
       \override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #1.3 instrumentName = \markup {  \box "" }
     }
     \relative
-    { \global
-    \key do \major
-    \cadenzaOn
-    la'\breve do8 la sol4\bar "|"
-    la\breve sol8 la4 \bar "||"
-    la\breve \flexe sol4 \bar "|."
-  } >>
+    {
+      \global
+      \key do \major
+      \cadenzaOn
+      \stemOff la'\breve do8[ la8] sol4
+      \bar "|"
+      \stemOff la\breve sol8 la4
+      \bar "||"
+      \stemOff la\breve \flexe sol4
+      \bar "|."
+    }
+  >>
 }

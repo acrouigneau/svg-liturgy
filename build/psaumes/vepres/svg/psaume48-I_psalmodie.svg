@@ -102,8 +102,8 @@ c0 102 -89 136 -134 136z" fill="currentColor"/>
 s-20 9 -20 20v137c-17 -56 -106 -113 -242 -113c-3 0 -209 2 -242 113v-137c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-137c17 56 106 113 242 113zM209 112c-45 0 -69 -34 -69 -88c0 -102 90 -136 135 -136s68 34 68 88
 c0 102 -89 136 -134 136z" fill="currentColor"/>
 </g>
-<g transform="translate(52.1333, 7.3070)">
-<text font-family="Linux Libertine" font-size="2.2001" text-anchor="start" fill="currentColor">
+<g transform="translate(52.1333, 1.2273)">
+<text font-family="Linux Libertine" font-weight="bold" font-size="2.2001" text-anchor="start" fill="currentColor">
 <tspan>+</tspan>
 </text>
 </g>
@@ -128,6 +128,6 @@ c0 102 -89 136 -134 136z" fill="currentColor"/>
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
 <metadata>
-<description id='psalmodie'>A4 A4 Bb4 A4 Bb4 A4 A4 Bb4 A4 G4 F4 F4 G4 F4 G4 A4 F4 G4 A4 D4 A4 A4 A4 G4</description>
+<description id='psalmodie'>A4 Bb4 A4- G4 F4 G4 A4- D4 A4 G4</description>
 </metadata>
 </svg>

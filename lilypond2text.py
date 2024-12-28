@@ -8,14 +8,13 @@ import sys
 import os
 import re
 
-pnote = re.compile(r"^([a-z]+)([',]*)(\d?)")
-pflex = re.compile(r"\^\\markup\{\s?\+\s?\}")
-pmarkup = re.compile(r"\^\\markup\{\s?\w+\s?\}")
+#critère de sélection des notes de lilypond: lettres, apostrophe, virgule et chiffre sans un même mot.
+patternNote = re.compile(r"^([a-z]+)([',]*)(\d?)")
 
 record = False
 psalmodie = []
 octave = 3
-lastNote = "fa"
+notePrecedente = "fa"
 
 englishNotes = {
     "do": "C",
@@ -99,33 +98,63 @@ for line in matches:
     # suppression des crochets
     line = line.replace(r'[', '')
     line = line.replace(r']', '')
+    # remplacement de \breve par 0
+    line = line.replace(r'\breve', '0')
     
     
     #découpage de la ligne en "mots"
     lineElements = line.strip().split(" ")
     
-    lineOfNotes = []
-
-    for idx, n in enumerate(lineElements):
-        m = pnote.match(n)
-
-        if m:
+    lineOfNotes = [] #initialisation de la variable
+    dureePrecedente = "0" #si une note n'a pas de durée, on lui donnera la durée de la note précédente
+    for index, chaine in enumerate(lineElements): #isole les notes de toute la ligne
+        noteEntiere = patternNote.match(chaine)
+        #format de noteEntiere: note / ', / durée
+        
+        if noteEntiere: #si c'est le format d'une note
                     # Use english notation
-            note = englishNotes[m.group(1)]
+            noteItalien = noteEntiere.group(1)
+            note = englishNotes[noteItalien]
+            #print("note : ", note)
                     # Assert: relative notation used in the lilypond file
                     # But octave have to be explicit in raw text
-            octave += int((noteValues[lastNote] - noteValues[m.group(1)])/6) + octaveValues.get(m.group(2), 0)
+            octave += int((noteValues[notePrecedente] - noteValues[noteItalien])/6) + octaveValues.get(noteEntiere.group(2), 0)
+            
+            #print("octave: ", octave)
                     # All notes have the same duration but black notes
                     # The duraction of the last note should not be altered
-            duration = "-" if m.group(3) == "4" and idx != len(lineElements) - 1 else ""
-
+            duration = noteEntiere.group(3)
+            #print("durée avant traitement: ", duration)
+            #duration = "-" if noteEntiere.group(3) == "4" and index != len(lineElements) - 1 else ""
+            
+            #travail sur les durées : elles ne sont pas indiquées.
+            #Pour les noires et croches on met un tiret pour signifier que c'est plus court
+            if duration == "":
+                duration = dureePrecedente
+            elif duration == "0":
+                duration = ""
+            elif duration == "1":
+                duration = ""
+            elif duration == "2":
+                duration = ""
+            elif duration == "4":
+                duration = "-"
+            elif duration == "8":
+                duration = "-"
+            else:
+                duration = dureePrecedente                
+            dureePrecedente = duration #permettra à la prochaine note de recevoir une durée si elle n'en avait pas
+            notePrecedente = noteEntiere.group(1)
+            
+            if index == len(lineElements)-1: duration = "" 
+            
             lineOfNotes.append("{}{}{}".format(note, octave, duration))
-
-            lastNote = m.group(1)
+            #lineOfNotes.append("{}{}".format(note, duration))
         
-        if lineOfNotes:
-                # Concatenate notes from this line
-            psalmodie.append(" ".join(lineOfNotes))
+    if lineOfNotes:
+        # on concatène les notes de la ligne
+        psalmodie.append(" ".join(lineOfNotes))
 
-# Measures are separated with a "/"
+# on joint toutes les lignes avec un espace
+#print ("psalmodie:", psalmodie )
 print(" ".join(psalmodie))

@@ -28,7 +28,7 @@
     \bar "|"
     \stemOff sol\breve \stemOn fa8 sol la4
     \bar "||"
-    \stemOff la\breve ^\markup{+} \stemOn sol4
+    \stemOff la\breve \flexe \stemOn sol4
     \bar "|."
   } >>
 }

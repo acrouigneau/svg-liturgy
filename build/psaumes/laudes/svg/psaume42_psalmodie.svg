@@ -82,7 +82,7 @@ s-20 9 -20 20v137c-17 -56 -106 -113 -242 -113c-3 0 -209 2 -242 113v-137c0 -11 -9
 c0 102 -89 136 -134 136z" fill="currentColor"/>
 </g>
 <g transform="translate(42.8032, 1.2273)">
-<text font-family="Linux Libertine" font-size="2.2001" text-anchor="start" fill="currentColor">
+<text font-family="Linux Libertine" font-weight="bold" font-size="2.2001" text-anchor="start" fill="currentColor">
 <tspan>+</tspan>
 </text>
 </g>
@@ -105,6 +105,6 @@ c0 102 -89 136 -134 136z" fill="currentColor"/>
 <rect x="-0.0672" y="-2.5000" width="0.1345" height="3.3139" ry="0.0421" fill="currentColor"/>
 </g>
 <metadata>
-<description id='psalmodie'>A4 A4 F4 A4 F4 A4 F4 G4 Bb4 Bb4 G4 Bb4 G4 Bb4 G4 A4 A4 A4 A4 A4 G4</description>
+<description id='psalmodie'>A4 F4 G4 Bb4 G4 A4 A4 G4</description>
 </metadata>
 </svg>
