@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="83.27mm" height="14.58mm" viewBox="0.0000 -1.4035 49.8793 8.7325">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="83.27mm" height="12.27mm" viewBox="0.0000 -0.0210 49.8793 7.3500">
 <style type="text/css">
 <![CDATA[
 tspan { white-space: pre; }
@@ -90,18 +90,6 @@ c0 102 -89 136 -134 136z" fill="currentColor"/>
 <tspan>+</tspan>
 </text>
 </g>
-<g transform="translate(3.0000, -1.1965)">
-<rect x="0.0" y="-0.1035" width="0.0" height="0.1035" ry="0.0000" fill="currentColor"/>
-</g>
-<g transform="translate(3.0000, -1.3000)">
-<rect x="0.0" y="-0.1035" width="0.0" height="0.1035" ry="0.0000" fill="currentColor"/>
-</g>
-<g transform="translate(2.8965, -1.3000)">
-<rect x="0" y="0.0" width="0.1035" height="0.0" ry="0.0000" fill="currentColor"/>
-</g>
-<g transform="translate(3.0000, -1.3000)">
-<rect x="0" y="0.0" width="0.1035" height="0.0" ry="0.0000" fill="currentColor"/>
-</g>
 <g transform="translate(45.5841, 4.2790)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
@@ -109,6 +97,6 @@ c0 102 -89 136 -134 136z" fill="currentColor"/>
 <rect x="-0.0672" y="-3.0000" width="0.1345" height="3.3139" ry="0.0421" fill="currentColor"/>
 </g>
 <metadata>
-<description id='psalmodie'>B3 A3- G3 A3 E3 G3 B3 A3</description>
+<description id='psalmodie'>B3 A3- G3 A3 E3 G3</description>
 </metadata>
 </svg>

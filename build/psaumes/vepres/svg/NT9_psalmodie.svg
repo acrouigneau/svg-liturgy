@@ -1,441 +1,639 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="185.00mm" height="28.66mm" viewBox="0.0000 -0.0210 110.8160 17.1650">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="185.00mm" height="35.47mm" viewBox="0.0000 -4.1847 110.8160 21.2462">
 <style type="text/css">
 <![CDATA[
 tspan { white-space: pre; }
 ]]>
 </style>
-<g transform="translate(23.2319, 3.7790)">
+<g transform="translate(23.6425, 1.6386)">
 <rect x="0.0000" y="-2.0000" width="0.1966" height="4.0000" ry="0.0000" fill="currentColor"/>
 </g>
-<g transform="translate(0.0000, 5.7790)">
+<g transform="translate(0.0000, 3.6386)">
 <line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1035" stroke="currentColor" x1="0.0517" y1="0" x2="110.7643" y2="0"/>
 </g>
-<g transform="translate(0.0000, 4.7790)">
+<g transform="translate(0.0000, 2.6386)">
 <line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1035" stroke="currentColor" x1="0.0517" y1="0" x2="110.7643" y2="0"/>
 </g>
-<g transform="translate(0.0000, 3.7790)">
+<g transform="translate(0.0000, 1.6386)">
 <line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1035" stroke="currentColor" x1="0.0517" y1="0" x2="110.7643" y2="0"/>
 </g>
-<g transform="translate(0.0000, 2.7790)">
+<g transform="translate(0.0000, 0.6386)">
 <line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1035" stroke="currentColor" x1="0.0517" y1="0" x2="110.7643" y2="0"/>
 </g>
-<g transform="translate(0.0000, 1.7790)">
+<g transform="translate(0.0000, -0.3614)">
 <line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1035" stroke="currentColor" x1="0.0517" y1="0" x2="110.7643" y2="0"/>
 </g>
-<g transform="translate(110.1952, 3.7790)">
+<g transform="translate(110.1952, 1.6386)">
 <rect x="0.0000" y="-2.0000" width="0.6208" height="4.0000" ry="0.0000" fill="currentColor"/>
 </g>
-<g transform="translate(109.6883, 3.7790)">
+<g transform="translate(109.6883, 1.6386)">
 <rect x="0.0000" y="-2.0000" width="0.1966" height="4.0000" ry="0.0000" fill="currentColor"/>
 </g>
-<g transform="translate(96.6372, 3.7790)">
+<g transform="translate(99.6867, 1.6386)">
 <rect x="0.0000" y="-2.0000" width="0.1966" height="4.0000" ry="0.0000" fill="currentColor"/>
 </g>
-<g transform="translate(69.7430, 3.7790)">
+<g transform="translate(71.9199, 1.6386)">
 <rect x="0.0000" y="-2.0000" width="0.1966" height="4.0000" ry="0.0000" fill="currentColor"/>
 </g>
-<g transform="translate(47.3904, 3.7790)">
+<g transform="translate(48.8906, 1.6386)">
 <rect x="0.0000" y="-2.0000" width="0.1966" height="4.0000" ry="0.0000" fill="currentColor"/>
 </g>
-<g transform="translate(57.3778, 9.0582)">
-<text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
-<tspan>pé</tspan>
+<g transform="translate(61.1288, 1.6386)">
+<rect x="-0.0672" y="-2.9966" width="0.1345" height="2.8105" ry="0.0421" fill="currentColor"/>
+</g>
+<g transform="translate(10.2500, -2.5461)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>Mi</tspan>
 </text>
 </g>
-<g transform="translate(10.2500, 3.7790)">
+<g transform="translate(12.9705, -2.5461)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>m</tspan>
+</text>
+</g>
+<g transform="translate(10.2500, 1.6386)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(0.8000, 4.7790)">
+<g transform="translate(0.8000, 2.6386)">
 <path transform="scale(0.0040, -0.0040)" d="M266 -635h-6c-108 0 -195 88 -195 197c0 58 53 103 112 103c54 0 95 -47 95 -103c0 -52 -43 -95 -95 -95c-11 0 -21 2 -31 6c26 -39 68 -65 117 -65h4zM461 -203c68 24 113 90 113 164c0 90 -66 179 -173 190c19 -89 48 -242 60 -354zM74 28c0 -145 141 -247 264 -247
 c1 0 47 0 82 6c-7 64 -29 203 -63 364c-79 -8 -124 -61 -124 -119c0 -44 25 -91 81 -123c5 -5 7 -10 7 -15c0 -11 -10 -22 -22 -22c-15 0 -126 62 -126 187c0 88 58 174 160 197c-14 58 -29 117 -46 175c-107 -121 -213 -243 -213 -403zM250 553c-29 96 -52 170 -52 346
 c0 115 55 224 149 292c6 5 14 5 20 0c68 -80 133 -245 133 -358c0 -143 -86 -255 -180 -364c21 -68 39 -138 56 -207c2 0 7 1 13 1c155 0 256 -128 256 -261c0 -113 -74 -212 -180 -246c3 -35 5 -70 5 -105c0 -19 -1 -39 -2 -58c-7 -119 -88 -225 -202 -228l1 43
 c93 2 153 92 159 191c1 18 2 37 2 55c0 31 -1 61 -4 92c-5 -1 -44 -8 -89 -8c-193 0 -333 180 -333 374c0 177 131 306 248 441zM428 916c0 34 1 66 -20 129c-99 -48 -162 -149 -162 -259c0 -52 12 -115 36 -194c80 97 146 198 146 324z" fill="currentColor"/>
 </g>
-<g transform="translate(4.3000, 1.7790)">
+<g transform="translate(4.3000, -0.3614)">
 <path transform="scale(0.0040, -0.0040)" d="M0 119c0 8 5 15 13 18l46 17v158c0 10 8 19 18 19s19 -9 19 -19v-145l83 31v158c0 10 9 19 19 19s18 -9 18 -19v-145l32 12c2 1 5 1 7 1c11 0 20 -9 20 -20v-60c0 -8 -5 -16 -13 -19l-46 -16v-160l32 11c2 1 5 1 7 1c11 0 20 -9 20 -20v-60c0 -8 -5 -15 -13 -18l-46 -17
 v-158c0 -10 -8 -19 -18 -19s-19 9 -19 19v145l-83 -31v-158c0 -10 -9 -19 -19 -19s-18 9 -18 19v145l-32 -12c-2 -1 -5 -1 -7 -1c-11 0 -20 9 -20 20v60c0 8 5 16 13 19l46 16v160l-32 -11c-2 -1 -5 -1 -7 -1c-11 0 -20 9 -20 20v60zM179 95l-83 -30v-160l83 30v160z" fill="currentColor"/>
 </g>
-<g transform="translate(6.5500, 3.7790)">
+<g transform="translate(6.5500, 1.6386)">
 <path transform="scale(0.0040, -0.0040)" d="M250 262c116 0 176 -106 176 -163c0 -40 -30 -72 -67 -72c-31 0 -75 25 -75 75c0 38 27 77 72 77c4 0 9 0 14 -1c-28 37 -72 59 -120 59c-106 0 -113 -73 -113 -186v-51v-51c0 -113 7 -187 113 -187c80 0 139 70 158 151c2 7 7 10 12 10c6 0 13 -4 13 -12
 c0 -22 -50 -174 -183 -174c-59 0 -250 19 -250 263c0 62 18 262 250 262z" fill="currentColor"/>
 </g>
-<g transform="translate(8.7637, 9.0582)">
+<g transform="translate(8.7637, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>Gloi</tspan>
 </text>
 </g>
-<g transform="translate(11.4870, 3.7790)">
+<g transform="translate(11.4870, 1.6386)">
 <rect x="-0.0672" y="-3.3333" width="0.1345" height="3.1472" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(15.8708, 4.2790)">
+<g transform="translate(16.1446, 2.1386)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(14.6595, 9.0582)">
+<g transform="translate(14.9333, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>re</tspan>
 </text>
 </g>
-<g transform="translate(16.9722, 9.0582)">
+<g transform="translate(17.2459, 6.9177)">
 <path transform="scale(0.0045, -0.0045)" d="M233 -100c0 -12 -84 -87 -233 -87s-233 75 -233 87c0 7 6 14 14 14c3 0 6 0 9 -3c56 -49 135 -52 210 -52s154 3 210 52c3 3 6 3 9 3c8 0 14 -7 14 -14z" fill="currentColor"/>
 </g>
-<g transform="translate(17.2722, 9.0582)">
+<g transform="translate(17.5459, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>à</tspan>
 </text>
 </g>
-<g transform="translate(17.1078, 3.7790)">
+<g transform="translate(17.3815, 1.6386)">
 <rect x="-0.0672" y="-2.8150" width="0.1345" height="3.1289" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(19.6398, 3.7790)">
+<g transform="translate(19.9135, 1.6386)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(18.8363, 9.0582)">
+<g transform="translate(19.1101, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>l’A</tspan>
 </text>
 </g>
-<g transform="translate(20.8768, 3.7790)">
+<g transform="translate(21.1505, 1.6386)">
 <rect x="-0.0672" y="-2.9968" width="0.1345" height="2.8107" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(74.4690, 9.0582)">
+<g transform="translate(76.8341, 6.9177)">
 <rect x="0.0000" y="-0.5545" width="0.6600" height="0.1345" ry="0.0414" fill="currentColor"/>
 </g>
-<g transform="translate(24.6878, 3.2790)">
+<g transform="translate(25.1498, -2.5461)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>La</tspan>
+</text>
+</g>
+<g transform="translate(27.5827, -2.5461)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>m</tspan>
+</text>
+</g>
+<g transform="translate(25.1498, 1.1386)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(22.3030, 9.0582)">
+<g transform="translate(22.7649, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>gneau</tspan>
 </text>
 </g>
-<g transform="translate(25.9248, 3.7790)">
+<g transform="translate(26.3867, 1.6386)">
 <rect x="-0.0672" y="-3.6667" width="0.1345" height="2.9806" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(30.3086, 3.7790)">
+<g transform="translate(31.0443, 1.6386)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(29.6489, 9.0582)">
+<g transform="translate(30.3846, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>im</tspan>
 </text>
 </g>
-<g transform="translate(31.5456, 3.7790)">
-<rect x="-0.0672" y="-2.9965" width="0.1345" height="2.8104" ry="0.0421" fill="currentColor"/>
+<g transform="translate(32.2813, 1.6386)">
+<rect x="-0.0672" y="-2.9966" width="0.1345" height="2.8105" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(55.6369, 0.9673)">
-<polygon stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0842" fill="currentColor" stroke="currentColor" points="3.5549 -0.3862 3.5549 0.0096 0.0421 0.1979 0.0421 -0.1979"/>
+<g transform="translate(57.4621, -1.1732)">
+<polygon stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0842" fill="currentColor" stroke="currentColor" points="3.6918 -0.3862 3.6918 0.0096 0.0421 0.1979 0.0421 -0.1979"/>
 </g>
-<g transform="translate(33.7711, 4.2790)">
+<g transform="translate(34.6437, 2.1386)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(32.8239, 9.0582)">
+<g transform="translate(33.6965, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>mo</tspan>
 </text>
 </g>
-<g transform="translate(35.0081, 3.7790)">
-<rect x="-0.0672" y="-2.8152" width="0.1345" height="3.1291" ry="0.0421" fill="currentColor"/>
+<g transform="translate(35.8807, 1.6386)">
+<rect x="-0.0672" y="-2.8151" width="0.1345" height="3.1290" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(37.2336, 3.7790)">
+<g transform="translate(38.2431, -2.5461)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>Mi</tspan>
+</text>
+</g>
+<g transform="translate(40.9636, -2.5461)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>m</tspan>
+</text>
+</g>
+<g transform="translate(38.2431, 1.6386)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(37.0052, 9.0582)">
+<g transform="translate(38.0146, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>lé</tspan>
 </text>
 </g>
-<g transform="translate(38.9878, 3.2790)">
+<g transform="translate(39.9973, 1.1386)">
 <path transform="scale(0.0040, -0.0040)" d="M0 0c0 31 25 56 56 56s56 -25 56 -56s-25 -56 -56 -56s-56 25 -56 56z" fill="currentColor"/>
 </g>
-<g transform="translate(38.4706, 3.7790)">
+<g transform="translate(39.4800, 1.6386)">
 <rect x="-0.0672" y="-3.3333" width="0.1345" height="3.1472" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(43.8670, 5.7790)">
+<g transform="translate(45.2302, 3.6386)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(42.7760, 9.0582)">
+<g transform="translate(44.1392, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>por</tspan>
 </text>
 </g>
-<g transform="translate(45.1039, 3.7790)">
+<g transform="translate(46.4672, 1.6386)">
 <rect x="-0.0672" y="-1.5000" width="0.1345" height="3.3139" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(45.1712, 2.3211)">
+<g transform="translate(46.5344, 0.1807)">
 <path transform="scale(0.0040, -0.0040)" d="M0 0v-250h-16v250h16zM0 0c0 -197 207 -336 207 -533c0 -71 -15 -141 -41 -207c-5 -8 -13 -12 -20 -12c-13 0 -26 11 -23 27c26 61 42 126 42 192c0 103 -94 208 -165 283v250z" fill="currentColor"/>
 </g>
-<g transform="translate(46.5440, 9.0582)">
+<g transform="translate(48.0014, 6.9177)">
 <rect x="0.0000" y="-0.5545" width="0.6600" height="0.1345" ry="0.0414" fill="currentColor"/>
 </g>
-<g transform="translate(48.8464, 4.2790)">
+<g transform="translate(50.3978, -2.5461)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>Ré</tspan>
+</text>
+</g>
+<g transform="translate(50.3978, 2.1386)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(47.4858, 9.0582)">
+<g transform="translate(49.0373, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>tant</tspan>
 </text>
 </g>
-<g transform="translate(50.0833, 3.7790)">
+<g transform="translate(51.6348, 1.6386)">
 <rect x="-0.0672" y="-3.0000" width="0.1345" height="3.3139" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(54.4672, 4.2790)">
+<g transform="translate(56.2924, 2.1386)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(53.3402, 9.0582)">
+<g transform="translate(55.1655, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>nos</tspan>
 </text>
 </g>
-<g transform="translate(55.7042, 3.7790)">
-<rect x="-0.0672" y="-2.8152" width="0.1345" height="3.1291" ry="0.0421" fill="currentColor"/>
+<g transform="translate(57.5294, 1.6386)">
+<rect x="-0.0672" y="-2.8151" width="0.1345" height="3.1290" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(57.9297, 3.7790)">
+<g transform="translate(32.2140, -1.3614)">
+<polygon stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0842" fill="currentColor" stroke="currentColor" points="3.6918 -0.0096 3.6918 0.3862 0.0421 0.1979 0.0421 -0.1979"/>
+</g>
+<g transform="translate(59.8918, 1.6386)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(31.4783, 0.7790)">
-<polygon stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0842" fill="currentColor" stroke="currentColor" points="3.5549 -0.0096 3.5549 0.3862 0.0421 0.1979 0.0421 -0.1979"/>
+<g transform="translate(80.4915, -0.1732)">
+<polygon stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0842" fill="currentColor" stroke="currentColor" points="3.8614 -0.3862 3.8614 0.0096 0.0421 0.1979 0.0421 -0.1979"/>
 </g>
-<g transform="translate(59.1667, 3.7790)">
-<rect x="-0.0672" y="-2.9965" width="0.1345" height="2.8104" ry="0.0421" fill="currentColor"/>
-</g>
-<g transform="translate(36.1839, 9.0582)">
+<g transform="translate(37.1249, 6.9177)">
 <rect x="0.0000" y="-0.5545" width="0.6600" height="0.1345" ry="0.0414" fill="currentColor"/>
 </g>
-<g transform="translate(61.6950, 4.7790)">
+<g transform="translate(63.6571, -2.5461)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>Mi</tspan>
+</text>
+</g>
+<g transform="translate(66.3776, -2.5461)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>m</tspan>
+</text>
+</g>
+<g transform="translate(63.6571, 2.6386)">
 <path transform="scale(0.0040, -0.0040)" d="M314 65c0 23 -19 41 -42 41c-39 0 -204 -110 -231 -143c-7 -8 -10 -18 -10 -28c0 -23 19 -41 42 -41c39 0 203 110 230 143c7 8 11 18 11 28zM262 136c41 0 82 -14 82 -71c0 -26 -16 -112 -74 -151c-25 -17 -87 -50 -187 -50c-41 0 -83 14 -83 71c0 26 16 112 74 151
 c25 17 88 50 188 50z" fill="currentColor"/>
 </g>
-<g transform="translate(59.8858, 9.0582)">
+<g transform="translate(61.8479, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>chés.</tspan>
 </text>
 </g>
-<g transform="translate(63.0051, 3.7790)">
+<g transform="translate(64.9672, 1.6386)">
 <rect x="-0.0672" y="-2.5000" width="0.1345" height="3.2410" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(32.3425, 9.0582)">
-<rect x="0.0000" y="-0.5545" width="0.4113" height="0.1345" ry="0.0414" fill="currentColor"/>
+<g transform="translate(33.0782, 6.9177)">
+<rect x="0.0000" y="-0.5545" width="0.5482" height="0.1345" ry="0.0414" fill="currentColor"/>
 </g>
-<g transform="translate(71.1989, 5.2790)">
+<g transform="translate(73.4272, -2.5461)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>Ré</tspan>
+</text>
+</g>
+<g transform="translate(70.4199, -0.3614)">
+<path transform="scale(0.0040, -0.0040)" d="M60 153c37 0 67 -29 67 -66v-20c0 -107 -102 -160 -114 -160c-7 0 -13 6 -13 13c0 18 66 25 80 120h-27c-29 0 -53 24 -53 53c0 33 27 60 60 60z" fill="currentColor"/>
+</g>
+<g transform="translate(73.4272, 3.1386)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(69.7126, 9.0582)">
+<g transform="translate(71.9409, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>Gloi</tspan>
 </text>
 </g>
-<g transform="translate(72.4359, 3.7790)">
+<g transform="translate(74.6642, 1.6386)">
 <rect x="-0.0672" y="-2.0000" width="0.1345" height="3.3139" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(17.0405, 0.9673)">
+<g transform="translate(17.3143, -1.1732)">
 <polygon stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0842" fill="currentColor" stroke="currentColor" points="3.8614 -0.3862 3.8614 0.0096 0.0421 0.1979 0.0421 -0.1979"/>
 </g>
-<g transform="translate(76.8197, 5.2790)">
+<g transform="translate(79.3218, 3.1386)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(75.6084, 9.0582)">
+<g transform="translate(78.1105, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>re</tspan>
 </text>
 </g>
-<g transform="translate(77.9211, 9.0582)">
+<g transform="translate(80.4231, 6.9177)">
 <path transform="scale(0.0045, -0.0045)" d="M233 -100c0 -12 -84 -87 -233 -87s-233 75 -233 87c0 7 6 14 14 14c3 0 6 0 9 -3c56 -49 135 -52 210 -52s154 3 210 52c3 3 6 3 9 3c8 0 14 -7 14 -14z" fill="currentColor"/>
 </g>
-<g transform="translate(78.2211, 9.0582)">
+<g transform="translate(80.7231, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>à</tspan>
 </text>
 </g>
-<g transform="translate(78.0567, 3.7790)">
+<g transform="translate(80.5587, 1.6386)">
 <rect x="-0.0672" y="-1.8150" width="0.1345" height="3.1289" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(21.8175, 9.0582)">
-<rect x="0.0000" y="-0.5545" width="0.4155" height="0.1345" ry="0.0414" fill="currentColor"/>
+<g transform="translate(22.0912, 6.9177)">
+<rect x="0.0000" y="-0.5545" width="0.6037" height="0.1345" ry="0.0414" fill="currentColor"/>
 </g>
-<g transform="translate(80.5887, 4.7790)">
+<g transform="translate(83.0907, 2.6386)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(79.7853, 9.0582)">
+<g transform="translate(82.2873, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>l’A</tspan>
 </text>
 </g>
-<g transform="translate(81.8257, 3.7790)">
+<g transform="translate(84.3277, 1.6386)">
 <rect x="-0.0672" y="-1.9968" width="0.1345" height="2.8107" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(85.1813, 5.7790)">
+<g transform="translate(87.6833, -2.5461)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>Si</tspan>
+</text>
+</g>
+<g transform="translate(89.2850, -3.3870)">
+<text font-family="Linux Biolinum" font-size="1.3082" text-anchor="start" fill="currentColor">
+<tspan>4</tspan>
+</text>
+</g>
+<g transform="translate(87.6833, 3.6386)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(82.7964, 9.0582)">
+<g transform="translate(85.2984, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>gneau</tspan>
 </text>
 </g>
-<g transform="translate(86.4182, 3.7790)">
+<g transform="translate(88.9202, 1.6386)">
 <rect x="-0.0672" y="-1.5000" width="0.1345" height="3.3139" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(13.5200, 9.0582)">
+<g transform="translate(13.6569, 6.9177)">
 <rect x="0.0000" y="-0.5545" width="0.6600" height="0.1345" ry="0.0414" fill="currentColor"/>
 </g>
-<g transform="translate(90.8021, 6.2790)">
+<g transform="translate(93.5778, -2.5461)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>Si</tspan>
+</text>
+</g>
+<g transform="translate(95.5795, -2.5461)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>m</tspan>
+</text>
+</g>
+<g transform="translate(97.0890, -3.3870)">
+<text font-family="Linux Biolinum" font-size="1.3082" text-anchor="start" fill="currentColor">
+<tspan>7</tspan>
+</text>
+</g>
+<g transform="translate(93.5778, 4.1386)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(90.2682, 9.0582)">
+<g transform="translate(93.0439, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>de</tspan>
 </text>
 </g>
-<g transform="translate(92.0390, 3.7790)">
+<g transform="translate(94.8148, 1.6386)">
 <rect x="-0.0672" y="-1.0000" width="0.1345" height="3.3139" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(99.0931, 5.7790)">
-<path transform="scale(0.0040, -0.0040)" d="M213 112c-45 0 -69 -34 -69 -88c0 -102 89 -136 134 -136s69 34 69 88c0 102 -89 136 -134 136zM245 136c144 0 246 -65 246 -136s-102 -136 -246 -136s-245 65 -245 136s101 136 245 136z" fill="currentColor"/>
+<g transform="translate(101.1939, -2.5461)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>Mi</tspan>
+</text>
 </g>
-<g transform="translate(97.3966, 9.0582)">
+<g transform="translate(103.9144, -2.5461)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>m</tspan>
+</text>
+</g>
+<g transform="translate(101.1939, 3.6386)">
+<path transform="scale(0.0040, -0.0040)" d="M314 65c0 23 -19 41 -42 41c-39 0 -204 -110 -231 -143c-7 -8 -10 -18 -10 -28c0 -23 19 -41 42 -41c39 0 203 110 230 143c7 8 11 18 11 28zM262 136c41 0 82 -14 82 -71c0 -26 -16 -112 -74 -151c-25 -17 -87 -50 -187 -50c-41 0 -83 14 -83 71c0 26 16 112 74 151
+c25 17 88 50 188 50z" fill="currentColor"/>
+</g>
+<g transform="translate(99.2051, 6.9177)">
 <text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
 <tspan>Dieu.</tspan>
 </text>
 </g>
-<g transform="translate(77.9895, 1.9673)">
-<polygon stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0842" fill="currentColor" stroke="currentColor" points="3.8614 -0.3862 3.8614 0.0096 0.0421 0.1979 0.0421 -0.1979"/>
+<g transform="translate(102.5040, 1.6386)">
+<rect x="-0.0672" y="-1.5000" width="0.1345" height="3.2410" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(21.5522, 13.5940)">
+<g transform="translate(59.3399, 6.9177)">
+<text font-family="Linux Libertine" font-size="2.4697" text-anchor="start" fill="currentColor">
+<tspan>pé</tspan>
+</text>
+</g>
+<g transform="translate(23.5982, 13.5115)">
 <rect x="0.0000" y="-2.0000" width="0.1966" height="4.0000" ry="0.0000" fill="currentColor"/>
 </g>
-<g transform="translate(0.0000, 15.5940)">
-<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1035" stroke="currentColor" x1="0.0517" y1="0" x2="74.1293" y2="0"/>
+<g transform="translate(0.0000, 15.5115)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1035" stroke="currentColor" x1="0.0517" y1="0" x2="77.2055" y2="0"/>
 </g>
-<g transform="translate(0.0000, 14.5940)">
-<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1035" stroke="currentColor" x1="0.0517" y1="0" x2="74.1293" y2="0"/>
+<g transform="translate(0.0000, 14.5115)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1035" stroke="currentColor" x1="0.0517" y1="0" x2="77.2055" y2="0"/>
 </g>
-<g transform="translate(0.0000, 13.5940)">
-<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1035" stroke="currentColor" x1="0.0517" y1="0" x2="74.1293" y2="0"/>
+<g transform="translate(0.0000, 13.5115)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1035" stroke="currentColor" x1="0.0517" y1="0" x2="77.2055" y2="0"/>
 </g>
-<g transform="translate(0.0000, 12.5940)">
-<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1035" stroke="currentColor" x1="0.0517" y1="0" x2="74.1293" y2="0"/>
+<g transform="translate(0.0000, 12.5115)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1035" stroke="currentColor" x1="0.0517" y1="0" x2="77.2055" y2="0"/>
 </g>
-<g transform="translate(0.0000, 11.5940)">
-<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1035" stroke="currentColor" x1="0.0517" y1="0" x2="74.1293" y2="0"/>
+<g transform="translate(0.0000, 11.5115)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1035" stroke="currentColor" x1="0.0517" y1="0" x2="77.2055" y2="0"/>
 </g>
-<g transform="translate(73.5602, 13.5940)">
+<g transform="translate(76.6365, 13.5115)">
 <rect x="0.0000" y="-2.0000" width="0.6208" height="4.0000" ry="0.0000" fill="currentColor"/>
 </g>
-<g transform="translate(73.0533, 13.5940)">
+<g transform="translate(76.1296, 13.5115)">
 <rect x="0.0000" y="-2.0000" width="0.1966" height="4.0000" ry="0.0000" fill="currentColor"/>
 </g>
-<g transform="translate(55.8863, 13.5940)">
+<g transform="translate(58.5852, 13.5115)">
 <rect x="0.0000" y="-2.0000" width="0.1966" height="4.0000" ry="0.0000" fill="currentColor"/>
 </g>
-<g transform="translate(38.7192, 13.5940)">
+<g transform="translate(41.0868, 13.5115)">
 <rect x="0.0000" y="-2.0000" width="0.1966" height="4.0000" ry="0.0000" fill="currentColor"/>
 </g>
-<g transform="translate(69.2195, 13.5940)">
-<path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
+<g transform="translate(72.2958, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>Si</tspan>
+</text>
 </g>
-<g transform="translate(0.8000, 14.5940)">
+<g transform="translate(0.8000, 14.5115)">
 <path transform="scale(0.0040, -0.0040)" d="M266 -635h-6c-108 0 -195 88 -195 197c0 58 53 103 112 103c54 0 95 -47 95 -103c0 -52 -43 -95 -95 -95c-11 0 -21 2 -31 6c26 -39 68 -65 117 -65h4zM461 -203c68 24 113 90 113 164c0 90 -66 179 -173 190c19 -89 48 -242 60 -354zM74 28c0 -145 141 -247 264 -247
 c1 0 47 0 82 6c-7 64 -29 203 -63 364c-79 -8 -124 -61 -124 -119c0 -44 25 -91 81 -123c5 -5 7 -10 7 -15c0 -11 -10 -22 -22 -22c-15 0 -126 62 -126 187c0 88 58 174 160 197c-14 58 -29 117 -46 175c-107 -121 -213 -243 -213 -403zM250 553c-29 96 -52 170 -52 346
 c0 115 55 224 149 292c6 5 14 5 20 0c68 -80 133 -245 133 -358c0 -143 -86 -255 -180 -364c21 -68 39 -138 56 -207c2 0 7 1 13 1c155 0 256 -128 256 -261c0 -113 -74 -212 -180 -246c3 -35 5 -70 5 -105c0 -19 -1 -39 -2 -58c-7 -119 -88 -225 -202 -228l1 43
 c93 2 153 92 159 191c1 18 2 37 2 55c0 31 -1 61 -4 92c-5 -1 -44 -8 -89 -8c-193 0 -333 180 -333 374c0 177 131 306 248 441zM428 916c0 34 1 66 -20 129c-99 -48 -162 -149 -162 -259c0 -52 12 -115 36 -194c80 97 146 198 146 324z" fill="currentColor"/>
 </g>
-<g transform="translate(4.3000, 11.5940)">
+<g transform="translate(4.3000, 11.5115)">
 <path transform="scale(0.0040, -0.0040)" d="M0 119c0 8 5 15 13 18l46 17v158c0 10 8 19 18 19s19 -9 19 -19v-145l83 31v158c0 10 9 19 19 19s18 -9 18 -19v-145l32 12c2 1 5 1 7 1c11 0 20 -9 20 -20v-60c0 -8 -5 -16 -13 -19l-46 -16v-160l32 11c2 1 5 1 7 1c11 0 20 -9 20 -20v-60c0 -8 -5 -15 -13 -18l-46 -17
 v-158c0 -10 -8 -19 -18 -19s-19 9 -19 19v145l-83 -31v-158c0 -10 -9 -19 -19 -19s-18 9 -18 19v145l-32 -12c-2 -1 -5 -1 -7 -1c-11 0 -20 9 -20 20v60c0 8 5 16 13 19l46 16v160l-32 -11c-2 -1 -5 -1 -7 -1c-11 0 -20 9 -20 20v60zM179 95l-83 -30v-160l83 30v160z" fill="currentColor"/>
 </g>
-<g transform="translate(65.3808, 10.7823)">
-<polygon stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0842" fill="currentColor" stroke="currentColor" points="2.5966 -0.3862 2.5966 0.0096 0.0421 0.1979 0.0421 -0.1979"/>
+<g transform="translate(68.1355, 10.6998)">
+<polygon stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0842" fill="currentColor" stroke="currentColor" points="2.7574 -0.3862 2.7574 0.0096 0.0421 0.1979 0.0421 -0.1979"/>
 </g>
-<g transform="translate(7.9000, 15.5940)">
+<g transform="translate(7.9000, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>Mi</tspan>
+</text>
+</g>
+<g transform="translate(10.6205, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>m</tspan>
+</text>
+</g>
+<g transform="translate(7.9000, 15.5115)">
 <path transform="scale(0.0040, -0.0040)" d="M595 -160c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-320zM-72 -160c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-320zM242 136c3 0 209 -2 242 -113v137c0 11 9 20 20 20s20 -9 20 -20v-320c0 -11 -9 -20 -20 -20
 s-20 9 -20 20v137c-17 -56 -106 -113 -242 -113c-3 0 -209 2 -242 113v-137c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-137c17 56 106 113 242 113zM209 112c-45 0 -69 -34 -69 -88c0 -102 90 -136 135 -136s68 34 68 88
 c0 102 -89 136 -134 136z" fill="currentColor"/>
 </g>
-<g transform="translate(31.0468, 10.7823)">
-<polygon stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0842" fill="currentColor" stroke="currentColor" points="2.5966 -0.3862 2.5966 0.0096 0.0421 0.1979 0.0421 -0.1979"/>
+<g transform="translate(50.5813, 10.0115)">
+<polygon stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0842" fill="currentColor" stroke="currentColor" points="2.6136 0.1138 2.6136 0.5096 0.0421 0.1979 0.0421 -0.1979"/>
 </g>
-<g transform="translate(15.0818, 15.0940)">
+<g transform="translate(15.0818, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>Si</tspan>
+</text>
+</g>
+<g transform="translate(17.0835, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>m</tspan>
+</text>
+</g>
+<g transform="translate(15.0818, 15.0115)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(16.3188, 13.5940)">
+<g transform="translate(16.3188, 13.5115)">
 <rect x="-0.0672" y="-2.0000" width="0.1345" height="3.3139" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(16.3860, 11.6361)">
+<g transform="translate(16.3860, 11.5536)">
 <path transform="scale(0.0040, -0.0040)" d="M0 0v-250h-16v250h16zM0 0c0 -197 207 -336 207 -533c0 -71 -15 -141 -41 -207c-5 -8 -13 -12 -20 -12c-13 0 -26 11 -23 27c26 61 42 126 42 192c0 103 -94 208 -165 283v250z" fill="currentColor"/>
 </g>
-<g transform="translate(17.6470, 14.5940)">
+<g transform="translate(14.8818, 8.6536)">
+<path transform="scale(0.0040, -0.0040)" d="M-37 -250c0 -7 -6 -13 -13 -13c-4 0 -7 2 -10 6c-53 76 -90 164 -90 257s37 181 90 257c3 4 6 6 10 6c7 0 13 -6 13 -13c0 -17 -63 -58 -63 -250s63 -233 63 -250z" fill="currentColor"/>
+</g>
+<g transform="translate(18.7930, 8.6536)">
+<path transform="scale(0.0040, -0.0040)" d="M37 -250c0 17 63 58 63 250s-63 233 -63 250c0 7 6 13 13 13c4 0 7 -2 10 -6c53 -76 90 -164 90 -257s-37 -181 -90 -257c-3 -4 -6 -6 -10 -6c-7 0 -13 6 -13 13z" fill="currentColor"/>
+</g>
+<g transform="translate(19.6930, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>Do</tspan>
+</text>
+</g>
+<g transform="translate(19.6930, 14.5115)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(18.8840, 13.5940)">
+<g transform="translate(20.9299, 13.5115)">
 <rect x="-0.0672" y="-2.5000" width="0.1345" height="3.3139" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(22.6952, 14.0940)">
+<g transform="translate(24.7412, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>La</tspan>
+</text>
+</g>
+<g transform="translate(27.1742, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>m</tspan>
+</text>
+</g>
+<g transform="translate(24.7412, 14.0115)">
 <path transform="scale(0.0040, -0.0040)" d="M595 -160c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-320zM-72 -160c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-320zM242 136c3 0 209 -2 242 -113v137c0 11 9 20 20 20s20 -9 20 -20v-320c0 -11 -9 -20 -20 -20
 s-20 9 -20 20v137c-17 -56 -106 -113 -242 -113c-3 0 -209 2 -242 113v-137c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-137c17 56 106 113 242 113zM209 112c-45 0 -69 -34 -69 -88c0 -102 90 -136 135 -136s68 34 68 88
 c0 102 -89 136 -134 136z" fill="currentColor"/>
 </g>
-<g transform="translate(29.8770, 13.5940)">
+<g transform="translate(31.9230, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>Mi</tspan>
+</text>
+</g>
+<g transform="translate(34.6435, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>m</tspan>
+</text>
+</g>
+<g transform="translate(31.9230, 13.5115)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(31.1140, 13.5940)">
-<rect x="-0.0672" y="-2.8165" width="0.1345" height="2.6304" ry="0.0421" fill="currentColor"/>
+<g transform="translate(33.1600, 13.5115)">
+<rect x="-0.0672" y="-2.8163" width="0.1345" height="2.6301" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(32.3812, 13.0940)">
+<g transform="translate(34.5880, 13.0115)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(33.6182, 13.5940)">
-<rect x="-0.0672" y="-2.9952" width="0.1345" height="2.3091" ry="0.0421" fill="currentColor"/>
+<g transform="translate(35.8250, 13.5115)">
+<rect x="-0.0672" y="-2.9955" width="0.1345" height="2.3094" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(34.8855, 13.5940)">
+<g transform="translate(37.2530, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>Si</tspan>
+</text>
+</g>
+<g transform="translate(37.2530, 13.5115)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(36.1224, 13.5940)">
+<g transform="translate(38.4899, 13.5115)">
 <rect x="-0.0672" y="-3.3333" width="0.1345" height="3.1472" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(39.8623, 13.0940)">
+<g transform="translate(42.2298, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>Do</tspan>
+</text>
+</g>
+<g transform="translate(42.2298, 13.0115)">
 <path transform="scale(0.0040, -0.0040)" d="M595 -160c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-320zM-72 -160c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-320zM242 136c3 0 209 -2 242 -113v137c0 11 9 20 20 20s20 -9 20 -20v-320c0 -11 -9 -20 -20 -20
 s-20 9 -20 20v137c-17 -56 -106 -113 -242 -113c-3 0 -209 2 -242 113v-137c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-137c17 56 106 113 242 113zM209 112c-45 0 -69 -34 -69 -88c0 -102 90 -136 135 -136s68 34 68 88
 c0 102 -89 136 -134 136z" fill="currentColor"/>
 </g>
-<g transform="translate(48.2138, 10.0940)">
-<polygon stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0842" fill="currentColor" stroke="currentColor" points="2.5966 0.1138 2.5966 0.5096 0.0421 0.1979 0.0421 -0.1979"/>
+<g transform="translate(33.0927, 10.6998)">
+<polygon stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0842" fill="currentColor" stroke="currentColor" points="2.7574 -0.3862 2.7574 0.0096 0.0421 0.1979 0.0421 -0.1979"/>
 </g>
-<g transform="translate(47.0441, 12.5940)">
+<g transform="translate(49.4116, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>La</tspan>
+</text>
+</g>
+<g transform="translate(51.8445, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>m</tspan>
+</text>
+</g>
+<g transform="translate(49.4116, 12.5115)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(48.2810, 13.5940)">
-<rect x="-0.0672" y="-3.4921" width="0.1345" height="2.3059" ry="0.0421" fill="currentColor"/>
+<g transform="translate(50.6486, 13.5115)">
+<rect x="-0.0672" y="-3.4921" width="0.1345" height="2.3060" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(49.5483, 13.0940)">
+<g transform="translate(51.9328, 13.0115)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(50.7852, 13.5940)">
+<g transform="translate(53.1698, 13.5115)">
 <rect x="-0.0672" y="-3.1962" width="0.1345" height="2.5101" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(52.0525, 13.5940)">
+<g transform="translate(54.4540, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>Mi</tspan>
+</text>
+</g>
+<g transform="translate(57.1745, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>m</tspan>
+</text>
+</g>
+<g transform="translate(54.4540, 13.5115)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(53.2895, 13.5940)">
+<g transform="translate(55.6910, 13.5115)">
 <rect x="-0.0672" y="-3.3333" width="0.1345" height="3.1472" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(57.0293, 14.0940)">
+<g transform="translate(59.7840, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>La</tspan>
+</text>
+</g>
+<g transform="translate(62.2170, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>m</tspan>
+</text>
+</g>
+<g transform="translate(59.7840, 14.0115)">
 <path transform="scale(0.0040, -0.0040)" d="M595 -160c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-320zM-72 -160c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-320zM242 136c3 0 209 -2 242 -113v137c0 11 9 20 20 20s20 -9 20 -20v-320c0 -11 -9 -20 -20 -20
 s-20 9 -20 20v137c-17 -56 -106 -113 -242 -113c-3 0 -209 2 -242 113v-137c0 -11 -9 -20 -20 -20s-20 9 -20 20v320c0 11 9 20 20 20s20 -9 20 -20v-137c17 56 106 113 242 113zM209 112c-45 0 -69 -34 -69 -88c0 -102 90 -136 135 -136s68 34 68 88
 c0 102 -89 136 -134 136z" fill="currentColor"/>
 </g>
-<g transform="translate(64.2111, 13.5940)">
-<path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
-</g>
-<g transform="translate(65.4481, 13.5940)">
-<rect x="-0.0672" y="-2.8165" width="0.1345" height="2.6304" ry="0.0421" fill="currentColor"/>
-</g>
-<g transform="translate(70.4565, 13.5940)">
+<g transform="translate(73.5328, 13.5115)">
 <rect x="-0.0672" y="-3.3333" width="0.1345" height="3.1472" ry="0.0421" fill="currentColor"/>
 </g>
-<g transform="translate(66.7153, 13.0940)">
+<g transform="translate(66.9658, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>Mi</tspan>
+</text>
+</g>
+<g transform="translate(69.6863, 9.2535)">
+<text font-family="Linux Biolinum" font-size="1.8503" text-anchor="start" fill="currentColor">
+<tspan>m</tspan>
+</text>
+</g>
+<g transform="translate(66.9658, 13.5115)">
 <path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
 </g>
-<g transform="translate(67.9523, 13.5940)">
-<rect x="-0.0672" y="-2.9952" width="0.1345" height="2.3091" ry="0.0421" fill="currentColor"/>
+<g transform="translate(68.2028, 13.5115)">
+<rect x="-0.0672" y="-2.8163" width="0.1345" height="2.6301" ry="0.0421" fill="currentColor"/>
+</g>
+<g transform="translate(72.2958, 13.5115)">
+<path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
+</g>
+<g transform="translate(69.6308, 13.0115)">
+<path transform="scale(0.0040, -0.0040)" d="M218 136c66 0 108 -36 108 -89c0 -89 -113 -183 -218 -183c-66 0 -108 36 -108 89c0 89 113 183 218 183z" fill="currentColor"/>
+</g>
+<g transform="translate(70.8678, 13.5115)">
+<rect x="-0.0672" y="-2.9955" width="0.1345" height="2.3094" ry="0.0421" fill="currentColor"/>
 </g>
 <metadata>
 <description id='psalmodie'>E3 F#3- G3 A3 B3- C4- B3 C4 D4- C4- B3 A3 B3- C4- B3</description>

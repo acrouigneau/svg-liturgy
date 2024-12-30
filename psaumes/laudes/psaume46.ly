@@ -3,8 +3,8 @@
 \language "italiano"
 
 \header {
- %title = "Psaume 46"
- %copyright = "PH"
+  %title = "Psaume 46"
+  %copyright = "PH1"
 }
 
-\include "../include/ph.ily"
+\include "../include/ph1.ily"

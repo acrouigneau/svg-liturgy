@@ -3,43 +3,50 @@
 \language "italiano"
 
 \header {
- %title = "Cantique du Nouveau Testament 6"
- tagline = ##f
- %copyright = "CLH 186"
+  %title = "Cantique du Nouveau Testament 6"
+  %copyright = "CLH 186"
 }
 
 timeLine = {
- \global
- \time 6/8
- \key do \minor
+  \global
+  \time 6/8
+  \key do \minor
+}
+
+accords = \chordmode {
+  \GlobalChords
+  s4. s2. s s s
+  fa\breve:m s4 do :m reb\breve s4 do fa\breve:m s4
 }
 
 Soprane = \relative {
- do''4 sol8
- sib4. lab8 sol fa
- sol4.~ sol8 sol lab
- fa4. reb8 fa lab
- sol4.
- \bar "|." \break
- \cadenzaOn
- \exportOK lab\breve sib8[ lab] sol4
- \bar "|"
- \exportOK fa\breve fa8[ lab] sol4
- \bar "||"
- \exportOK lab\breve \flexe fa4
- \bar "|."
+  \partial 8*3
+  do''4 sol8
+  sib4. lab8 sol fa
+  sol4.~ sol8 sol lab
+  fa4. reb8 fa lab
+  sol2.
+  \bar "|." \break
+  \cadenzaOn
+  \exportOK lab\breve sib8[ lab] sol4
+  \bar "|"
+  \exportOK fa\breve fa8[ lab] sol4
+  \bar "||"
+  lab\breve \flexe fa4
+  \bar "|."
 }
 
 Refrain =
 \lyricmode { Gloi -- re~à toi, Sei -- gneur Jé -- sus, __ pre -- mier né d’en -- tre les morts_! }
 
 \score {
- \new ChoirStaff <<
- \new Staff <<
-  \timeLine
-  \new Voice = "Sop" { \voiceOne \Soprane }
-  \new Lyrics \lyricsto "Sop" { \Refrain }
- >>
- >>
- \layout { ragged-last = ##t }
+  \new ChoirStaff <<
+    \new ChordNames \accords
+    \new Staff <<
+      \timeLine
+      \new Voice = "Sop" { \voiceOne \Soprane }
+      \new Lyrics \lyricsto "Sop" { \Refrain }
+    >>
+  >>
+  \layout { ragged-last = ##t }
 }

@@ -3,9 +3,8 @@
 \language "italiano"
 
 \header {
- %title = "Psaume 44"
- tagline = ##f
- %copyright = "Psalmodie du séminaire de Paris"
+  %title = "Psaume 44"
+  %copyright = "Psalmodie du séminaire de Paris"
 }
 
 \include "../include/Ps44.ily"
