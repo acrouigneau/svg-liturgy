@@ -3,8 +3,7 @@
 \language "italiano"
 
 \header {
- %title = "Psaume 45"
- tagline = ##f
- %copyright = "1B"
+  %title = "Psaume 45"
+  %copyright = "1B adapté"
 }
-\include "../include/1b.ily"
+\include "../include/1bx.ily"
