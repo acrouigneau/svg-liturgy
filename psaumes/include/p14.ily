@@ -16,7 +16,7 @@
       \global
       \key mib \major
       \cadenzaOn
-      \exportOK sol'\breve_\markup { \italic "v1: prendre stiques 1 et 4" } sib sol4
+      \exportOK sol'\breve _\markup{ \italic "v1: prendre stiques 1 et 4" } sib sol4
       \bar "|"
       \exportOK sol\breve fa mib8 fa4
       \bar "|"

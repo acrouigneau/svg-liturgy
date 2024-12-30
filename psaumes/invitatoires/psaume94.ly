@@ -35,7 +35,7 @@
       \bar "|"
       \exportOK fad4 mi\breve fad\breve re4
       \bar "|" \override HorizontalBracketText.text = \markup { \italic "sauf pour doxologie" }
-      \exportOK re\breve\startGroup mi\breve re4
+      \exportOK re\breve \startGroup mi\breve re4
       \bar "|"
       \exportOK re4 sol\breve mi\breve re4 \stopGroup
       \bar "|."
