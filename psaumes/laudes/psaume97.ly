@@ -3,9 +3,9 @@
 \language "italiano"
 
 \header {
-  %title = "Psaume 97"
-  tagline = ##f
-  %copyright = "XC"
+ %title = "Psaume 97"
+ tagline = ##f
+ %copyright = "XC"
 }
 
 \include "../include/xc.ily"

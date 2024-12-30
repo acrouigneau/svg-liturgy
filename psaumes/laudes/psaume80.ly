@@ -4,7 +4,6 @@
 
 \header {
   %title = "Psaume 80"
-  tagline = ##f
   %copyright = "D29"
 }
 

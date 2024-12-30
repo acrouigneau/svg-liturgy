@@ -5,9 +5,8 @@
 
 
 \header {
-  %title = "Psaume 23"
-  tagline = ##f
-  %copyright = "I36"
+ %title = "Psaume 23"
+ %copyright = "I36"
 }
 
 \include "../include/i36.ily"

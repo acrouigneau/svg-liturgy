@@ -3,9 +3,8 @@
 \language "italiano"
 
 \header {
-  %title = "Psaume 66 (invitatoire)"
-  tagline = ##f
-  %copyright = "P4 (Mériadec du B.)"
+ %title = "Psaume 66 (invitatoire)"
+ %copyright = "P4 (Mériadec du B.)"
 }
 
 \include "../include/p4.ily"

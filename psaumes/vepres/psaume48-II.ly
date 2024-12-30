@@ -3,9 +3,8 @@
 \language "italiano"
 
 \header {
-  %title = "Psaume 48-II"
-  tagline = ##f
-  %copyright = "R2-23"
+ %title = "Psaume 48-II"
+ %copyright = "R2-23"
 }
 
 \include "../include/r2-23.ily"

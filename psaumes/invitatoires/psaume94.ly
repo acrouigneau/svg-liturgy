@@ -5,37 +5,46 @@
 
 
 \header {
-  %title = "Psaume 94"
-  tagline = ##f
-  %copyright = "Psalmodie du séminaire de Paris"
+ %title = "Psaume 94"
+ tagline = ##f
+ %copyright = "Psalmodie du séminaire de Paris"
 }
 
 \score {
-<<
-    \new ChordNames \chords {
-      \GlobalChords
-     
-    }
-    \new Staff \with {
-      \remove "Time_signature_engraver"
-      \override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #1.3 instrumentName = \markup {  \box "" }
-    }
-    \relative
-    { \global
-    \global
-    \key re \major
-    \cadenzaOn
-    \stemOff re'\breve ^\markup { 1 } fad\breve \stemOn la4
-    \bar "|"
-    \stemOff la\breve ^\markup { 2 } si\breve \stemOn la4
-    \bar "|"
-    \stemOff la4^\markup { 3 } fad\breve sold\breve \stemOn fad4
-    \bar "|"
-    \stemOff fad4^\markup { 4 } mi fad\breve \stemOn re4
-    \bar "|"
-    \stemOff si4^\markup { (5) } re mi\breve \stemOn re4
-    \bar "|"
-    \stemOff re4^\markup { (6) } sol mi\breve \stemOn re4
-    \bar "|."
-  } >>
+ <<
+ \new ChordNames \chords {
+  \GlobalChords
+  re\breve si:m fad4:m fad\breve:m sol re4 s4 re\breve mi si4:m
+  s4 la\breve/dod fad/dod re4
+  re\breve la si4:m s4 sol\breve la re4
+ }
+ \new Staff \with {
+  \remove "Time_signature_engraver"
+  %\override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #1.3 instrumentName = \markup { \box "" }
+ }
+ \relative
+ {
+  \global
+  \key re \major
+  \cadenzaOn
+  \exportOK re'\breve fad\breve la4
+  \bar "|"
+  \exportOK la\breve si\breve la4
+  \bar "|"
+  \exportOK la4 fad\breve sold\breve fad4
+  \bar "|"
+  \exportOK fad4 mi\breve fad\breve re4
+  \bar "|" \override HorizontalBracketText.text = \markup { \italic "sauf pour doxologie" }
+  \exportOK re\breve\startGroup mi\breve re4
+  \bar "|"
+  \exportOK re4 sol\breve mi\breve re4 \stopGroup
+  \bar "|."
+ }
+ >>
+ \layout {
+ \context {
+  \Voice \consists "Horizontal_bracket_engraver"
+  \override HorizontalBracket.direction = #DOWN
+ }
+ }
 }

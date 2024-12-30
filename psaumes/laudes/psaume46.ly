@@ -3,9 +3,8 @@
 \language "italiano"
 
 \header {
-  %title = "Psaume 46"
-  tagline = ##f
-  %copyright = "PH"
+ %title = "Psaume 46"
+ %copyright = "PH"
 }
 
 \include "../include/ph.ily"

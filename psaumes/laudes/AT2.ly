@@ -3,9 +3,8 @@
 \language "italiano"
 
 \header {
-  %title = "Cantique de l'Ancien Testament 2"
-  tagline = ##f
-  %copyright = ""
+ %title = "Cantique de l'Ancien Testament 2"
+ %copyright = ""
 }
 
 \include "../include/g.ily"

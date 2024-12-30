@@ -5,9 +5,9 @@
 
 
 \header {
-  %title = "Psaume 18A"
-  tagline = ##f
-  %copyright = "XC"
+ %title = "Psaume 18A"
+ tagline = ##f
+ %copyright = "XC"
 }
 
 \include "../include/xc.ily"

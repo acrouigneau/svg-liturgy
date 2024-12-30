@@ -5,28 +5,28 @@
 
 
 \header {
-  %title = "Psaume 146"
-  tagline = ##f
-  %copyright = "Psalmodie du séminaire de Paris"
+ %title = "Psaume 146"
+ tagline = ##f
+ %copyright = "Psalmodie du séminaire de Paris"
 }
 
 \score {
 <<
-    \new ChordNames \chords {
-      \GlobalChords
-     
-    }
-    \new Staff \with {
-      \remove "Time_signature_engraver"
-      \override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #1.3 instrumentName = \markup {  \box "" }
-    }
-    \relative
-    { \global
-    \key re \major
-    \cadenzaOn
-    \stemOff fad'\breve si \stemOn la4
-    \bar "|"
-    \stemOff la\breve mi \stemOn fad4
-    \bar "|."
-  } >>
+ \new ChordNames \chords {
+  \GlobalChords
+  
+ }
+ \new Staff \with {
+  \remove "Time_signature_engraver"
+  \override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #1.3 instrumentName = \markup { \box "" }
+ }
+ \relative
+ { \global
+ \key re \major
+ \cadenzaOn
+ \exportOK fad'\breve si la4
+ \bar "|"
+ \exportOK la\breve mi fad4
+ \bar "|."
+ } >>
 }

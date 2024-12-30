@@ -3,9 +3,8 @@
 \language "italiano"
 
 \header {
-  %title = "Psaume 134 I (vendredi III, vêpres)"
-  tagline = ##f
-  %copyright = "Psalmodie du séminaire de Paris"
+ %title = "Psaume 134 I (vendredi III, vêpres)"
+ %copyright = "Psalmodie du séminaire de Paris"
 }
 
-\include "../include/Ps134.ily"
+\include "../include/7d.ily"
