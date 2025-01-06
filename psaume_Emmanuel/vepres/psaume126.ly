@@ -1,5 +1,5 @@
 \version "2.24.3"
-\include "../paramGen.ily"
+\include "../../include/paramGen.ily"
 \language "italiano"
 
 \header {
@@ -7,4 +7,4 @@
   %copyright = "MdP"
 }
 
-\include "../include/mdp.ily"
+\include "../../include/mdp.ily"

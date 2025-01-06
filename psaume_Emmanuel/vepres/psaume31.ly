@@ -1,5 +1,5 @@
 \version "2.24.3"
-\include "../paramGen.ily"
+\include "../../include/paramGen.ily"
 \language "italiano"
 
 
@@ -8,4 +8,4 @@
   %copyright = "Psalmodie du séminaire de Paris"
 }
 
-\include "../include/p13.ily"
+\include "../../include/p13.ily"

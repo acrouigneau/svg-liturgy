@@ -1,5 +1,5 @@
 \version "2.24.3"
-\include "../paramGen.ily"
+\include "../../include/paramGen.ily"
 \language "italiano"
 
 \header {
@@ -7,4 +7,4 @@
  tagline = ##f
  %copyright = "6A"
 }
-\include "../include/6a.ily"
+\include "../../include/6a.ily"

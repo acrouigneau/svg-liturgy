@@ -1,9 +1,9 @@
 \version "2.24.3"
-\include "../paramGen.ily"
+\include "../../include/paramGen.ily"
 \language "italiano"
 
 \header {
  %title = "Psaume 14"
  %copyright = "D29"
 }
-\include "../include/d29.ily"
+\include "../../include/d29.ily"

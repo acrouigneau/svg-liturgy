@@ -1,5 +1,5 @@
 \version "2.24.3"
-\include "../paramGen.ily"
+\include "../../include/paramGen.ily"
 \language "italiano"
 
 
@@ -8,4 +8,4 @@
  %title = "Psaume 10"
  %copyright = "I70"
 }
-\include "../include/i70.ily"
+\include "../../include/i70.ily"
