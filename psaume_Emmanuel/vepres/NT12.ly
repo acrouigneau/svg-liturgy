@@ -18,7 +18,7 @@ Soprane = \relative {
   \bar "|"
   \exportOK re'4 re8 re re4. re8
   \bar "|"
-  \exportOK do do sib do re4
+  \exportOK do8 do sib do re4
   \bar "|" \breathe
   la4 sib do la la \bar "|"
   sib do la2 \bar "|."
