@@ -1,5 +1,5 @@
 \version "2.24.3"
-\include "../paramGen.ily"
+\include "../../include/paramGen.ily"
 \language "italiano"
 
 

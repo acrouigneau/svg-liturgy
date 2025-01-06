@@ -1,5 +1,5 @@
 \version "2.24.3"
-\include "../paramGen.ily"
+\include "../../include/paramGen.ily"
 \language "italiano"
 
 \header {
@@ -8,4 +8,4 @@
  %copyright = "4F"
 }
 
-\include "../include/4f.ily"
+\include "../../include/4f.ily"

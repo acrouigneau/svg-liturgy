@@ -1,5 +1,5 @@
 \version "2.24.3"
-\include "../paramGen.ily"
+\include "../../include/paramGen.ily"
 \language "italiano"
 
 
@@ -10,4 +10,4 @@
  %copyright = "2B (-1,5t)"
 }
 
-\include "../include/2b-3.ily"
+\include "../../include/2b-3.ily"

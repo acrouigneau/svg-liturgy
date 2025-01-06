@@ -1,5 +1,5 @@
 \version "2.24.3"
-\include "../paramGen.ily"
+\include "../../include/paramGen.ily"
 \language "italiano"
 
 \header {
@@ -7,4 +7,4 @@
   %copyright = "3H simpl"
 }
 
-\include "../include/3h-simpl.ily"
+\include "../../include/3h-simpl.ily"

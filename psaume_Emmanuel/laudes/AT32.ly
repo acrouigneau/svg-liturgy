@@ -1,5 +1,5 @@
 \version "2.24.3"
-\include "../paramGen.ily"
+\include "../../include/paramGen.ily"
 \language "italiano"
 
 \header {
@@ -7,4 +7,4 @@
  %copyright = "D15"
 }
 
-\include "../include/d15.ily"
+\include "../../include/d15.ily"

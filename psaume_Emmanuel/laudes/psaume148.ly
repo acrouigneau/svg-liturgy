@@ -1,5 +1,5 @@
 \version "2.24.3"
-\include "../paramGen.ily"
+\include "../../include/paramGen.ily"
 \language "italiano"
 
 \header {
@@ -7,4 +7,4 @@
  %copyright = "Q3"
 }
 
-\include "../include/q3.ily"
+\include "../../include/q3.ily"
