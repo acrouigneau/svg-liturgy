@@ -13,7 +13,7 @@ tempo="${3:-$tempo_default}"
 
 # BUILD
 # Add the midi section
-sed -e 's/\\score {/\\score { \\midi { \\tempo 1 = '$tempo' }/g' "psaumes/${office}/${psalm}.ly" | \
+sed -e 's/\\score {/\\score { \\midi { \\tempo 4 = '$tempo' }/g' "/${office}/${psalm}.ly" | \
 # Remove flex \
 sed '/\+/d' | \
 # Add rest before bars \
@@ -22,4 +22,4 @@ sed 's/\\bar "|"/r1 \\bar "|"/g' | \
 sed 's/\\breve/1/g' | \
 sed 's/4$/2/g' | \
 #sed 's/4/2/g' | \
-lilypond $options_midi -o "build/psaumes/${office}/midi/${psalm}_psalmodie" -;
+lilypond $options_midi -o "./build/${office}/midi/${psalm}_psalmodie" -;

@@ -7,17 +7,17 @@ options_midi = --loglevel=PROGRESS -dbackend=midi
 OFFICE?=""
 
 # BUILDING PATHS
-PSALM_INV = build/psaumes/invitatoires
-PSALM_LAUDES = build/psaumes/laudes
-PSALM_VEPRES = build/psaumes/vepres
+PSALM_INV = build/invitatoires
+PSALM_LAUDES = build/laudes
+PSALM_VEPRES = build/vepres
 
-build/psaumes/invitatoires:
+build/invitatoires:
 	mkdir -p $(PSALM_INV)/svg
 	mkdir -p $(PSALM_INV)/midi
-build/psaumes/laudes:
+build/laudes:
 	mkdir -p $(PSALM_LAUDES)/svg
 	mkdir -p $(PSALM_LAUDES)/midi
-build/psaumes/vepres:
+build/vepres:
 	mkdir -p $(PSALM_VEPRES)/svg
 	mkdir -p $(PSALM_VEPRES)/midi
 
@@ -42,7 +42,7 @@ NT%: $(PSALM_VEPRES)
 
 invitatoires: $(PSALM_INV)
 	echo "Build: invitatoires"; \
-	for file in psaumes/invitatoires/*.ly; do \
+	for file in invitatoires/*.ly; do \
 		psalm=`basename $$file .ly` ; \
 		echo -n "\t$$psalm:"; \
 		sh build_svg.sh invitatoires $$psalm; \
@@ -53,7 +53,7 @@ invitatoires: $(PSALM_INV)
 
 laudes: $(PSALM_LAUDES)
 	echo "Build: laudes"; \
-	for file in psaumes/laudes/psaume*.ly; do \
+	for file in laudes/psaume*.ly; do \
 		psalm=`basename $$file .ly` ; \
 		echo -n "\t$$psalm:"; \
 		sh build_svg.sh laudes $$psalm; \
@@ -64,7 +64,7 @@ laudes: $(PSALM_LAUDES)
 
 vepres: $(PSALM_VEPRES)
 	echo "Build: vepres"; \
-	for file in psaumes/vepres/psaume*.ly; do \
+	for file in vepres/psaume*.ly; do \
 		psalm=`basename $$file .ly` ; \
 		echo -n "\t$$psalm:"; \
 		sh build_svg.sh vepres $$psalm; \
@@ -75,7 +75,7 @@ vepres: $(PSALM_VEPRES)
 
 cantiques_AT: $(PSALM_LAUDES)
 	echo "Build: AT"; \
-	for file in psaumes/laudes/AT*.ly; do \
+	for file in laudes/AT*.ly; do \
 		psalm=`basename $$file .ly` ; \
 		echo -n "\t$$psalm:"; \
 		sh build_svg.sh laudes $$psalm; \
@@ -86,7 +86,7 @@ cantiques_AT: $(PSALM_LAUDES)
 
 cantiques_NT: $(PSALM_VEPRES)
 	echo "Build: NT"; \
-	for file in psaumes/vepres/NT*.ly; do \
+	for file in vepres/NT*.ly; do \
 		psalm=`basename $$file .ly` ; \
 		echo -n "\t$$psalm:"; \
 		sh build_svg.sh vepres $$psalm; \
@@ -96,4 +96,4 @@ cantiques_NT: $(PSALM_VEPRES)
 	done
 
 all: invitatoires laudes vepres cantiques_AT cantiques_NT
-	echo "Et voilà !"
+	echo "Exportation terminée"

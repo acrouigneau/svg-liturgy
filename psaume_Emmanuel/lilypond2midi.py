@@ -68,7 +68,8 @@ def replace_include_with_content(rawLilypond):
     # Remplacer chaque \include par le contenu du fichier correspondant
     for include in includes:
         # Construire le chemin du fichier en ajoutant deux sous-répertoires
-        include_path = os.path.join('psaumes', include.replace('../', ''))
+        #include_path = os.path.join('psaumes', include.replace('../', ''))
+        include_path = include.replace('../../', '../')
         absolute_path = os.path.abspath(include_path)
         
         #remplacement de l'include par le fichier appelé

@@ -9,17 +9,17 @@ office=$1
 psalm=$2
 
 # BUILD
-lilypond $options_svg -o "build/psaumes/${office}/svg/${psalm}_psalmodie" "psaumes/${office}/${psalm}.ly"
+lilypond $options_svg -o "build/${office}/svg/${psalm}_psalmodie" "${office}/${psalm}.ly"
 
 # Get psalmody
-psalmodie=$(./lilypond2text.py psaumes/${office}/${psalm}.ly)
+psalmodie=$(./lilypond2text.py ${office}/${psalm}.ly)
 
 # Rename svg file
-cd "./build/psaumes/${office}/svg/"
+cd "./build/${office}/svg/"
 mv "${psalm}_psalmodie.cropped.svg" "${psalm}_psalmodie.svg"
 
 # Add psalmody in svg metadata
-metadata="<metadata>\n<description id='psalmodie'>${psalmodie}</description>\n</metadata>\n</svg>"
+metadata=$(printf "<metadata>\n<description id='psalmodie'>${psalmodie}</description>\n</metadata>\n</svg>")
 #sed -i '$ d' "${psalm}_psalmodie.svg"
 #echo $metadata >> "${psalm}_psalmodie.svg"
 #echo $metadata

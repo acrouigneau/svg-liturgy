@@ -4,7 +4,7 @@
 \header { }
 
 \score {
-  \midi { \\tempo 1 = 90 }
+  \midi { \\tempo 4 = 90 }
   <<
     \\new Staff \\relative
     {
