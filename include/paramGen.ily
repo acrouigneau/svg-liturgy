@@ -14,8 +14,8 @@
 
  system-system-spacing =
  #'((padding . 2)
-  (basic-distance . 1)
-  (minimum-distance . 0)
+  (basic-distance . 2)
+  (minimum-distance . 2)
   (stretchability . 3))
 
  #(define fonts
