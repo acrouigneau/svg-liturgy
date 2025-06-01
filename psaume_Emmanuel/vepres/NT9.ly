@@ -54,7 +54,7 @@ Refrain =
     \new ChordNames \accords
     \new Staff <<
       \timeLine
-      \new Voice = "Sop" { \voiceOne \Soprane }
+      \new Voice = "Sop" \Soprane
       \new Lyrics \lyricsto "Sop" { \Refrain }
     >>
   >>

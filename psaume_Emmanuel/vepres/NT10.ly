@@ -46,7 +46,7 @@ refrainWords = \lyricmode {
     \new ChordNames \accords
     \new Staff <<
       \timeLine
-      \new Voice = "Soprane" { \voiceOne \Soprane }
+      \new Voice = "Soprane" \Soprane
       \new Lyrics \lyricsto "Soprane" { \refrainWords }
     >>
   >>

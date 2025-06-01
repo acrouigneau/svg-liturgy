@@ -19,6 +19,7 @@ accords = \chordmode {
 }
 
 Soprane = \relative {
+  \time 4/4
   re'8 sol la si si4 la8 sol
   mi4 sol8 la la2
   do4 ( si) la sol8 mi
@@ -34,16 +35,16 @@ Soprane = \relative {
 refrainWords =
 \lyricmode {
   \GlobalLyrics
-  Gran -- des~et mer -- veil -- leu -- ses tes ~œu -- vres, Sei -- gneur,
+  Gran -- des~et mer -- veil -- leu -- ses tes œu -- vres, Sei -- gneur,
   ô __ Roi des na -- tions.
 }
 
 \score {
   \new ChoirStaff <<
     \new ChordNames \accords
-    \new Staff \with {\remove "Time_signature_engraver"}<<
+    \new Staff <<
       \timeLine
-      \new Voice = "Sop" { \voiceOne \Soprane }
+      \new Voice = "Sop" \Soprane
       \new Lyrics \lyricsto "Sop" { \refrainWords }
     >>
   >>
