@@ -2,8 +2,6 @@
 \include "../../include/paramGen.ily"
 \language "italiano"
 
-
-
 \header {
  %title = "Psaume 18A"
  tagline = ##f
