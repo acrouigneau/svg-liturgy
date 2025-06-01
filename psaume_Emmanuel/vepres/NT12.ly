@@ -10,6 +10,7 @@
 timeline = {
   \global
   \key sol \minor
+  \time 4/4
   \partial 4*1
 }
 
@@ -19,7 +20,7 @@ Soprane = \relative {
   \exportOK re'4 re8 re re4. re8
   \bar "|"
   \exportOK do8 do sib do re4
-  \bar "|" \breathe
+  \breathe
   la4 sib do la la \bar "|"
   sib do la2 \bar "|."
 }
@@ -27,13 +28,13 @@ Soprane = \relative {
 Refrain = \lyricmode {
   \GlobalLyrics
   Le sa -- lut, la puis -- sance, la gloi -- re~à no -- tre Dieu…
-  Al -- lé -- lu -- ia, al -- lé -- lu -- ia_!
+  \bold Al -- lé -- lu -- ia, al -- lé -- lu -- ia_!
 }
 
 \score {
   \new Staff <<
     \timeline
-    \new Voice = "Sop" { \voiceOne \Soprane }
-    \new Lyrics \lyricsto "Sop" { \Refrain }
+    \new Voice = "Sop" \Soprane
+    \new Lyrics \lyricsto "Sop" \Refrain
   >>
 }
