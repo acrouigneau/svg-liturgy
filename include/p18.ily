@@ -19,10 +19,13 @@
       \bar "|"
       \exportOK do'\breve sib\breve la4
       \bar "|"
-      \exportOK re\breve \startGroup do\breve sib4
+      \exportOK re\breve
+      \startGroup
+      \exportOK do\breve sib4
       \bar "|"
-      \exportOK do\breve sib\breve la4 \stopGroup
-      \bar "|"
+      \exportOK do\breve sib\breve la4
+      \stopGroup
+      \bar "|" \break
       \exportOK re,\breve mi\breve fa4
       \bar "|"
       \exportOK do'\breve  sib\breve la4
@@ -35,5 +38,7 @@
       \Voice \consists "Horizontal_bracket_engraver"
       \override HorizontalBracket.direction = #DOWN
     }
+    ragged-last = ##t
+    ragged-right = ##t
   }
 }

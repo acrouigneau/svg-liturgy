@@ -20,6 +20,8 @@
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
+
+
       %\override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #1.3 instrumentName = \markup { \box "" }
     }
     \relative
@@ -28,12 +30,12 @@
       \key re \major
       \cadenzaOn
       \exportOK re'\breve fad\breve la4
-      \bar "|"
       \exportOK la\breve si\breve la4
       \bar "|"
       \exportOK la4 fad\breve sold\breve fad4
       \bar "|"
       \exportOK fad4 mi\breve fad\breve re4
+      \break
       \bar "|" \override HorizontalBracketText.text = \markup { \italic "sauf pour doxologie" }
       \exportOK re\breve \startGroup mi\breve re4
       \bar "|"
@@ -46,5 +48,7 @@
       \Voice \consists "Horizontal_bracket_engraver"
       \override HorizontalBracket.direction = #DOWN
     }
+    ragged-right = ##t
+    ragged-last = ##t
   }
 }

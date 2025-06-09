@@ -1,5 +1,2 @@
 *.pdf
 *.DS_Store
-*.svg
-*.midi
-/build
