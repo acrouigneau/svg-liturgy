@@ -18,17 +18,16 @@
      (minimum-distance . 2)
      (stretchability . 3))
 
-  #(define fonts
-     (make-pango-font-tree "Linux Libertine"
-                           "Linux Biolinum"
-                           "DejaVu Sans Mono"
-                           (/ staff-height pt 20)))
+  property-defaults.fonts.serif = "Linux Libertine"
+  property-defaults.fonts.sans = "Linux Biolinum"
+  property-defaults.fonts.typewriter = "DejaVu Sans Mono"
 }
 
 global = {
   \override Score.BarNumber.break-visibility = ##(#f #f #f) %numéros de mesures invisibles
   \override Staff.NoteHead.style = #'altdefault %carrés en ancienne notation avec 2 barres
   \override Score.MetronomeMark.X-offset = #0 %mettre l'indication de tempo le plus près de la portée.
+  \override Staff.InstrumentName.color = #red
 }
 
 GlobalLyrics = {
@@ -112,7 +111,7 @@ italic = {
 exportOK = {}  %utilisé pour l'interprétation de lilypond2text.py
 stemOff = \override Stem.transparent = ##t
 stemOn = \override Stem.transparent = ##f
-flexe = ^\markup{ \bold "+" }
+flexe = ^\markup{ \with-color #red \bold "+" }
 
 hideStem = \override Stem.transparent = ##t
 showStem = \override Stem.transparent = ##f

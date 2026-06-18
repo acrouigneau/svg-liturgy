@@ -9,21 +9,21 @@ office=$1
 psalm=$2
 
 # BUILD
-lilypond $options_svg -o "build/psaumes/${office}/svg/${psalm}_psalmodie" "psaumes/${office}/${psalm}.ly"
+lilypond $options_svg -o "build/psaumes/${office}/svg/${psalm}_psalmodie" "psaume_Emmanuel/${office}/${psalm}.ly"
 
 # Get psalmody
-psalmodie=$(./lilypond2text.py psaumes/${office}/${psalm}.ly)
+psalmodie=$(./lilypond2text.py psaume_Emmanuel/${office}/${psalm}.ly)
 
 # Rename svg file
 cd "./build/psaumes/${office}/svg/"
 mv "${psalm}_psalmodie.cropped.svg" "${psalm}_psalmodie.svg"
 
 # Add psalmody in svg metadata
-metadata="<metadata>\n<description id='psalmodie'>${psalmodie}</description>\n</metadata>\n</svg>"
-#sed -i '$ d' "${psalm}_psalmodie.svg"
-#echo $metadata >> "${psalm}_psalmodie.svg"
-#echo $metadata
-sed -i '' 's|</svg>|'"$metadata"'|g' "${psalm}_psalmodie.svg"
-#echo "suppression 6 derniers caractères"
-#echo $metadata >> "${psalm}_psalmodie.svg"
-#echo "ajout des metadonnes"
+python3 -c "
+import sys
+psalmodie, fname = sys.argv[1], sys.argv[2]
+with open(fname) as f:
+    content = f.read()
+metadata = '<metadata><description id=\"psalmodie\">' + psalmodie + '</description></metadata></svg>'
+open(fname, 'w').write(content.replace('</svg>', metadata))
+" "$psalmodie" "${psalm}_psalmodie.svg"

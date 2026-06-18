@@ -67,12 +67,9 @@ def replace_include_with_content(rawLilypond):
     includes = re.findall(r'\\include\s+"([^"]+)"', rawLilypond)
 
     # Remplacer chaque \include par le contenu du fichier correspondant
+    ly_dir = os.path.dirname(os.path.abspath(sys.argv[1]))
     for include in includes:
-        # Construire le chemin du fichier en ajoutant deux sous-répertoires
-        include_path = os.path.join('psaumes', include.replace('../', ''))
-        absolute_path = os.path.abspath(include_path)
-        
-        #remplacement de l'include par le fichier appelé
+        include_path = os.path.normpath(os.path.join(ly_dir, include))
         try:
             with open(include_path, 'r', encoding='utf-8') as include_file:
                 include_content = include_file.read()
@@ -126,7 +123,7 @@ for line in matches:
             #print("note : ", note)
                     # Assert: relative notation used in the lilypond file
                     # But octave have to be explicit in raw text
-            octave += int((noteValues[notePrecedente] - noteValues[noteItalien])/6) + octaveValues.get(noteEntiere.group(2), 0)
+            octave += int((noteValues[notePrecedente] - noteValues[noteItalien])/6) + sum(octaveValues.get(c, 0) for c in noteEntiere.group(2))
             
             #print("octave: ", octave)
                     # All notes have the same duration but black notes

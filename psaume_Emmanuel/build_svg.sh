@@ -18,8 +18,12 @@ psalmodie=$(python3 lilypond2text.py ${office}/${psalm}.ly)
 cd "./build/${office}/svg/"
 mv "${psalm}_psalmodie.cropped.svg" "${psalm}_psalmodie.svg"
 
-#Add psalmody in svg metadata
-metadata=$(printf "<metadata><description id='psalmodie'>${psalmodie}</description></metadata></svg>")
-
-#remplacement des métadata dans le fichier svg
-sed -i '' 's|</svg>|'"$metadata"'|g' "${psalm}_psalmodie.svg"
+# Add psalmody in svg metadata
+python3 -c "
+import sys
+psalmodie, fname = sys.argv[1], sys.argv[2]
+with open(fname) as f:
+    content = f.read()
+metadata = '<metadata><description id=\"psalmodie\">' + psalmodie + '</description></metadata></svg>'
+open(fname, 'w').write(content.replace('</svg>', metadata))
+" "$psalmodie" "${psalm}_psalmodie.svg"
