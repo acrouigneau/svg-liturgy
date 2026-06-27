@@ -34,8 +34,8 @@
       \bar "|."
     }
     \addlyrics{
-      \override LyricText.self-alignment-X = #CENTER
-      Tou -- tes les œu -- vres du Sei -- gneur, bé -- nis -- sez le Sei -- gneur...
+      \GlobalLyrics
+      Tou -- tes les œu -- vres du Sei -- gneur, \bold bé -- nis -- sez le Sei -- gneur...
     }
   >>
 }

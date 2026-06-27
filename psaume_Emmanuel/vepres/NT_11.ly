@@ -14,7 +14,7 @@ timeLine = {
 
 accords = \chordmode {
   \GlobalChords
-  sol4 re/fad mi2:m7 la4:m/do la/dod re:4 re do sol/do la2:m/do sol1
+  sol4 re mi2:m7 la4:m la re2 do4 sol la2:m sol1
   sol\breve s4 do la\breve:m re4 sol sol\breve s4
 }
 
@@ -27,8 +27,8 @@ Soprane = \relative {
   \exportOK re\breve si8[ re8] mi4
   \bar "|"
   \exportOK mi\breve sol8[ fad8] sol4
-  \bar "||"
-  re\breve \flexe si4
+  \flexBar
+  re\breve si4
   \bar "|."
 }
 
@@ -48,5 +48,8 @@ refrainWords =
       \new Lyrics \lyricsto "Sop" { \refrainWords }
     >>
   >>
-  \layout { ragged-last = ##t }
+  \layout {
+    ragged-right = ##t
+    ragged-last = ##t
+  }
 }

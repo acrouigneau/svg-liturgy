@@ -29,17 +29,24 @@
       \global
       \key re \major
       \cadenzaOn
+      \mark \markup { \tiny "(1)" }
       \exportOK re'\breve fad\breve la4
+      \mark \markup { \tiny "(2)" }
+      \bar "|"
       \exportOK la\breve si\breve la4
+      \mark \markup { \tiny "(3)" }
       \bar "|"
       \exportOK la4 fad\breve sold\breve fad4
+      \mark \markup { \tiny "(4)" }
       \bar "|"
       \exportOK fad4 mi\breve fad\breve re4
-      \break
-      \bar "|" \override HorizontalBracketText.text = \markup { \italic "sauf pour doxologie" }
-      \exportOK re\breve \startGroup mi\breve re4
+      \mark \markup { \tiny "(5)" }
       \bar "|"
-      \exportOK re4 sol\breve mi\breve re4 \stopGroup
+      \break
+      \exportOK re\breve mi\breve re4
+      \mark \markup { \tiny "(6)" }
+      \bar "|"
+      \exportOK re4 sol\breve mi\breve re4
       \bar "|."
     }
   >>

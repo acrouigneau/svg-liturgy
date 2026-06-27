@@ -9,7 +9,7 @@
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
-      \override InstrumentName.X-offset = #2 \override InstrumentName.Y-offset = #2.5 instrumentName = \markup { \box "1B+1" }
+      \override InstrumentName.X-offset = #4 \override InstrumentName.Y-offset = #-5.6 instrumentName = \markup { \box "1B+1" }
     }
     {
       \global
@@ -20,8 +20,8 @@
         \exportOK la'\breve sib\breve la8[ sol] la4
         \bar "|"
         \exportOK la\breve sol\breve la8 re,4
-        \bar "||"
-        la'\breve \flexe sol4
+        \flexBar
+        la'\breve sol4
         \bar "|."
       }
     }

@@ -58,5 +58,8 @@ Refrain =
       \new Lyrics \lyricsto "Sop" { \Refrain }
     >>
   >>
-  \layout { ragged-last = ##t}
+  \layout {
+    ragged-right = ##t
+    ragged-last = ##t
+  }
 }

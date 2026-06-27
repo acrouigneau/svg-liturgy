@@ -15,7 +15,7 @@ timeLine = {
 
 accords = \chordmode {
   \GlobalChords
-  s4. s2. s s s
+  do4.:m sib4. fa:m do2.:m reb do
   fa\breve:m s4 do :m reb\breve s4 do fa\breve:m s4
 }
 
@@ -48,5 +48,8 @@ Refrain =
       \new Lyrics \lyricsto "Sop" { \Refrain }
     >>
   >>
-  \layout { ragged-last = ##t }
+  \layout {
+    ragged-right = ##t
+    ragged-last = ##t
+  }
 }

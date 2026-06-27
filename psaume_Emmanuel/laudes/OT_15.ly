@@ -14,7 +14,7 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      re\breve:m s4. sol\breve:m \parenthesize la8 re4:m re\breve:m la4
+      re\breve:m s8 sib4 sol\breve:m \parenthesize s8 re4:m re\breve:m la4:m/re
     }
     \new Staff \with {
       \remove "Time_signature_engraver"

@@ -26,8 +26,8 @@
       \exportOK mi'\breve la4
       \bar "|"
       \exportOK la\breve \stemUp si8[ sol8] la4
-      \bar "||"
-      mi\breve \flexe re4
+      \flexBar
+      mi\breve re4
       \bar "|."
     }
   >>

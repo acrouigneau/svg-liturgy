@@ -25,8 +25,8 @@
       \exportOK la'\breve do\breve sol4
       \bar "|"
       \exportOK sol\breve fa8 sol la4
-      \bar "||"
-      la\breve \flexe sol4
+      \flexBar
+      la\breve sol4
       \bar "|."
     }
   >>

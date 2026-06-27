@@ -5,7 +5,7 @@
 \header {
   %title = "Cantique de l'Ancien Testament 1"
   tagline = ##f
-  %copyright = "2B Chanter l'office"
+  %copyright = "2D Chanter l'office"
 }
 
-\include "../../include/2b.ily"
+\include "../../include/2d.ily"

@@ -2,14 +2,14 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      sib\breve mib/re mib4
-      mib\breve sib do8:m7 sib4/re
-      mib\breve/sol do:m7 sol4:m/re
-      do\breve:m7 sib/re mib4
+      mib\breve:m sib sol4:m
+      mib\breve sib s8 sib4
+      mib\breve	 do:m7 sol4:m
+      mib\breve sib mib4
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
-      \override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #1.3 instrumentName = \markup { \box "P14" }
+      \override InstrumentName.X-offset = #4 \override InstrumentName.Y-offset = #-6.2 instrumentName = \markup { \box "P14" }
     }
     \relative
     {

@@ -16,27 +16,12 @@ timeLine = {
 
 Soprane = \relative {
   \timeLine
-  \exportOK la'4 la la la sol sol fa2 mi \breathe mi4 mi mi mi mi2 mi\fermata
+  \exportOK la'4 la la la sol sol fa2 mi \breathe mi4 mi mi mi mi2 mi\fermata \bar "||" \break
+  mi\breve re8 mi4 \bar "|"
+  mi\breve fa mi2 \bar "|"
+  mi\breve re8 do\breve si2
   \bar "|."
 }
-Alto = \relative {
-  \timeLine
-  mi'4 mi mi mi mi mi do2
-  sol sol4 sol la la la2 sold
-}
-
-Tenor = \relative {
-  \timeLine
-  \clef bass
-  do'4 do do do si si la( si) do2 \breathe do4 do
-  do do si2 si
-}
-Basse = \relative {
-  \timeLine \clef bass
-  la,4 la la la mi' mi fa2
-  do do4 do la la mi'2 mi\fermata
-}
-
 refrainWords =
 \lyricmode {
   \GlobalLyrics
@@ -46,16 +31,20 @@ refrainWords =
 \score {
   \new ChoirStaff
   <<
+    \new ChordNames\chords {
+      \GlobalChords
+      la1:m mi2:m fa do s1 mi2:4 mi
+      la\breve:m s4. s\breve re\breve :m7 mi2
+      do\breve s8 la\breve:m mi2
+    }
     \new Staff \with {\remove "Time_signature_engraver"}
     <<
       \new Voice = "Soprano" { \voiceOne \Soprane }
-      \new Voice = "Alto" { \voiceTwo \Alto }
       \new Lyrics \lyricsto "Soprano" { \refrainWords }
     >>
-    \new Staff \with {\remove "Time_signature_engraver"}
-    <<
-      \new Voice = "Tenor" { \voiceThree \Tenor }
-      \new Voice = "Basse" { \voiceFour \Basse }
-    >>
   >>
+  \layout {
+    ragged-right = ##t
+    ragged-last = ##t
+  }
 }

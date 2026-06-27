@@ -12,7 +12,7 @@
     \new ChordNames \chords {
       \GlobalChords
       la\breve:m s4 mi:m
-      fa\breve \parenthesize mi8:m la4:m
+      fa\breve s8 la4:m
       la\breve:m mi4:m
     }
     \new Staff \with {
@@ -27,8 +27,8 @@
       \exportOK la'\breve do8[ la8] sol4
       \bar "|"
       \exportOK la\breve sol8 la4
-      \bar "||"
-      la\breve \flexe sol4
+      \flexBar
+      la\breve sol4
       \bar "|."
     }
   >>

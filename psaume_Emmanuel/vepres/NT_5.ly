@@ -17,30 +17,33 @@ timeLine = {
 
 accords = \chordmode {
   \GlobalChords
-  s4 do2.:m sib4.:4 sib fa2.:m do:m lab4. fa:m/lab fa:m sol:7 do2.:m
+  s4 do2.:m sib fa:m do:m lab4. fa2.:m sol4.:7 do2.:m
   do\breve:m s4 fa:m fa\breve:m s4 do:m do\breve:m fa4:m
 }
 
 sopMusic = \relative {
   do'8 re
-  mib4.~mib8 mib fa8
-  fa4.~fa8 fa sol
-  lab4.~lab8 sol fa
-  sol4.~ sol8 \breathe sol sib
+  mib4._~mib8 mib fa8
+  fa4._~fa8 fa sol
+  lab4._~lab8 sol fa
+  sol4.~ sol8 \breathe sol sib \break
+  \newSpacingSection
+  \override Score.SpacingSpanner.spacing-increment = #1.5
   do4. do4 do8
   do4. ( si4.) do2. \bar "|." \break
-
+  \newSpacingSection
+  \revert Score.SpacingSpanner.spacing-increment
   % Ton de la psalmodie
   \cadenzaOn
   sol\breve fa8[ sol] lab4 \bar "|"
-  lab\breve sol8[ fa] sol4 \bar"||"
-  sol\breve \flexe fa4 \bar "|."
+  lab\breve sol8[ fa] sol4 \flexBar
+  sol\breve fa4 \bar "|."
 }
 
 refrainWords =
 \lyricmode {
   \GlobalLyrics
-  Jé -- sus -- Christ est Sei -- gneur, à la gloi -- re du Père,
+  Jé -- sus -- Christ __ est Sei -- gneur, __ à la gloi __ re du Père,
   à la gloi -- re du Pè __ re.
 }
 
@@ -53,5 +56,8 @@ refrainWords =
       \new Lyrics \lyricsto "Soprano" { \refrainWords }
     >>
   >>
-  \layout { ragged-last = ##t }
+  \layout {
+    ragged-right = ##t
+    ragged-last = ##t
+  }
 }

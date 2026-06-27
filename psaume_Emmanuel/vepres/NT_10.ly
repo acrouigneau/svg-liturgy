@@ -30,8 +30,8 @@ Soprane = \relative {
   \exportOK fad\breve mi8[ fad8] sol4
   \bar "|"
   \exportOK sol\breve la8[ sol8] fad4
-  \bar "||"
-  fad\breve \flexe mi4
+  \flexBar
+  fad\breve mi4
   \bar "|."
 }
 
@@ -50,5 +50,8 @@ refrainWords = \lyricmode {
       \new Lyrics \lyricsto "Soprane" { \refrainWords }
     >>
   >>
-  \layout { ragged-last = ##t }
+  \layout {
+    ragged-right = ##t
+    ragged-last = ##t
+  }
 }

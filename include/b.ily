@@ -2,11 +2,11 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      sol\breve:m s4 fa:m fa\breve:m sol4 do:m do\breve:m fa4:m
+      sol\breve:m s4 fa:m fa\breve:m sol4:m do:m do\breve:m fa4:m/do
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
-      \override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #2.5 instrumentName = \markup { \box "B" }
+      \override InstrumentName.X-offset = #4 \override InstrumentName.Y-offset = #-5.5 instrumentName = \markup { \box "B" }
     }
     \relative
     {
@@ -16,8 +16,8 @@
       \exportOK sol'\breve fa8[ sol] lab4
       \bar "|"
       \exportOK lab\breve sol8[ fa] sol4
-      \bar "||"
-      sol\breve \flexe fa4
+      \flexBar
+      sol\breve fa4
       \bar "|."
     }
   >>

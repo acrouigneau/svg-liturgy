@@ -2,13 +2,13 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      sol\breve:m do:m sib4/re
+      sol\breve:m do:m sib4
       mib\breve fa sol4:m
       sol\breve:m do4:m
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
-      \override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #1.3 instrumentName = \markup { \box "D42" }
+      \override InstrumentName.X-offset = #4 \override InstrumentName.Y-offset = #-6.2 instrumentName = \markup { \box "D42" }
     }
     \relative
     {
@@ -18,8 +18,8 @@
       \exportOK sib'\breve do\breve sib4
       \bar "|"
       \exportOK sib\breve la\breve sol4
-      \bar "||"
-      sib\breve \flexe sol4
+      \flexBar
+      sib\breve sol4
       \bar "|."
     }
   >>

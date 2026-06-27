@@ -5,11 +5,11 @@
       do\breve:7 fa4
       sol\breve:7 do4
       do\breve fa4:4
-      fa\breve/do \parenthesize do8:4 do4
+      fa\breve s8 do4
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
-      \override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #1.3 instrumentName = \markup { \tiny \box "MdP" }
+      \override InstrumentName.X-offset = #4 \override InstrumentName.Y-offset = #-5.5 instrumentName = \markup { \tiny \box "MdP" }
     }
     \relative
     {
