@@ -39,10 +39,10 @@
       \exportOK la4 fad\breve sold\breve fad4
       \mark \markup { \tiny "(4)" }
       \bar "|"
+      \break
       \exportOK fad4 mi\breve fad\breve re4
       \mark \markup { \tiny "(5)" }
       \bar "|"
-      \break
       \exportOK re\breve mi\breve re4
       \mark \markup { \tiny "(6)" }
       \bar "|"

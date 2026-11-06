@@ -2,7 +2,7 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      re\breve:m mi:m la4:m fa\breve sib sol4 re\breve:m mi4:m
+      re\breve:m mi:m la4:m fa\breve sib re4:m re\breve:m mi4:m
     }
     \new Staff \with {
       \remove "Time_signature_engraver"

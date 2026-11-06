@@ -14,7 +14,7 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      la1:m fa2 sol do
+      do1 fa2 sol do
     }
     \new Staff \with {
       \override InstrumentName.X-offset = #0.5 \override InstrumentName.Y-offset = #2.8 instrumentName = \markup { \box "Berthier" }

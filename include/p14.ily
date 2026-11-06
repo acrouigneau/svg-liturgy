@@ -2,9 +2,9 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      mib\breve:m sib sol4:m
+      mib\breve sib sol4:m
       mib\breve sib s8 sib4
-      mib\breve	 do:m7 sol4:m
+      mib\breve do:m7 sol4:m
       mib\breve sib mib4
     }
     \new Staff \with {

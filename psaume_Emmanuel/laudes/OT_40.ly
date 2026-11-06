@@ -14,7 +14,7 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      mi2:m do sol re mi:m la:m/do re mi
+      mi2:m do sol re mi:m la:m/do re mi:m
     }
     \new Staff
     \relative

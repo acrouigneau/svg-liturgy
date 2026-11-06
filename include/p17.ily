@@ -2,8 +2,8 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      fad\breve:m dod\breve:m6 re4 si\breve:m/re mi4
-      dod\breve:m7 si:m/re mi4 dod\breve:m7 dod\breve:m6 fad4:m
+      fad\breve:m dod\breve:m re4 si\breve:m/re mi4
+      dod\breve:m si:m/re mi4 dod\breve:m7 dod\breve:m fad4:m
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
