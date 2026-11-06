@@ -1,6 +1,5 @@
 \version "2.24.3"
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Psaume 129"
@@ -11,8 +10,8 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      mi\breve:m s4 la:m6+/mi
-      re\breve:7 si4:m mi:m
+      e\breve:m s4 a:m6+/e
+      d\breve:7 b4:m e:m
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
@@ -21,11 +20,11 @@
     \relative
     {
       \global
-      \key sol \major
+      \key g \major
       \cadenzaOn
-      \exportOK mi'\breve fad8[ sol] fad4
+      \exportOK e'\breve fis8[ g] fis4
       \bar "|"
-      \exportOK fad\breve mi8[ re] mi4
+      \exportOK fis\breve e8[ d] e4
       \bar "|."
     }
   >>

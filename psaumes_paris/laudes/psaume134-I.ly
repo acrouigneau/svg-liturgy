@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Psaume 134 (lundi IV, laudes)"
@@ -12,13 +11,13 @@
   \relative
   {
     \global
-    \key do \major
+    \key c \major
     \cadenzaOn
-    \exportOK do'\breve <do mi sol>1 <do fa la>4
+    \exportOK c'\breve <c e g>1 <c f a>4
     \bar "|"
-    <mi sol do>\breve <do la'>1 sol'4( fa) <do mi sol>4
+    <e g c>\breve <c a'>1 g'4( f) <c e g>4
     \flexBar
-    do\breve <la do>4
+    c\breve <a c>4
     \bar "|."
   }
 }

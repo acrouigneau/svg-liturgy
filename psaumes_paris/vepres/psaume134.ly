@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Psaume 134 I (vendredi III, vêpres)"
@@ -12,13 +11,13 @@
   \relative
   {
     \global
-    \key sib \major
+    \key bes \major
     \cadenzaOn
-    \exportOK fa'\breve sol1 sib4
+    \exportOK f'\breve g1 bes4
     \bar "|"
-    \exportOK sib\breve sol1 fa4
+    \exportOK bes\breve g1 f4
     \flexBar
-    fa\breve re4
+    f\breve d4
     \bar "|."
   }
 }

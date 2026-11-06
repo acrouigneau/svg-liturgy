@@ -1,6 +1,5 @@
 \version "2.24.3"
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Cantique du Nouveau Testament 9"
@@ -10,36 +9,36 @@
 
 timeLine = {
   \global
-  \key sol \major
+  \key g \major
   \partial 4*2
 }
 
 accords = \chordmode {
   \GlobalChords
-  mi2:m la:m mi:m re mi:m re si4:4 si:m7 mi2:m
-  mi\breve:m \parenthesize si8:m do4
-  la\breve:m mi4:m si
-  do\breve la4:m mi:m
-  la\breve:m mi4:m si
+  e2:m a:m e:m d e:m d b4:4 b:m7 e2:m
+  e\breve:m \parenthesize b8:m c4
+  a\breve:m e4:m b
+  c\breve a4:m e:m
+  a\breve:m e4:m b
 }
 
 Soprane = \relative {
-  si'4 la8 si
-  do4 si8 la
-  si4. mi,8
-  la4 la8 si
-  sol2 \breathe
-  fad4 fad8 sol
-  mi4 re
-  mi2 \bar "|." \break
+  b'4 a8 b
+  c4 b8 a
+  b4. e,8
+  a4 a8 b
+  g2 \breathe
+  fis4 fis8 g
+  e4 d
+  e2 \bar "|." \break
   \cadenzaOn
-  \exportOK mi\breve fad8 sol4
+  \exportOK e\breve fis8 g4
   \bar "|"
-  \exportOK la\breve si8[ do8] si4
+  \exportOK a\breve b8[ c8] b4
   \bar "|"
-  \exportOK do\breve re8[ do8] si4
+  \exportOK c\breve d8[ c8] b4
   \bar "|"
-  \exportOK la\breve si8[ do8] si4
+  \exportOK a\breve b8[ c8] b4
   \bar "|."
 }
 

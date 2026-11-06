@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Psaume 46 alternatif"
@@ -14,22 +13,22 @@ voltaOption = \markup "(4), (5)"
   \relative
   {
     \global
-    \key mib \major
+    \key es \major
     \cadenzaOn
     \repeat volta 2{
-    \exportOK sib'\breve do1 sib4
+    \exportOK bes'\breve c1 bes4
     \bar "|"
-    \exportOK mib,\breve sib'1 lab4 sol4
+    \exportOK es,\breve bes'1 as4 g4
     }
-    \exportOK do,\breve re1 mib4
+    \exportOK c,\breve d1 es4
     \bar "|"
     \set Score.repeatCommands = #(list(list 'volta voltaOption))
-    \exportOK mib\breve fa1 sol4
+    \exportOK es\breve f1 g4
     \bar "|"
-    \exportOK lab\breve sol4 fa4
+    \exportOK as\breve g4 f4
     \set Score.repeatCommands = #'((volta #f))
     \bar "|"
-    \exportOK sib\breve lab1 sol4
+    \exportOK bes\breve as1 g4
     \bar "|."
   }
 }

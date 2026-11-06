@@ -2,7 +2,7 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      la\breve:m s mi4:m re\breve:m mi\breve:m s4 la:m la\breve:m mi4:m
+      a\breve:m s e4:m d\breve:m e\breve:m s4 a:m a\breve:m e4:m
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
@@ -11,13 +11,13 @@
     \relative
     {
       \global
-      \key do \major
+      \key c \major
       \cadenzaOn
-      \exportOK la'\breve do\breve si4
+      \exportOK a'\breve c\breve b4
       \bar "|"
-      \exportOK la\breve sol\breve fa8[ sol] la4
+      \exportOK a\breve g\breve f8[ g] a4
       \flexBar
-      la\breve sol4
+      a\breve g4
       \bar "|."
     }
   >>

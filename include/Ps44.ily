@@ -2,7 +2,7 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      re\breve s fad4:m re\breve sol la4 fad\breve sol s8 re4
+      d\breve s fis4:m d\breve g a4 fis\breve g s8 d4
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
@@ -11,13 +11,13 @@
     \relative
     {
       \global
-      \key re \major
+      \key d \major
       \cadenzaOn
-      \exportOK re'\breve fad la4
+      \exportOK d'\breve fis a4
       \bar "|" \override HorizontalBracketText.text = \markup { \italic "sauf v.17-18" }
-      \exportOK la\breve \startGroup si la4 \stopGroup
+      \exportOK a\breve \startGroup b a4 \stopGroup
       \bar "|"
-      \exportOK la\breve sol la8 fad4
+      \exportOK a\breve g a8 fis4
       \bar "|."
     }
   >>

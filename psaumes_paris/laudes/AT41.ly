@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Cantique de l'Ancien Testament 41"
@@ -12,15 +11,15 @@
   \relative
   {
     \global
-    \key fa \major
+    \key f \major
     \cadenzaOn
-    \exportOK la'\breve
-\bar "|" do\breve
-\bar "|" la4
+    \exportOK a'\breve
+\bar "|" c\breve
+\bar "|" a4
     \bar "|"
-    \exportOK la\breve
-\bar "|" sol\breve
-\bar "|" fa4
+    \exportOK a\breve
+\bar "|" g\breve
+\bar "|" f4
     \bar "|."
   }
   \addlyrics{

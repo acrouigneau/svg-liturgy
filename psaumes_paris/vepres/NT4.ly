@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Cantique du Nouveau Testament 4"
@@ -7,10 +6,10 @@
   copyright = "Psalmodie du séminaire de Paris"
 }
 
-armure = { \key fa \major \time 6/8  }
+armure = { \key f \major \time 6/8  }
 
-Soprane   = \relative { \global fa'8 fa mi re fa sol la4. la4 la8 la la la si sol sol la2. \bar "|." }
-Alto      = \relative { \global fa'8 fa mi re re mi  do4. do4 mi8 re mi fa mi mi  re  do2. \bar "|." }
+Soprane   = \relative { \global f'8 f e d f g a4. a4 a8 a a a b g g a2. \bar "|." }
+Alto      = \relative { \global f'8 f e d d e  c4. c4 e8 d e f e e  d  c2. \bar "|." }
 
 Refrain =
 \lyricmode { Bé- ni sois- tu, no- tre Pè- re, qui nous as bé- nis dans le Christ. }

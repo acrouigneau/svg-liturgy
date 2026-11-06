@@ -1,6 +1,5 @@
 \version "2.24.3"
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Cantique de l'Ancien Testament 30"
@@ -11,7 +10,7 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      do\breve fa4 re\breve:m s4 sol4 do\breve s4
+      c\breve f4 d\breve:m s4 g4 c\breve s4
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
@@ -20,13 +19,13 @@
     \relative
     {
       \global
-      \key do \major
+      \key c \major
       \cadenzaOn
-      \exportOK sol'\breve la4
+      \exportOK g'\breve a4
       \bar "|"
-      \exportOK la\breve do8[ la] sol4
+      \exportOK a\breve c8[ a] g4
       \bar "||"
-      sol\breve \flexe mi4
+      g\breve \flexe e4
       \bar "|."
     }
   >>

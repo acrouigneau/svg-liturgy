@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Cantique du Nouveau Testament 6"
@@ -7,10 +6,10 @@
   copyright = "Psalmodie du séminaire de Paris"
 }
 
-armure = { \key fa \major \time 2/4 \partial 4 }
+armure = { \key f \major \time 2/4 \partial 4 }
 
-Soprane   = \relative { \global fa'8 mi re4 fa8 sol la4 sol8 la sib sol sol fa la2 \bar "|." }
-Alto      = \relative { \global fa'8 mi re4 re8 mi fa4 do8 do sol' fa mi re <mi dod>2 \bar "|." }
+Soprane   = \relative { \global f'8 e d4 f8 g a4 g8 a bes g g f a2 \bar "|." }
+Alto      = \relative { \global f'8 e d4 d8 e f4 c8 c g' f e d <e cis>2 \bar "|." }
 
 Refrain =
 \lyricmode { Gloire à toi Jé sus Christ pre mier né d'en tre les "morts !" }

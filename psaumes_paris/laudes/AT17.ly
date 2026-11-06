@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Cantique de l'Ancien Testament 17"
@@ -12,13 +11,13 @@
   \relative
   {
     \global
-    \key fa \major
+    \key f \major
     \cadenzaOn
-    <la' fa>\breve <sol do,>4 <fa re>4
+    <a' f>\breve <g c,>4 <f d>4
     \bar "|"
-    <fa re>\breve <sol do,>1 <la fa>4
+    <f d>\breve <g c,>1 <a f>4
     \flexBar
-    <la fa>\breve <sol do,>4
+    <a f>\breve <g c,>4
     \bar "|."
   }
 }

@@ -2,9 +2,9 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      fa\breve do la4:m do\breve/mi do fa4
-      sib\breve re/la sol4:m do\breve/mi do:7 fa4
-      re\breve/fa dod:dim/mi re4:m do\breve/mi do:7 fa4
+      f\breve c a4:m c\breve/e c f4
+      bes\breve d/a g4:m c\breve/e c:7 f4
+      d\breve/f cis:dim/e d4:m c\breve/e c:7 f4
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
@@ -13,22 +13,22 @@
     \relative
     {
       \global
-      \key fa \major
+      \key f \major
       \cadenzaOn  \override HorizontalBracketText.text = \markup { \italic "sauf pour doxologie" }
-      \exportOK la'\breve sol\breve fa4
+      \exportOK a'\breve g\breve f4
       \bar "|"
-      \exportOK do'\breve sib\breve la4
+      \exportOK c'\breve bes\breve a4
       \bar "|"
-      \exportOK re\breve
+      \exportOK d\breve
       \startGroup
-      \exportOK do\breve sib4
+      \exportOK c\breve bes4
       \bar "|"
-      \exportOK do\breve sib\breve la4
+      \exportOK c\breve bes\breve a4
       \stopGroup
       \bar "|" \break
-      \exportOK re,\breve mi\breve fa4
+      \exportOK d,\breve e\breve f4
       \bar "|"
-      \exportOK do'\breve  sib\breve la4
+      \exportOK c'\breve  bes\breve a4
       \bar "|."
     }
 

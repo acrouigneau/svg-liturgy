@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Psaume 28"
@@ -12,13 +11,13 @@
   \relative
   {
     \global
-    \key re \major
+    \key d \major
     \cadenzaOn
-    <re' la'>\breve <mi si'>1 <fad la>4
+    <d' a'>\breve <e b'>1 <fis a>4
     \bar "|"
-    <fad la>\breve <re fad>1 <mi la>4
+    <fis a>\breve <d fis>1 <e a>4
     \flexBar
-    <re la'>\breve <si fad'>4
+    <d a'>\breve <b fis'>4
     \bar "|."
   }
 }

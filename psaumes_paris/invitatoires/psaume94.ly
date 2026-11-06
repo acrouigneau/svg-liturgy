@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Psaume 94"
@@ -12,19 +11,19 @@
   \relative
   {
     \global
-    \key re \major
+    \key d \major
     \cadenzaOn
-    \exportOK re'\breve^\markup { 1 } fad1 la4
+    \exportOK d'\breve^\markup { 1 } fis1 a4
     \bar "|"
-    \exportOK la\breve^\markup { 2 } si1 la4
+    \exportOK a\breve^\markup { 2 } b1 a4
     \bar "|"
-    \exportOK la4^\markup { 3 } fad\breve sold1 fad4
+    \exportOK a4^\markup { 3 } fis\breve gis1 fis4
     \bar "|"
-    \exportOK fad4^\markup { 4 } mi\breve fad1 re4
+    \exportOK fis4^\markup { 4 } e\breve fis1 d4
     \bar "|"
-    \exportOK si4^\markup { (5) } re\breve mi1 re4
+    \exportOK b4^\markup { (5) } d\breve e1 d4
     \bar "|"
-    \exportOK re4^\markup { (6) } sol\breve mi1 re4
+    \exportOK d4^\markup { (6) } g\breve e1 d4
     \bar "|."
   }
 }

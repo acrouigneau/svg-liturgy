@@ -1,6 +1,5 @@
 \version "2.24.3"
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 
 
@@ -24,22 +23,22 @@ voltaOption = \markup "(4), (5)"
  }
  \relative
  { \global
- \key mib \major
+ \key es \major
  \cadenzaOn
  \repeat volta 2{
- \exportOK sib'\breve do sib4
+ \exportOK bes'\breve c bes4
  \bar "|"
- \exportOK mib,\breve sib' lab8 sol4
+ \exportOK es,\breve bes' as8 g4
  }
- \exportOK do,\breve re\breve mib4
+ \exportOK c,\breve d\breve es4
  \bar "|"
  \set Score.repeatCommands = #(list(list 'volta voltaOption))
- \exportOK mib\breve fa sol4
+ \exportOK es\breve f g4
  \bar "|"
- \exportOK lab\breve sol8 fa4
+ \exportOK as\breve g8 f4
  \set Score.repeatCommands = #'((volta #f))
  \bar "|"
- \exportOK sib\breve lab sol4
+ \exportOK bes\breve as g4
  \bar "|."
  } >>
 }

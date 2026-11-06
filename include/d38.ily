@@ -2,9 +2,9 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      sib\breve do:m sol4:m
-      sib\breve do:m s4 sib
-      sib\breve mib4
+      bes\breve c:m g4:m
+      bes\breve c:m s4 bes
+      bes\breve es4
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
@@ -13,13 +13,13 @@
     \relative
     {
       \global
-      \key sib \major
+      \key bes \major
       \cadenzaOn \stemUp
-      \exportOK sib'\breve do\breve sib4
+      \exportOK bes'\breve c\breve bes4
       \bar "|"
-      \exportOK sib\breve sol\breve sib8[ do] sib4
+      \exportOK bes\breve g\breve bes8[ c] bes4
       \flexBar
-      sib\breve sol4 \bar "|."
+      bes\breve g4 \bar "|."
     }
   >>
 }

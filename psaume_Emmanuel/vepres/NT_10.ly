@@ -1,6 +1,5 @@
 \version "2.24.3"
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Cantique du Nouveau Testament 10"
@@ -9,29 +8,29 @@
 
 timeLine = {
   \global
-  \key sol \major
+  \key g \major
   \time 6/8
   \partial 8*2
 }
 
 accords = \chordmode {
   \GlobalChords
-  s4 do4./sol sol/re la:4 la fa do/sol re:4 re4
-  re\breve s4 do sol\breve s4 re re\breve do4
+  s4 c4./g g/d a:4 a f c/g d:4 d4
+  d\breve s4 c g\breve s4 d d\breve c4
 }
 
 Soprane = \relative {
-  la'8 si
-  do4 si16 la si8 la sol
-  la4. la4 \breathe re,8
-  fa4 fa8 sol mi sol
-  la4. ( la4) \bar "||" \break
+  a'8 b
+  c4 b16 a b8 a g
+  a4. a4 \breathe d,8
+  f4 f8 g e g
+  a4. ( a4) \bar "||" \break
   \cadenzaOn
-  \exportOK fad\breve mi8[ fad8] sol4
+  \exportOK fis\breve e8[ fis8] g4
   \bar "|"
-  \exportOK sol\breve la8[ sol8] fad4
+  \exportOK g\breve a8[ g8] fis4
   \flexBar
-  fad\breve mi4
+  fis\breve e4
   \bar "|."
 }
 

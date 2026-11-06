@@ -1,6 +1,5 @@
 \version "2.24.3"
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 
 
@@ -14,18 +13,18 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      mi2:m do sol re mi:m la:m/do re mi:m
+      e2:m c g d e:m a:m/c d e:m
     }
     \new Staff
     \relative
     {
       \global
-      \key sol \major
+      \key g \major
       \time 4/4
-      \exportOK si'8 si4 do8 do4. do8
-      \exportOK si8 si la sol la4. \breathe mi8
-      sol8 sol16 sol~ sol8 la la2
-      fad8 fad mi re mi2
+      \exportOK b'8 b4 c8 c4. c8
+      \exportOK b8 b a g a4. \breathe e8
+      g8 g16 g~ g8 a a2
+      fis8 fis e d e2
       \bar "|."
     }
     \addlyrics{

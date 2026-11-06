@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Cantique du Nouveau Testament 11"
@@ -7,22 +6,22 @@
   copyright = "Psalmodie du séminaire de Paris"
 }
 
-armure = { \key fa \major \cadenzaOn}
+armure = { \key f \major \cadenzaOn}
 
-Soprane   = \relative { \global do'4 do re8[  mi]
-\bar "|" fa4 fa8[ sol]
-\bar "|" la4 la r8 do
-\bar "|" re2
-\bar "|" do8[      sib       la la]
-\bar "|" sol2(
-\bar "|" sol)      \bar "|." }
-Alto      = \relative { \global do'4 do sib8[ sib]
-\bar "|" la4 re8[ do]
-\bar "|" fa4 fa r8 <fa la>
-\bar "|" <sib, fa'>2
-\bar "|" <re fa>8[ <mi sol>  fa fa]
-\bar "|" <do fa>2(
-\bar "|" <do mi>)  \bar "|." }
+Soprane   = \relative { \global c'4 c d8[  e]
+\bar "|" f4 f8[ g]
+\bar "|" a4 a r8 c
+\bar "|" d2
+\bar "|" c8[      bes       a a]
+\bar "|" g2(
+\bar "|" g)      \bar "|." }
+Alto      = \relative { \global c'4 c bes8[ bes]
+\bar "|" a4 d8[ c]
+\bar "|" f4 f r8 <f a>
+\bar "|" <bes, f'>2
+\bar "|" <d f>8[ <e g>  f f]
+\bar "|" <c f>2(
+\bar "|" <c e>)  \bar "|." }
 
 Refrain =
 \lyricmode { Gran- des, mer- veil- leu- ses tes œu- vres, Sei- gneur, Dieu de l'u- ni- vers ! }

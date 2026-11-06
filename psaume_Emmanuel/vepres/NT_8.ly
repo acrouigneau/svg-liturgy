@@ -1,6 +1,5 @@
 \version "2.24.3"
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Cantique du Nouveau Testament 8"
@@ -10,16 +9,16 @@
 timeLine = {
   \global
   \clef "treble"
-  \key la \minor
+  \key a \minor
   \cadenzaOn
 }
 
 Soprane = \relative {
   \timeLine
-  \exportOK la'4 la la la sol sol fa2 mi \breathe mi4 mi mi mi mi2 mi\fermata \bar "||" \break
-  mi\breve re8 mi4 \bar "|"
-  mi\breve fa mi2 \bar "|"
-  mi\breve re8 do\breve si2
+  \exportOK a'4 a a a g g f2 e \breathe e4 e e e e2 e\fermata \bar "||" \break
+  e\breve d8 e4 \bar "|"
+  e\breve f e2 \bar "|"
+  e\breve d8 c\breve b2
   \bar "|."
 }
 refrainWords =
@@ -33,9 +32,9 @@ refrainWords =
   <<
     \new ChordNames\chords {
       \GlobalChords
-      la1:m mi2:m fa do s1 mi2:4 mi
-      la\breve:m s4. s\breve re\breve :m7 mi2
-      do\breve s8 la\breve:m mi2
+      a1:m e2:m f c s1 e2:4 e
+      a\breve:m s4. s\breve d\breve :m7 e2
+      c\breve s8 a\breve:m e2
     }
     \new Staff \with {\remove "Time_signature_engraver"}
     <<

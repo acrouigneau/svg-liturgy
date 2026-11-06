@@ -11,13 +11,13 @@
  \relative
  {
   \global
-  \key sol \major
+  \key g \major
   \cadenzaOn
-  \exportOK sol'\breve sol la8 sol4
+  \exportOK g'\breve g a8 g4
   \bar "|"
-  \exportOK sol\breve sol fad8[ re] mi4
+  \exportOK g\breve g fis8[ d] e4
   \bar "||"
-  sol\breve \flexe mi4
+  g\breve \flexe e4
   \bar "|."
  }
  >>

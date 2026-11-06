@@ -1,6 +1,5 @@
 \version "2.24.3"
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 
 
@@ -14,7 +13,7 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      re\breve:m s8 sib4 sol\breve:m \parenthesize s8 re4:m re\breve:m la4:m/re
+      d\breve:m s8 bes4 g\breve:m \parenthesize s8 d4:m d\breve:m a4:m/d
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
@@ -23,13 +22,13 @@
     \relative
     {
       \global
-      \key fa \major
+      \key f \major
       \cadenzaOn
-      \exportOK fa'\breve la8 fa4
+      \exportOK f'\breve a8 f4
       \bar "|"
-      \exportOK sol\breve la8 re,4
+      \exportOK g\breve a8 d,4
       \bar "||"
-      fa\breve \flexe mi4
+      f\breve \flexe e4
       \bar "|."
     }
   >>

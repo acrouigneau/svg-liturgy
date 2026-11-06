@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Cantique de l'Ancien Testament 34"
@@ -12,13 +11,13 @@
   \relative
   {
     \global
-    \key sol \major
+    \key g \major
     \cadenzaOn
-    \exportOK sol'\breve fad4
+    \exportOK g'\breve fis4
     \bar "|"
-    \exportOK la\breve sol1 fad4
+    \exportOK a\breve g1 fis4
     \flexBar
-    sol\breve mi4
+    g\breve e4
     \bar "|."
   }
 }

@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Cantique du Nouveau Testament 10"
@@ -7,10 +6,10 @@
   copyright = "Psalmodie du séminaire de Paris"
 }
 
-armure = { \key sol \minor \time 2/4  \partial 4}
+armure = { \key g \minor \time 2/4  \partial 4}
 
-Soprane = \relative { \global sol'16 sol sol sol | re'4       \tuplet 3/2 {do8       sib       do}        | re4         \bar "|." }
-Baryton = \relative { \global sol'16 sol sol sol | <re la'>4  \tuplet 3/2 {<fa la>8  <fa sol>  <mib sol>} | <re la'>4   \bar "|." }
+Soprane = \relative { \global g'16 g g g | d'4       \tuplet 3/2 {c8       bes       c}        | d4         \bar "|." }
+Baryton = \relative { \global g'16 g g g | <d a'>4  \tuplet 3/2 {<f a>8  <f g>  <es g>} | <d a'>4   \bar "|." }
 
 Refrain =
 \lyricmode { Nous te ren- dons grâce, Ô no- tre Dieu ! }

@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Psaume 66 (invitatoire)"
@@ -12,15 +11,15 @@
   \relative
   {
     \global
-    \key fa \major
+    \key f \major
     \cadenzaOn
-    \exportOK do'\breve fa1 la4
+    \exportOK c'\breve f1 a4
     \bar "|"
-    \exportOK la\breve sol1 fa4
+    \exportOK a\breve g1 f4
     \bar "|"
-    \exportOK fa\breve mi4 re4
+    \exportOK f\breve e4 d4
     \bar "|"
-    \exportOK re\breve fa4 sol4
+    \exportOK d\breve f4 g4
     \bar "|."
   }
 }

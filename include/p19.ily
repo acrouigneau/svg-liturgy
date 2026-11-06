@@ -4,17 +4,17 @@
     \relative
     {
       \global
-      \key fa \major
+      \key f \major
       \time 6/8
-      la'4 sol8 do sib la
+      a'4 g8 c bes a
       \bar "|"
-      la4 r8 fa8 fa fa
+      a4 r8 f8 f f
       \bar "|"
-      sol sol sol la4.
+      g g g a4.
       \bar "|"
-      la8 sol fa re4 do8
+      a8 g f d4 c8
       \bar "|"
-      re2.
+      d2.
       \bar "||"
     }
     \addlyrics{
@@ -30,7 +30,7 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      fa\breve sib fa4 fa\breve s do4:7
+      f\breve bes f4 f\breve s c4:7
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
@@ -38,12 +38,12 @@
     }
     \relative
     {
-      \key fa \major
+      \key f \major
       \cadenzaOn
       \override TimeSignature.stencil = ##f
-      \exportOK la'\breve sib la4
+      \exportOK a'\breve bes a4
       \bar "|"
-      \exportOK la\breve fa sol4
+      \exportOK a\breve f g4
       \bar "|."
     }
   >>

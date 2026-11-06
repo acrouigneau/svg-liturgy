@@ -2,10 +2,10 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      sol\breve:m re8:m do4
-      do\breve s8 fa4
-      do\breve la:m/do s8 re4:m
-      sib\breve s8 do4
+      g\breve:m d8:m c4
+      c\breve s8 f4
+      c\breve a:m/c s8 d4:m
+      bes\breve s8 c4
 
     }
     \new Staff \with {
@@ -15,15 +15,15 @@
     \relative
     {
       \global
-      \key fa \major
+      \key f \major
       \cadenzaOn
-      \exportOK sib'\breve la8 sol4
+      \exportOK bes'\breve a8 g4
       \bar "|"
-      \exportOK sol\breve fa8 la4
+      \exportOK g\breve f8 a4
       \bar "|"
-      \exportOK sol\breve la\breve sol8 fa4
+      \exportOK g\breve a\breve g8 f4
       \bar "|"
-      \exportOK fa\breve mi8 sol4
+      \exportOK f\breve e8 g4
       \bar "|."
     }
   >>

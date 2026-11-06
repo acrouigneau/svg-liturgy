@@ -1,6 +1,5 @@
 \version "2.24.3"
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 
 
@@ -14,9 +13,9 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      re\breve si:m fad4:m fad\breve:m sol re4 s4 re\breve mi si4:m
-      s4 la\breve/dod fad/dod re4
-      re\breve la si4:m s4 sol\breve la re4
+      d\breve b:m fis4:m fis\breve:m g d4 s4 d\breve e b4:m
+      s4 a\breve/cis fis/cis d4
+      d\breve a b4:m s4 g\breve a d4
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
@@ -27,26 +26,26 @@
     \relative
     {
       \global
-      \key re \major
+      \key d \major
       \cadenzaOn
       \mark \markup { \tiny "(1)" }
-      \exportOK re'\breve fad\breve la4
+      \exportOK d'\breve fis\breve a4
       \mark \markup { \tiny "(2)" }
       \bar "|"
-      \exportOK la\breve si\breve la4
+      \exportOK a\breve b\breve a4
       \mark \markup { \tiny "(3)" }
       \bar "|"
-      \exportOK la4 fad\breve sold\breve fad4
+      \exportOK a4 fis\breve gis\breve fis4
       \mark \markup { \tiny "(4)" }
       \bar "|"
       \break
-      \exportOK fad4 mi\breve fad\breve re4
+      \exportOK fis4 e\breve fis\breve d4
       \mark \markup { \tiny "(5)" }
       \bar "|"
-      \exportOK re\breve mi\breve re4
+      \exportOK d\breve e\breve d4
       \mark \markup { \tiny "(6)" }
       \bar "|"
-      \exportOK re4 sol\breve mi\breve re4
+      \exportOK d4 g\breve e\breve d4
       \bar "|."
     }
   >>

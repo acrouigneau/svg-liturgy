@@ -1,6 +1,5 @@
 \version "2.26.0"
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 
 
@@ -12,20 +11,20 @@
 
 music = \relative {
   \global
-  \key la \major
+  \key a \major
   \cadenzaOn
 
-  \exportOK la'\breve^\markup { \tiny "1" } sold8 fad4
+  \exportOK a'\breve^\markup { \tiny "1" } gis8 fis4
   \bar "|"
-  \exportOK si8[ si] la[ la] la[ la] sold4
+  \exportOK b8[ b] a[ a] a[ a] gis4
   \bar "||" \mark \markup { \tiny "(2)" }
-  \exportOK la\breve fad8[ la] si4
+  \exportOK a\breve fis8[ a] b4
   \bar "|"
-  \exportOK dod8[ dod] la[ la] la[ la] si4
+  \exportOK cis8[ cis] a[ a] a[ a] b4
   \bar "||"
-  \exportOK sold\breve^\markup { \tiny "3" } la\breve fad8[ mi] re4
+  \exportOK gis\breve^\markup { \tiny "3" } a\breve fis8[ e] d4
   \bar "|"
-  \exportOK re8[ re] fad[ fad] fad[ fad] mi4
+  \exportOK d8[ d] fis[ fis] fis[ fis] e4
   \bar "|."
 }
 

@@ -1,6 +1,5 @@
 \version "2.24.3"
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Cantique du Nouveau Testament 5"
@@ -10,34 +9,34 @@
 
 timeLine = {
   \global
-  \key do \minor
+  \key c \minor
   \time 6/8
   \partial 8*2
 }
 
 accords = \chordmode {
   \GlobalChords
-  s4 do2.:m sib fa:m do:m lab4. fa2.:m sol4.:7 do2.:m
-  do\breve:m s4 fa:m fa\breve:m s4 do:m do\breve:m fa4:m
+  s4 c2.:m bes f:m c:m as4. f2.:m g4.:7 c2.:m
+  c\breve:m s4 f:m f\breve:m s4 c:m c\breve:m f4:m
 }
 
 sopMusic = \relative {
-  do'8 re
-  mib4._~mib8 mib fa8
-  fa4._~fa8 fa sol
-  lab4._~lab8 sol fa
-  sol4.~ sol8 \breathe sol sib \break
+  c'8 d
+  es4._~es8 es f8
+  f4._~f8 f g
+  as4._~as8 g f
+  g4.~ g8 \breathe g bes \break
   \newSpacingSection
   \override Score.SpacingSpanner.spacing-increment = #1.5
-  do4. do4 do8
-  do4. ( si4.) do2. \bar "|." \break
+  c4. c4 c8
+  c4. ( b4.) c2. \bar "|." \break
   \newSpacingSection
   \revert Score.SpacingSpanner.spacing-increment
   % Ton de la psalmodie
   \cadenzaOn
-  sol\breve fa8[ sol] lab4 \bar "|"
-  lab\breve sol8[ fa] sol4 \flexBar
-  sol\breve fa4 \bar "|."
+  g\breve f8[ g] as4 \bar "|"
+  as\breve g8[ f] g4 \flexBar
+  g\breve f4 \bar "|."
 }
 
 refrainWords =

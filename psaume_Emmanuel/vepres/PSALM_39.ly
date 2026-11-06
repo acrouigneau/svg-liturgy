@@ -1,6 +1,5 @@
 \version "2.24.3"
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Psaume 39"
@@ -20,13 +19,13 @@
     \relative
     {
       \global
-      \key fa \major
+      \key f \major
       \cadenzaOn
-      \exportOK la'\breve do\breve sol4
+      \exportOK a'\breve c\breve g4
       \bar "|"
-      \exportOK sol\breve fa8 sol la4
+      \exportOK g\breve f8 g a4
       \flexBar
-      la\breve sol4
+      a\breve g4
       \bar "|."
     }
   >>

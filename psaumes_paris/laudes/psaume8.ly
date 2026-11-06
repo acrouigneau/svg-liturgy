@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Psaume 8"
@@ -12,15 +11,15 @@
   \relative
   {
     \global
-    \key re \major
+    \key d \major
     \cadenzaOn
-    \exportOK re'\breve fad1 la4
+    \exportOK d'\breve fis1 a4
     \bar "|"
-    \exportOK la\breve si1 la4
+    \exportOK a\breve b1 a4
     \bar "|"
-    \exportOK la4 fad\breve sold1 fad4
+    \exportOK a4 fis\breve gis1 fis4
     \bar "|"
-    \exportOK fad mi\breve fad1 re4
+    \exportOK fis e\breve fis1 d4
     \bar "|."
   }
 }

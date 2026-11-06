@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Psaume 130"
@@ -12,11 +11,11 @@
   \relative
   {
     \global
-    \key fa \major
+    \key f \major
     \cadenzaOn
-    \exportOK la'\breve do1 la4
+    \exportOK a'\breve c1 a4
     \bar "|"
-    \exportOK sol\breve la4
+    \exportOK g\breve a4
     \bar "|."
   }
 }

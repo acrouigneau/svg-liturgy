@@ -1,6 +1,5 @@
 \version "2.24.3"
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Psaume 96"
@@ -11,7 +10,7 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      do\breve fa4 mi\breve:m s4 la:m do\breve sol4
+      c\breve f4 e\breve:m s4 a:m c\breve g4
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
@@ -20,13 +19,13 @@
     \relative
     {
       \global
-      \key do \major
+      \key c \major
       \cadenzaOn
-      \exportOK do''\breve la4
+      \exportOK c''\breve a4
       \bar "|"
-      \exportOK sol\breve si8[ sol] la4
+      \exportOK g\breve b8[ g] a4
       \bar "||"
-      \exportOK do\breve \flexe si4
+      \exportOK c\breve \flexe b4
       \bar "|."
     }
   >>

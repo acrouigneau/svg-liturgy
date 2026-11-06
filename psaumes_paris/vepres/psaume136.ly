@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Psaume 136"
@@ -15,26 +14,26 @@ voltaDoxologie =  \markup "Doxologie"
   \relative
   {
     \global
-    \key do \major
+    \key c \major
     \cadenzaOn
-    \exportOK la'\breve do1 si4
+    \exportOK a'\breve c1 b4
     \bar "|"
-    \exportOK si\breve la1 sold4
+    \exportOK b\breve a1 gis4
     \bar "|"
-    \exportOK sold\breve la1 si4 do si4
+    \exportOK gis\breve a1 b4 c b4
     \bar "|"
     \set Score.repeatCommands = #(list(list 'volta voltaPsaume))
     {
-      \exportOK mi,\breve la1 sold4
+      \exportOK e,\breve a1 gis4
       \bar "|"
-      \exportOK sold\breve fa1 mi4
+      \exportOK gis\breve f1 e4
       \flexBar
     }
     
     \set Score.repeatCommands = #'((volta #f))
     \set Score.repeatCommands = #(list(list 'volta voltaDoxologie))
     {
-      mi\breve la1 sold fa4 mi4        
+      e\breve a1 gis f4 e4        
     }
     
     \set Score.repeatCommands = #'((volta #f))

@@ -1,6 +1,5 @@
 \version "2.24.3"
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Psaume 113 A"
@@ -11,8 +10,8 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      la\breve:m fa4 re\breve:m mi4:m la:m
-      la\breve:m sol4/la
+      a\breve:m f4 d\breve:m e4:m a:m
+      a\breve:m g4/a
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
@@ -21,13 +20,13 @@
     \relative
     {
       \global
-      \key sol \major
+      \key g \major
       \cadenzaOn
-      \exportOK mi'\breve la4
+      \exportOK e'\breve a4
       \bar "|"
-      \exportOK la\breve \stemUp si8[ sol8] la4
+      \exportOK a\breve \stemUp b8[ g8] a4
       \flexBar
-      mi\breve re4
+      e\breve d4
       \bar "|."
     }
   >>

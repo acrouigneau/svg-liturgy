@@ -2,10 +2,10 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      mib\breve sib sol4:m
-      mib\breve sib s8 sib4
-      mib\breve do:m7 sol4:m
-      mib\breve sib mib4
+      es\breve bes g4:m
+      es\breve bes s8 bes4
+      es\breve c:m7 g4:m
+      es\breve bes es4
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
@@ -14,15 +14,15 @@
     \relative
     {
       \global
-      \key mib \major
+      \key es \major
       \cadenzaOn
-      \exportOK sol'\breve _\markup{ \italic "v1: prendre stiques 1 et 4" } sib sol4
+      \exportOK g'\breve _\markup{ \italic "v1: prendre stiques 1 et 4" } bes g4
       \bar "|"
-      \exportOK sol\breve fa mib8 fa4
+      \exportOK g\breve f es8 f4
       \bar "|"
-      \exportOK sib\breve do sib4
+      \exportOK bes\breve c bes4
       \bar "|"
-      \exportOK sol\breve fa mib4
+      \exportOK g\breve f es4
       \bar "|."
     }
   >>

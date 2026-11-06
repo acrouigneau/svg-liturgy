@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Cantique du Nouveau Testament 8"
@@ -7,14 +6,14 @@
   copyright = "Psalmodie du séminaire de Paris"
 }
 
-armureTreble = {\clef "treble" \key la \minor \cadenzaOn}
-armureBass = {\clef "bass" \key la \minor \cadenzaOn}
+armureTreble = {\clef "treble" \key a \minor \cadenzaOn}
+armureBass = {\clef "bass" \key a \minor \cadenzaOn}
 
-Soprane = \relative { \global la'4 la la la sol sol fa2     mi  mi4  mi   mi mi mi2 mi\fermata    \bar "|." }
-Alto    = \relative { \global mi'4 mi mi mi mi  mi  do2     sol sol4 sol  la la la2 sold\fermata  \bar "|." }
+Soprane = \relative { \global a'4 a a a g g f2     e  e4  e   e e e2 e\fermata    \bar "|." }
+Alto    = \relative { \global e'4 e e e e  e  c2     g g4 g  a a a2 gis\fermata  \bar "|." }
 
-Tenor   = \relative { \global do'4  do do do si  si  la( si) do2 do4  do   do do si2 si\fermata    \bar "|." }
-Basse   = \relative { \global la,4 la la la mi' mi  fa2     do  do4  do  la la mi'2 mi\fermata    \bar "|." }
+Tenor   = \relative { \global c'4  c c c b  b  a( b) c2 c4  c   c c b2 b\fermata    \bar "|." }
+Basse   = \relative { \global a,4 a a a e' e  f2     c  c4  c  a a e'2 e\fermata    \bar "|." }
 
 Refrain =
 \lyricmode { C'est par tes souf- fran- ces, Sei- gneur, que nous som- mes sau- vés. }

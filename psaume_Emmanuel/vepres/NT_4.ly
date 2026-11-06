@@ -1,6 +1,5 @@
 \version "2.24.3"
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Cantique du Nouveau Testament 4"
@@ -12,35 +11,35 @@
   \new ChoirStaff <<
     \new ChordNames \chords {
       \GlobalChords
-      s4. sol2. re4. si:7/red mi:m do re4. mi4.:m do4 re8:7 sol2.
-      sol\breve s4. mi4:m
-      si\breve:m do4 re
-      sol\breve re4
+      s4. g2. d4. b:7/dis e:m c d4. e4.:m c4 d8:7 g2.
+      g\breve s4. e4:m
+      b\breve:m c4 d
+      g\breve d4
     }
 
     \new Staff <<
       \time 6/8
       \partial 8*3
-      \key sol \major
+      \key g \major
       \new Voice = "Sop" {
         \global
         \relative {
           \repeat volta 2 {
-            re'8 sol la
-            si4. si8 do si
-            la4 la8 la si la
+            d'8 g a
+            b4. b8 c b
+            a4 a8 a b a
 
           }
           \alternative {
-            \volta 1 { sol8 sol sol mi8 sol la la4. \break }
-            \volta 2 { sol8 sol sol mi8 sol fad sol2. }
+            \volta 1 { g8 g g e8 g a a4. \break }
+            \volta 2 { g8 g g e8 g fis g2. }
           } \bar "|."
           \break \cadenzaOn
-          \exportOK si\breve la8[ si do] si4
+          \exportOK b\breve a8[ b c] b4
           \bar "|"
-          \exportOK si\breve sol8[ mi] la4
+          \exportOK b\breve g8[ e] a4
           \flexBar
-          si\breve la4
+          b\breve a4
           \bar "|."
         }
       }

@@ -1,6 +1,5 @@
 \version "2.24.3"
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 
 
@@ -14,7 +13,7 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      do1 fa2 sol do
+      c1 f2 g c
     }
     \new Staff \with {
       \override InstrumentName.X-offset = #0.5 \override InstrumentName.Y-offset = #2.8 instrumentName = \markup { \box "Berthier" }
@@ -22,15 +21,15 @@
     \relative
     {
       \global
-      \key la \minor
+      \key a \minor
       \time 2/4
-      do''4 do8 do
+      c''4 c8 c
       \bar "|"
-      do8 do do si
-      la4 sol8 la
+      c8 c c b
+      a4 g8 a
       \bar "|"
-      si4 la8 si
-      do2
+      b4 a8 b
+      c2
       \bar "|."
     }
     \addlyrics{

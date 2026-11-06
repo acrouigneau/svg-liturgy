@@ -1,6 +1,5 @@
 \version "2.24.3"
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Cantique du Nouveau Testament 12"
@@ -9,17 +8,17 @@
 
 timeline = {
   \global
-  \key sol \minor
+  \key g \minor
   \time 4/4
   \partial 4*1
 }
 
 Soprane = \relative {
-  \exportOK sol'8 sol8
+  \exportOK g'8 g8
   \bar "|"
-  \exportOK re'4 re8 re re4. re8
+  \exportOK d'4 d8 d d4. d8
   \bar "|"
-  \exportOK do8 do sib do re4 \bar "||"
+  \exportOK c8 c bes c d4 \bar "||"
 }
 
 Refrain = \lyricmode {
@@ -31,7 +30,7 @@ Refrain = \lyricmode {
   <<
     \new ChordNames\chords {
       \GlobalChords
-      s4 sol2:m re:m/fa do:m re
+      s4 g2:m d:m/f c:m d
     }
     \new Staff <<
       \timeline

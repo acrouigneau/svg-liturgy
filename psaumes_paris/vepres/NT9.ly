@@ -1,5 +1,4 @@
 \include "../../include/paramGen.ily"
-\language "italiano"
 
 \header {
   %title = "Cantique du Nouveau Testament 9"
@@ -7,10 +6,10 @@
   copyright = "Psalmodie du séminaire de Paris"
 }
 
-armure = { \key re \minor \partial 8  }
+armure = { \key d \minor \partial 8  }
 
-Soprane   = \relative { \global re'8 la' la fa sol la4 fa8 re mi mi re2 \bar "|." }
-Alto      = \relative { \global re'8 <re fa> <re fa> re <do mi> fa4 re8 sib <sol re'> <la dod> re2 \bar "|." }
+Soprane   = \relative { \global d'8 a' a f g a4 f8 d e e d2 \bar "|." }
+Alto      = \relative { \global d'8 <d f> <d f> d <c e> f4 d8 bes <g d'> <a cis> d2 \bar "|." }
 Refrain =
 \lyricmode { Puis- sance hon- neur et gloire à l'a- gneau de "Dieu !" }
 
