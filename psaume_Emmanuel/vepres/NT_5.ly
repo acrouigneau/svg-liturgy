@@ -34,8 +34,8 @@ sopMusic = \relative {
   \revert Score.SpacingSpanner.spacing-increment
   % Ton de la psalmodie
   \cadenzaOn
-  g\breve f8[ g] as4 \bar "|"
-  as\breve g8[ f] g4 \flexBar
+  \exportOK g\breve f8[ g] as4 \bar "|"
+  \exportOK as\breve g8[ f] g4 \flexBar
   g\breve f4 \bar "|."
 }
 

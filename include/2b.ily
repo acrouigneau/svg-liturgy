@@ -9,7 +9,11 @@ timeLine = {
 
 sopMusic = \relative{
   \timeLine
-  bes'\breve bes\breve c8 bes4 \bar "|" bes\breve bes\breve a8[ f] g4 \flexBar bes\breve g4
+  \exportOK bes'\breve bes\breve c8 bes4
+  \bar "|"
+  \exportOK bes\breve bes\breve a8[ f] g4
+  \flexBar
+  bes\breve g4
   \bar "|."
 }
 acc = \chords {

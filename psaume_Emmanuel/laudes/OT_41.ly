@@ -23,13 +23,9 @@
       \global
       \key a \minor
       \time 2/4
-      c''4 c8 c
-      \bar "|"
-      c8 c c b
-      a4 g8 a
-      \bar "|"
-      b4 a8 b
-      c2
+      % une ligne par phrase du texte : le MIDI de la psalmodie fait un silence entre deux lignes
+      \exportOK c''4 c8 c \bar "|" c8 c c b a4
+      \exportOK g8 a \bar "|" b4 a8 b c2
       \bar "|."
     }
     \addlyrics{
