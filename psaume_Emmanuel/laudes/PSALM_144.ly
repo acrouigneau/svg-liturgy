@@ -1,0 +1,9 @@
+\version "2.24.3"
+\include "../../include/paramGen.ily"
+
+\header {
+ %title = "Psaume 144 I"
+ %copyright = "I36"
+}
+
+\include "../../include/i36.ily"

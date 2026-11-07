@@ -2,26 +2,26 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      \transpose fa sol {
-        re\breve:m sol:m6 s4 re4:m re\breve:m sol:m s8 re4:m
-        re\breve:m sol4:m6
+      \transpose f g {
+        d\breve:m g:m6 s4 d4:m d\breve:m g:m s8 d4:m
+        d\breve:m g4:m6
       }
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
-      \override InstrumentName.X-offset = #2 \override InstrumentName.Y-offset = #2.5 instrumentName = \markup { \box "1B+1" }
+      \override InstrumentName.X-offset = #4 \override InstrumentName.Y-offset = #-5.6 instrumentName = \markup { \box "1B+1" }
     }
     {
       \global
-      \transpose fa sol
+      \transpose f g
       \relative {
-        \key fa \major
+        \key f \major
         \cadenzaOn
-        \exportOK la'\breve sib\breve la8[ sol] la4
+        \exportOK a'\breve bes\breve a8[ g] a4
         \bar "|"
-        \exportOK la\breve sol\breve la8 re,4
-        \bar "||"
-        la'\breve \flexe sol4
+        \exportOK a\breve g\breve a8 d,4
+        \flexBar
+        a'\breve g4
         \bar "|."
       }
     }

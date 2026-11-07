@@ -1,26 +1,26 @@
 \score {
- <<
- \new ChordNames \chords {
-  \GlobalChords
-  fa\breve do4 re\breve:m do fa4 sib\breve \parenthesize fa8 do4 do\breve re:m do4
- }
- \new Staff \with {
-  \remove "Time_signature_engraver"
-  \override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #1.3 instrumentName = \markup { \box "Q3" }
- }
- \relative
- {
-  \global
-  \key fa \major
-  \cadenzaOn
-  \exportOK la'\breve do4
-  \bar "|"
-  \exportOK fa,\breve sol la4
-  \bar "|"
-  \exportOK sib\breve la8 sol4
-  \bar "|"
-  \exportOK sol\breve fa sol4
-  \bar "|."
- }
- >>
+  <<
+    \new ChordNames \chords {
+      \GlobalChords
+      f\breve c4 d\breve:m c f4 bes\breve \parenthesize f8 c4 c\breve d:m c4
+    }
+    \new Staff \with {
+      \remove "Time_signature_engraver"
+      \override InstrumentName.X-offset = #4 \override InstrumentName.Y-offset = #-6.2 instrumentName = \markup { \box "Q3" }
+    }
+    \relative
+    {
+      \global
+      \key f \major
+      \cadenzaOn
+      \exportOK a'\breve c4
+      \bar "|"
+      \exportOK f,\breve g a4
+      \bar "|"
+      \exportOK bes\breve a8 g4
+      \bar "|"
+      \exportOK g\breve f g4
+      \bar "|."
+    }
+  >>
 }

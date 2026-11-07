@@ -2,22 +2,22 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      fa\breve do8 re4:m re\breve:m do fa4 fa\breve do4
+      f\breve c8 d4:m d\breve:m c f4 f\breve c4
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
-      \override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #2.5 instrumentName = \markup { \box "6L" }
+      \override InstrumentName.X-offset = #4 \override InstrumentName.Y-offset = #-5.5 instrumentName = \markup { \box "6L" }
     }
     \relative
     {
       \global
-      \key fa \major
+      \key f \major
       \cadenzaOn
-      \exportOK la'\breve sol8 fa4
+      \exportOK a'\breve g8 f4
       \bar "|"
-      \exportOK fa\breve sol\breve la4
-      \bar "||"
-      la\breve \flexe sol4
+      \exportOK f\breve g\breve a4
+      \flexBar
+      a\breve g4
       \bar "|."
     }
   >>

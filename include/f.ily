@@ -1,24 +1,24 @@
 \score {
- <<
- \new ChordNames \chords {
-  \GlobalChords
-  sol\breve s4. mi4:m si\breve:m do4 re sol\breve re4
- }
- \new Staff \with {
-  \remove "Time_signature_engraver"
-  \override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #2.3 instrumentName = \markup { \box "F" }
- }
- \relative
- {
-  \global
-  \key sol \major
-  \cadenzaOn
-  \exportOK si'\breve la8[ si do] si4
-  \bar "|"
-  \exportOK si\breve sol8[ mi] la4
-  \bar "||"
-  si\breve \flexe la4
-  \bar "|."
- }
- >>
+  <<
+    \new ChordNames \chords {
+      \GlobalChords
+      g\breve s4. e4:m b\breve:m c4 d g\breve d4
+    }
+    \new Staff \with {
+      \remove "Time_signature_engraver"
+      \override InstrumentName.X-offset = #4 \override InstrumentName.Y-offset = #-5.5 instrumentName = \markup { \box "F" }
+    }
+    \relative
+    {
+      \global
+      \key g \major
+      \cadenzaOn
+      \exportOK b'\breve a8[ b c] b4
+      \bar "|"
+      \exportOK b\breve g8[ e] a4
+      \flexBar
+      b\breve a4
+      \bar "|."
+    }
+  >>
 }

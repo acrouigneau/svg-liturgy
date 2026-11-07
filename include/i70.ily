@@ -1,24 +1,24 @@
 \score {
- <<
- \new ChordNames \chords {
-  \GlobalChords
-  mib\breve s4 sib lab\breve/do s4 mib mib\breve mib4
- }
- \new Staff \with {
-  \remove "Time_signature_engraver"
-  \override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #1.3 instrumentName = \markup { \box "I70" }
- }
- \relative
- {
-  \global
-  \key mib \major
-  \cadenzaOn
-  \exportOK sib'\breve sol8[ lab] sib4
-  \bar "|"
-  \exportOK lab\breve sol8[ fa] sol4
-  \bar "||"
-  sib\breve \flexe sol4
-  \bar "|."
- }
- >>
+  <<
+    \new ChordNames \chords {
+      \GlobalChords
+      es\breve s4 bes as\breve/c s4 es es\breve es4
+    }
+    \new Staff \with {
+      \remove "Time_signature_engraver"
+      \override InstrumentName.X-offset = #4 \override InstrumentName.Y-offset = #-6.2 instrumentName = \markup { \box "I70" }
+    }
+    \relative
+    {
+      \global
+      \key es \major
+      \cadenzaOn
+      \exportOK bes'\breve g8[ as] bes4
+      \bar "|"
+      \exportOK as\breve g8[ f] g4
+      \flexBar
+      bes\breve g4
+      \bar "|."
+    }
+  >>
 }

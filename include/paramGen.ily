@@ -1,3 +1,4 @@
+\version "2.20.0"
 #(set-global-staff-size 19)
 #(ly:set-option 'point-and-click #f)
 
@@ -18,17 +19,16 @@
      (minimum-distance . 2)
      (stretchability . 3))
 
-  #(define fonts
-     (make-pango-font-tree "Linux Libertine"
-                           "Linux Biolinum"
-                           "DejaVu Sans Mono"
-                           (/ staff-height pt 20)))
+  property-defaults.fonts.serif = "Linux Libertine"
+  property-defaults.fonts.sans = "Linux Biolinum"
+  property-defaults.fonts.typewriter = "DejaVu Sans Mono"
 }
 
 global = {
   \override Score.BarNumber.break-visibility = ##(#f #f #f) %numéros de mesures invisibles
   \override Staff.NoteHead.style = #'altdefault %carrés en ancienne notation avec 2 barres
   \override Score.MetronomeMark.X-offset = #0 %mettre l'indication de tempo le plus près de la portée.
+  %  \override Staff.InstrumentName.color = #red
 }
 
 GlobalLyrics = {
@@ -82,37 +82,14 @@ deuxCroches = {
   \set Timing.beatStructure = 1,1,1,1
 }
 
-TextTransparent = {
-  \hide LyricText
-  \hide LyricHyphen
-}
-
-TextNormal = {
-  \undo \hide LyricText
-  \undo \hide LyricHyphen
-}
-
-norm = {
-  \revert Lyrics.LyricText.font-shape
-  \revert Lyrics.LyricText.font-series
-  \set fontSize = 0.15
-}
-
-bold = {
-  \norm
-  \override Lyrics.LyricText.font-series = #'bold
-  \set fontSize = -0.35
-}
-
-italic = {
-  \norm
-  \override Lyrics.LyricText.font-shape = #'italic
-}
 
 exportOK = {}  %utilisé pour l'interprétation de lilypond2text.py
-stemOff = \override Stem.transparent = ##t
-stemOn = \override Stem.transparent = ##f
-flexe = ^\markup{ \bold "+" }
-
-hideStem = \override Stem.transparent = ##t
-showStem = \override Stem.transparent = ##f
+flexe = _\markup{ \magnify #1.5 \with-color #red \bold "+" }
+bold = \override LyricText.font-series = #'bold
+flexBar = #(define-music-function () ()
+             #{
+               \bar "||"
+               \once \override Score.RehearsalMark.direction = #DOWN
+               \once \override Score.RehearsalMark.self-alignment-X = #CENTER
+               \mark \markup { \magnify #1.5 \with-color #red \bold "+" }
+             #})

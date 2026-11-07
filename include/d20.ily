@@ -2,23 +2,23 @@
   <<
     \new ChordNames \chords {
       \GlobalChords
-      la\breve do re4:m fa\breve sol s8 la4:m
-      la\breve:m mi4:m
+      a\breve:m c d4:m f\breve g s8 a4:m
+      a\breve:m e4:m
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
-      \override InstrumentName.X-offset = #1 \override InstrumentName.Y-offset = #2.5 instrumentName = \markup { \box "D20" }
+      \override InstrumentName.X-offset = #4 \override InstrumentName.Y-offset = #-5.5 instrumentName = \markup { \box "D20" }
     }
     \relative
     {
       \global
-      \key do \major
+      \key c \major
       \cadenzaOn
-      \exportOK la'\breve do\breve la4
+      \exportOK a'\breve c\breve a4
       \bar "|"
-      \exportOK la\breve sol\breve fa8 mi4
-      \bar "||"
-      la\breve \flexe sol4
+      \exportOK a\breve g\breve f8 e4
+      \flexBar
+      a\breve g4
       \bar "|."
     }
   >>
