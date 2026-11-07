@@ -1,6 +1,6 @@
-# Liturgie des heures − psaumes et cantiques du séminaire de l'Emmanuel
+# Liturgie des heures − tons des psaumes et cantiques
 
-Psalmodie de la maison Notre-Dame de l'Emmanuel pour les psaumes de la liturgie des heures.
+Tons psalmiques des psaumes et cantiques de la liturgie des heures, pour l'application AELF.
 
 Chaque psaume, cantique ou psaume invitatoire est noté dans un fichier [LilyPond](https://lilypond.org/).
 Le script `build.py` en tire une partition SVG qui embarque le MIDI de sa psalmodie : l'application
@@ -10,9 +10,9 @@ AELF (via le package `offline_liturgy`) affiche la partition et peut la faire en
 
 | Dossier | Contenu |
 |---|---|
-| `psaume_Emmanuel/{invitatoires,laudes,vepres}/` | une source `.ly` par psaume, nommée comme dans l'application : `PSALM_109`, `OT_4` (cantique de l'Ancien Testament), `NT_10` (du Nouveau Testament) |
+| `psaume_neutre/{invitatoires,laudes,vepres}/` | les tons utilisés par l'application : une source `.ly` par psaume, nommée comme dans l'application : `PSALM_109`, `OT_4` (cantique de l'Ancien Testament), `NT_10` (du Nouveau Testament) ; les cantiques ne gardent que leur psalmodie, sans refrain |
 | `include/` | les tons partagés (`d38.ily`, `p9.ily`…), `paramGen.ily` (réglages communs) et `psalmody_midi.ily` (production du MIDI) |
-| `psaumes_paris/` | les sources du séminaire de Paris, pas encore reprises par `build.py` |
+| `psaume_Emmanuel/`, `psaumes_paris/` | les sources des séminaires de l'Emmanuel et de Paris, conservées mais plus produites par `build.py` |
 | `tests/` | tests de `build.py` |
 
 Les noms de notes sont en notation néerlandaise, celle de LilyPond par défaut : `c d e f g a b`, dièse
@@ -24,11 +24,11 @@ Prérequis : `lilypond` (2.24 ou plus récent) et `svgo` (`npm install -g svgo` 
 
 ```sh
 python3 build.py                                           # toutes les sources
-python3 build.py psaume_Emmanuel/vepres/PSALM_109.ly        # une seule
-python3 build.py --install ../offline-liturgy/assets/svg/seminaire-emmanuel
+python3 build.py psaume_neutre/vepres/PSALM_109.ly          # une seule
+python3 build.py --install ../offline-liturgy/assets/svg/psalm-tones
 ```
 
-Le résultat va dans `build/seminaire-emmanuel/NOM.svg` (dossier non versionné). `--install` copie en
+Le résultat va dans `build/psalm-tones/NOM.svg` (dossier non versionné). `--install` copie en
 plus les partitions dans le dossier indiqué ; seuls les fichiers dont le contenu change sont réécrits.
 
 Pour chaque office, `build.py` lance LilyPond une seule fois sur tous les fichiers, puis svgo

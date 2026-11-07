@@ -109,7 +109,7 @@ class SvgTest(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which('lilypond') and shutil.which('svgo'), 'needs lilypond and svgo')
 class BuildIntegrationTest(unittest.TestCase):
-    """Compiles a few real sources of the Emmanuel seminary."""
+    """Compiles a few real sources of psaume_neutre."""
 
     @classmethod
     def setUpClass(cls):
@@ -137,8 +137,8 @@ class BuildIntegrationTest(unittest.TestCase):
         for name in self.scores:
             self.assertEqual(build.max_polyphony(self.notes(name)), 1, name)
 
-    def test_absolute_octave_after_a_refrain(self):
-        # The refrain is left out, yet the psalmody keeps its octave (F#4).
+    def test_absolute_octave(self):
+        # Relative to c' in the source: the psalmody starts on F#4.
         self.assertEqual(self.notes('NT_10')[0][2], 66)
 
     def test_canticle_in_any_language(self):

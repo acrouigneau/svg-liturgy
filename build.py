@@ -4,8 +4,8 @@ its psalmody embedded in a <metadata id="midi"> element (base64).
 
 Usage:
     python3 build.py                                   # every office
-    python3 build.py psaume_Emmanuel/vepres/PSALM_109.ly
-    python3 build.py --install ../offline-liturgy/assets/svg/seminaire-emmanuel
+    python3 build.py psaume_neutre/vepres/PSALM_109.ly
+    python3 build.py --install ../offline-liturgy/assets/svg/psalm-tones
 
 Requires `lilypond` and `svgo` on the PATH. The output goes, flat, to
 build/<output>/NAME.svg (build/ is not versioned). All intermediate files live
@@ -43,9 +43,9 @@ class Source:
     offices: tuple[str, ...] = ('invitatoires', 'laudes', 'vepres')
 
 
-# Paris (psaumes_paris/) is left aside for now: its sources still use the old
-# names. Adding it is a matter of one more entry here.
-SOURCES = (Source(directory='psaume_Emmanuel', output='seminaire-emmanuel'),)
+# The application only uses the tones of psaume_neutre. psaume_Emmanuel and
+# psaumes_paris are kept in the repository but no longer built.
+SOURCES = (Source(directory='psaume_neutre', output='psalm-tones'),)
 
 LILYPOND_OPTIONS = (
     '--loglevel=ERROR',
