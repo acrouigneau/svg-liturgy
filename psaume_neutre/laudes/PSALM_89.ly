@@ -6,4 +6,4 @@
  %copyright = "A(-1t)"
 }
 
-\include "../../include/a-1.ily"
+\include "../../include/a.ily"

@@ -6,4 +6,4 @@
   %copyright = "Psalmodie du séminaire de Paris"
 }
 
-\include "../../include/a-1.ily"
+\include "../../include/a.ily"

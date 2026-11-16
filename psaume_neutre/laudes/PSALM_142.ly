@@ -6,4 +6,4 @@
   %copyright = "1B+1"
 }
 
-\include "../../include/1b+1.ily"
+\include "../../include/1b.ily"
