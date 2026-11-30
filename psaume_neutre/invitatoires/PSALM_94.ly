@@ -45,7 +45,7 @@
       \exportOK d\breve e\breve d4
       \mark \markup { \tiny "(6)" }
       \bar "|"
-      \exportOK d4 g\breve e\breve d4
+      \exportOK d4 g?\breve e\breve d4
       \bar "|."
     }
   >>

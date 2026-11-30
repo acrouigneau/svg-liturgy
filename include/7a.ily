@@ -11,7 +11,7 @@
     \relative
     {
       \global
-      \key d \major
+      \key g \major
       \cadenzaOn
       \exportOK a'\breve cis8[ a] b4
       \bar "|"

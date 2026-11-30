@@ -6,7 +6,7 @@
     }
     \new Staff \with {
       \remove "Time_signature_engraver"
-      \override InstrumentName.X-offset = #3 \override InstrumentName.Y-offset = #1.3 instrumentName = \markup { \box "2D" }
+      \override InstrumentName.X-offset = #3.2 \override InstrumentName.Y-offset = #-6.3 instrumentName = \markup { \box "2D" }
     }
     \relative
     {

@@ -1,4 +1,5 @@
-\score {
+%{
+  \score {
   <<
 
     \relative
@@ -25,6 +26,7 @@
   >>
   \layout { ragged-last = ##t }
 }
+%}
 
 \score {
   <<
