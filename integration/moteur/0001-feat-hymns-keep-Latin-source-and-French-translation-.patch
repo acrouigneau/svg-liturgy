@@ -1,0 +1,192 @@
+From 78fffe5e860f9bbb91ab28a4d235dc4e1965adf9 Mon Sep 17 00:00:00 2001
+From: Contribution hymnaire <hymnaire@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 12:34:43 +0100
+Subject: [PATCH 1/2] feat(hymns): keep Latin source and French translation
+ credit separate
+
+---
+ assets/hymns/conditor-alme-siderum.yaml  |  1 +
+ assets/hymns/te-lucis-ante-terminum.yaml |  1 +
+ lib/assets/libraries/hymns_library.dart  | 17 +++++-
+ lib/classes/hymns_class.dart             | 12 +++++
+ test/hymn_attribution_test.dart          | 68 ++++++++++++++++++++++++
+ 5 files changed, 97 insertions(+), 2 deletions(-)
+ create mode 100644 test/hymn_attribution_test.dart
+
+diff --git a/assets/hymns/conditor-alme-siderum.yaml b/assets/hymns/conditor-alme-siderum.yaml
+index 0d873040..b1d66c92 100644
+--- a/assets/hymns/conditor-alme-siderum.yaml
++++ b/assets/hymns/conditor-alme-siderum.yaml
+@@ -1,4 +1,5 @@
+ title: Cónditor alme siderum
++latin_source: IXᵉ siècle (datation de l’Hymnaire)
+ content: |-
+   Cónditor alme siderum
+   aetérna lux credéntium
+diff --git a/assets/hymns/te-lucis-ante-terminum.yaml b/assets/hymns/te-lucis-ante-terminum.yaml
+index 0d450412..8d424663 100644
+--- a/assets/hymns/te-lucis-ante-terminum.yaml
++++ b/assets/hymns/te-lucis-ante-terminum.yaml
+@@ -1,4 +1,5 @@
+ title: Te lucis ante terminum
++latin_source: Vᵉ–VIᵉ siècle (datation de l’Hymnaire, entrée du Carême)
+ content: |-
+   Te lucis ante términum,
+   rerum creátor, póscimus,
+diff --git a/lib/assets/libraries/hymns_library.dart b/lib/assets/libraries/hymns_library.dart
+index 2042209a..d97035df 100644
+--- a/lib/assets/libraries/hymns_library.dart
++++ b/lib/assets/libraries/hymns_library.dart
+@@ -1,13 +1,23 @@
+ import 'package:yaml/yaml.dart';
++
+ import '../../classes/hymns_class.dart';
+ import 'text_library.dart';
+ 
++String? _optionalAttribution(dynamic value) {
++  if (value is! String || value.trim().isEmpty) return null;
++  return value.trim();
++}
++
+ Hymns _parseHymn(String content) {
+   final yamlData = loadYaml(content) as Map;
+   return Hymns(
+     title: yamlData['title'] as String,
+     author: yamlData['author'] as String?,
+     content: yamlData['content'] as String,
++    latinSource: _optionalAttribution(yamlData['latin_source']),
++    frenchTranslationCredit: _optionalAttribution(
++      yamlData['french_translation_credit'],
++    ),
+   );
+ }
+ 
+@@ -16,5 +26,8 @@ final hymnsLibrary = TextLibrary<Hymns>('hymns', _parseHymn, keepMisses: true);
+ 
+ /// Solemn blessings of the Mass, which share the hymns' title/content
+ /// format, from assets/mass_missal/blessings/.
+-final blessingsLibrary =
+-    TextLibrary<Hymns>('mass_missal/blessings', _parseHymn, keepMisses: true);
++final blessingsLibrary = TextLibrary<Hymns>(
++  'mass_missal/blessings',
++  _parseHymn,
++  keepMisses: true,
++);
+diff --git a/lib/classes/hymns_class.dart b/lib/classes/hymns_class.dart
+index 57aad0ed..dbed2529 100644
+--- a/lib/classes/hymns_class.dart
++++ b/lib/classes/hymns_class.dart
+@@ -3,6 +3,12 @@ class Hymns {
+   final String title;
+   final String? author;
+   final String content;
++
++  /// Attribution or dating for the Latin original, distinct from [author].
++  final String? latinSource;
++
++  /// Attribution for the French translation actually included in [content].
++  final String? frenchTranslationCredit;
+   // The Latin and Greek variants of this text (currently only set for the
+   // Te Deum and the Our Father), offered as an alternative display, never
+   // merged into [content].
+@@ -13,6 +19,8 @@ class Hymns {
+     required this.title,
+     this.author,
+     required this.content,
++    this.latinSource,
++    this.frenchTranslationCredit,
+     this.latin,
+     this.greek,
+   });
+@@ -22,6 +30,8 @@ class Hymns {
+       title: title,
+       author: author,
+       content: content,
++      latinSource: latinSource,
++      frenchTranslationCredit: frenchTranslationCredit,
+       latin: latin,
+       greek: greek,
+     );
+@@ -32,6 +42,8 @@ class Hymns {
+       title: title,
+       author: author,
+       content: content,
++      latinSource: latinSource,
++      frenchTranslationCredit: frenchTranslationCredit,
+       latin: latin,
+       greek: greek,
+     );
+diff --git a/test/hymn_attribution_test.dart b/test/hymn_attribution_test.dart
+new file mode 100644
+index 00000000..5b5413ba
+--- /dev/null
++++ b/test/hymn_attribution_test.dart
+@@ -0,0 +1,68 @@
++import 'package:offline_liturgy/assets/libraries/hymns_library.dart';
++import 'package:offline_liturgy/tools/data_loader.dart';
++import 'package:test/test.dart';
++
++class _FixtureLoader extends DataLoader {
++  @override
++  Future<String> load(String relativePath) async {
++    return switch (relativePath) {
++      'hymns/credited-test.yaml' =>
++        '''
++title: Exemple
++author: Auteur du texte
++latin_source: Source latine
++french_translation_credit: Traducteur vérifié
++content: Texte sans modification
++''',
++      'hymns/uncredited-test.yaml' =>
++        '''
++title: Exemple
++latin_source: '  '
++french_translation_credit: [wrong, shape]
++content: Texte sans modification
++''',
++      _ => '',
++    };
++  }
++}
++
++void main() {
++  test('credits distinguish authorship, source, and translation', () async {
++    final hymn = (await hymnsLibrary.get('credited-test', _FixtureLoader()))!;
++    expect(hymn.author, 'Auteur du texte');
++    expect(hymn.latinSource, 'Source latine');
++    expect(hymn.frenchTranslationCredit, 'Traducteur vérifié');
++    expect(hymn.content, 'Texte sans modification');
++    final copied = hymn.withLatin(hymn).withGreek(hymn);
++    expect(copied.latinSource, hymn.latinSource);
++    expect(copied.frenchTranslationCredit, hymn.frenchTranslationCredit);
++  });
++
++  test('missing or malformed optional credits do not hide the hymn', () async {
++    final hymn = (await hymnsLibrary.get('uncredited-test', _FixtureLoader()))!;
++    expect(hymn.latinSource, isNull);
++    expect(hymn.frenchTranslationCredit, isNull);
++    expect(hymn.content, 'Texte sans modification');
++  });
++
++  test(
++    'the two pilot hymns retain their texts and source attributions',
++    () async {
++      final loader = FileSystemDataLoader();
++      final conditor = (await hymnsLibrary.get(
++        'conditor-alme-siderum',
++        loader,
++      ))!;
++      final teLucis = (await hymnsLibrary.get(
++        'te-lucis-ante-terminum',
++        loader,
++      ))!;
++      expect(conditor.latinSource, contains('IXᵉ'));
++      expect(teLucis.latinSource, contains('Vᵉ–VIᵉ'));
++      expect(conditor.content, contains('credéntium'));
++      expect(teLucis.content, contains('ante términum'));
++      expect(conditor.frenchTranslationCredit, isNull);
++      expect(teLucis.frenchTranslationCredit, isNull);
++    },
++  );
++}
