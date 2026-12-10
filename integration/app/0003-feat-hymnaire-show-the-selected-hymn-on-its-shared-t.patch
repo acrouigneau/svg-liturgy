@@ -1,0 +1,178 @@
+From c29f0f375b56dae9c31bac965ca18cbd87904dfc Mon Sep 17 00:00:00 2001
+From: OpenAI Dot <noreply@openai.com>
+Date: Wed, 9 Dec 2026 15:29:08 +0100
+Subject: [PATCH 3/5] feat(hymnaire): show the selected hymn on its shared tune
+
+---
+ .../hymnaire_office_device_test.dart          | 18 ++++++----
+ .../hymnaire_office_panel.dart                | 36 +++++++------------
+ test/widgets/hymnaire_office_panel_test.dart  | 34 ++++++++++++++++++
+ 3 files changed, 58 insertions(+), 30 deletions(-)
+
+diff --git a/integration_test/hymnaire_office_device_test.dart b/integration_test/hymnaire_office_device_test.dart
+index 7d08b66..35687f2 100644
+--- a/integration_test/hymnaire_office_device_test.dart
++++ b/integration_test/hymnaire_office_device_test.dart
+@@ -73,13 +73,17 @@ void main() {
+ 
+     state.updateDate('2027-02-11');
+     await _openHymnaire(tester, 'offline_complines');
+-    final model = find.text('Ton modèle');
+-    await waitFor(tester, model);
+-    final modelTile = find.byKey(const ValueKey('partition-hs-p028-03'));
+-    expect(modelTile, findsOneWidget);
+-    await tester.ensureVisible(model);
+-    await tester.tap(model);
+-    await _verifyVisibleScore(tester, modelTile);
++    final tile = find.byKey(const ValueKey('partition-hs-p028-03'));
++    await waitFor(tester, tile);
++    final title = find.descendant(of: tile, matching: find.text('Partition'));
++    await tester.ensureVisible(title);
++    await tester.tap(title);
++    await waitFor(tester, find.textContaining('Première strophe adaptée'));
++    await _verifyVisibleScore(tester, tile);
++    final score = tester.widget<SvgPicture>(
++        find.descendant(of: tile, matching: find.byType(SvgPicture)));
++    expect(score.semanticsLabel, contains('Christe'));
++    expect(find.text('Ton modèle'), findsNothing);
+     expect(tester.takeException(), isNull);
+   });
+ }
+diff --git a/lib/widgets/offline_liturgy_common_widgets/hymnaire_office_panel.dart b/lib/widgets/offline_liturgy_common_widgets/hymnaire_office_panel.dart
+index 2444183..12d99f0 100644
+--- a/lib/widgets/offline_liturgy_common_widgets/hymnaire_office_panel.dart
++++ b/lib/widgets/offline_liturgy_common_widgets/hymnaire_office_panel.dart
+@@ -148,7 +148,6 @@ class _HymnaireChoice {
+     required this.french,
+     required this.score,
+     required this.scoreCredit,
+-    required this.modelTitle,
+     required this.notatedStrophes,
+   });
+   final String id;
+@@ -159,7 +158,6 @@ class _HymnaireChoice {
+   final List<List<String>?> french;
+   final String? score;
+   final String? scoreCredit;
+-  final String? modelTitle;
+   final List<int> notatedStrophes;
+ 
+   static _HymnaireChoice? read(
+@@ -254,19 +252,16 @@ class _HymnaireChoice {
+       celebrationType: def.celebrationType,
+       precedence: tonePrecedence,
+     );
+-    final modelId = data.melodyModelForOccurrence(
++    final scoreInfo = data.chantScoreForOccurrence(
+       id,
+       officeOccurrences:
+           contextModel == null ? officeOccurrences : [contextModel],
+     );
+-    final photographedModel = data.photographedModelForOccurrence(id);
+-    final score = data.scoreAssetForOccurrence(modelId ?? id) ??
+-        photographedModel?['asset'] as String?;
+-    final scoreInfo = data.scoreForOccurrence(modelId ?? id);
+-    final model = modelId == null ? null : data.occurrence(modelId);
+-    final folios = (model ?? occurrence)['folio'];
+-    final folio = photographedModel?['folio'] ??
++    final score = scoreInfo?['asset'] as String?;
++    final folios = occurrence['folio'];
++    final folio = scoreInfo?['folioSource'] ??
+         (folios is List && folios.isNotEmpty ? folios.first : null);
++    final adapted = scoreInfo?['type'] == 'premiere_strophe_sur_air_de_renvoi';
+ 
+     return _HymnaireChoice(
+       id: id,
+@@ -279,10 +274,8 @@ class _HymnaireChoice {
+       strophes: strophes,
+       french: french,
+       score: score,
+-      modelTitle:
+-          (model?['titreSource'] ?? photographedModel?['titre']) as String?,
+       scoreCredit: score != null && folio is int
+-          ? 'Source musicale : Hymnaire, Abbaye Saint-Pierre de Solesmes, fol. $folio. Nouvelle gravure.'
++          ? 'Source musicale : Hymnaire, Abbaye Saint-Pierre de Solesmes, fol. $folio. ${adapted ? 'Première strophe adaptée à cet air.' : 'Nouvelle gravure.'}'
+           : null,
+       notatedStrophes: (scoreInfo?['strophesNotees'] as List? ?? const [])
+           .whereType<int>()
+@@ -371,14 +364,12 @@ class _HymnaireChoicesState extends State<_HymnaireChoices> {
+           if (latin && item.score != null)
+             ExpansionTile(
+               key: ValueKey('partition-${item.id}'),
+-              title: Text(item.modelTitle == null ? 'Partition' : 'Ton modèle'),
+-              subtitle: item.modelTitle != null
+-                  ? Text('${item.modelTitle} : texte du modèle')
+-                  : item.notatedStrophes.isEmpty
+-                      ? null
+-                      : Text(
+-                          'Strophes notées : ${item.notatedStrophes.join(', ')}',
+-                        ),
++              title: const Text('Partition'),
++              subtitle: item.notatedStrophes.isEmpty
++                  ? null
++                  : Text(item.notatedStrophes.length == 1
++                      ? 'Strophe ${item.notatedStrophes.single}'
++                      : 'Strophes : ${item.notatedStrophes.join(', ')}'),
+               children: [
+                 SingleChildScrollView(
+                   scrollDirection: Axis.horizontal,
+@@ -388,8 +379,7 @@ class _HymnaireChoicesState extends State<_HymnaireChoices> {
+                       'assets/${item.score!}',
+                       package: 'offline_liturgy',
+                       width: 660,
+-                      semanticsLabel:
+-                          'Partition : ${item.modelTitle ?? item.title}',
++                      semanticsLabel: 'Partition : ${item.title}',
+                       errorBuilder: (_, __, ___) => const Text(
+                         'Partition indisponible. Texte ci-dessous.',
+                       ),
+diff --git a/test/widgets/hymnaire_office_panel_test.dart b/test/widgets/hymnaire_office_panel_test.dart
+index 62b6807..9dfd2fd 100644
+--- a/test/widgets/hymnaire_office_panel_test.dart
++++ b/test/widgets/hymnaire_office_panel_test.dart
+@@ -7,6 +7,7 @@ import 'package:aelf_flutter/widgets/offline_liturgy_common_widgets/office_commo
+ import 'package:aelf_flutter/widgets/offline_liturgy_common_widgets/private_hymn_pilot.dart';
+ import 'package:flutter/material.dart';
+ import 'package:flutter_test/flutter_test.dart';
++import 'package:flutter_svg/flutter_svg.dart';
+ import 'package:offline_liturgy/classes/hymns_class.dart';
+ import 'package:offline_liturgy/offline_liturgy.dart';
+ import 'package:provider/provider.dart';
+@@ -224,4 +225,37 @@ void main() {
+     expect(find.text('Hymnes de l’Hymnaire'), findsNothing);
+     expect(tester.takeException(), isNull);
+   });
++  testWidgets('a shared Compline tone shows the selected first strophe',
++      (tester) async {
++    await _loadRealCorpus(tester);
++    final settings = _PilotSetting()..enable();
++    await tester.pumpWidget(_app(settings,
++        office: 'compline',
++        definition: _def(DateTime(2027, 2, 11), 'lent_0_4', 'lent', 9)));
++    await _loaded(tester);
++    if (!privateHymnPilotBuild) return;
++    await tester.tap(find.text('Hymnes de l’Hymnaire'));
++    await tester.pumpAndSettle();
++    final tile = find.byKey(const ValueKey('partition-hs-p028-03'));
++    expect(tile, findsOneWidget);
++    expect(find.text('Ton modèle'), findsNothing);
++    final open = find.descendant(of: tile, matching: find.text('Partition'));
++    await tester.ensureVisible(open);
++    await tester.tap(open);
++    await _loaded(tester);
++    final score = tester.widget<SvgPicture>(
++        find.descendant(of: tile, matching: find.byType(SvgPicture)));
++    final loader = score.bytesLoader as SvgAssetLoader;
++    expect(loader.assetName,
++        contains('christe-qui-splendor-et-dies-sur-te-lucis'));
++    expect(score.semanticsLabel, contains('Christe'));
++    final size = await tester.runAsync(() async {
++      final picture = await vg.loadPicture(loader, null);
++      final size = picture.size;
++      picture.picture.dispose();
++      return size;
++    });
++    expect(size!.isEmpty, isFalse);
++    expect(find.textContaining('Partition indisponible'), findsNothing);
++  });
+ }

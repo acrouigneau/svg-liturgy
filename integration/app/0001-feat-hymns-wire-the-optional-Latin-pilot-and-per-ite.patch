@@ -1,0 +1,673 @@
+From 771955fb7448bb78177cbb2f38cfdf001669e7df Mon Sep 17 00:00:00 2001
+From: Contribution hymnaire <hymnaire@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 12:35:08 +0100
+Subject: [PATCH 1/5] feat(hymns): wire the optional Latin pilot and per-item
+ credits
+
+---
+ docs/testing.md                               |   9 +
+ lib/app_screens/about_screen.dart             |   7 +
+ lib/app_screens/settings_screen.dart          |  12 +
+ lib/states/liturgyState.dart                  |  14 +
+ lib/utils/settings.dart                       |  13 +
+ .../hymn_selector.dart                        |  52 +++-
+ .../office_common_widgets.dart                |   1 +
+ .../private_hymn_pilot.dart                   | 260 ++++++++++++++++++
+ test/widgets/private_hymn_pilot_test.dart     | 134 +++++++++
+ 9 files changed, 492 insertions(+), 10 deletions(-)
+ create mode 100644 lib/widgets/offline_liturgy_common_widgets/private_hymn_pilot.dart
+ create mode 100644 test/widgets/private_hymn_pilot_test.dart
+
+diff --git a/docs/testing.md b/docs/testing.md
+index 948ef89..c3b0e0a 100644
+--- a/docs/testing.md
++++ b/docs/testing.md
+@@ -496,3 +496,12 @@ by a newer commit are auto-cancelled (`interruptible: true` by default;
+ 
+ Don't go back to keying branch pipelines on `$CI_OPEN_MERGE_REQUESTS`: pushing
+ a branch and opening its MR right after races, and runs both pipelines.
++
++### Pilote privé de l’hymnaire
++
++`test/widgets/private_hymn_pilot_test.dart` couvre le repli français, le refus
++d’une partition associée à un autre code, les trois modes d’affichage et les
++italiques limités aux lettres attestées. Le test ouvre un SVG fictif issu d’un
++bundle local. Les corpus réels et leur déclaration dans les assets restent hors
++du dépôt. Le menu est absent par défaut : le build de recette exige le drapeau
++`AELF_PRIVATE_HYMN_PILOT=true`, puis l’option « Hymnes en latin ».
+diff --git a/lib/app_screens/about_screen.dart b/lib/app_screens/about_screen.dart
+index f52c765..cd31632 100644
+--- a/lib/app_screens/about_screen.dart
++++ b/lib/app_screens/about_screen.dart
+@@ -1,5 +1,6 @@
+ import 'package:aelf_flutter/data/changelog_data.dart';
+ import 'package:aelf_flutter/widgets/changelog_tile.dart';
++import 'package:aelf_flutter/widgets/offline_liturgy_common_widgets/private_hymn_pilot.dart';
+ import 'package:flutter/material.dart';
+ import 'package:flutter_linkify/flutter_linkify.dart';
+ import 'package:url_launcher/url_launcher.dart';
+@@ -80,6 +81,12 @@ void showAboutPopup(BuildContext context, String? version) {
+             ),
+           ),
+           linkify(_creditsText),
++          if (privateHymnPilotBuild)
++            linkify(
++              'Hymnes latines : les sources du texte, de la traduction '
++              'et de la partition sont précisées sur la fiche de chaque '
++              'hymne lorsqu’elles sont établies.',
++            ),
+           Align(
+             alignment: Alignment.centerRight,
+             child: TextButton(
+diff --git a/lib/app_screens/settings_screen.dart b/lib/app_screens/settings_screen.dart
+index 1e252fe..e482a26 100644
+--- a/lib/app_screens/settings_screen.dart
++++ b/lib/app_screens/settings_screen.dart
+@@ -10,6 +10,7 @@ import 'package:aelf_flutter/utils/geolocalisation_service.dart';
+ import 'package:aelf_flutter/widgets/geolocation_setting.dart';
+ import 'package:aelf_flutter/utils/theme_provider.dart';
+ import 'package:flutter/material.dart';
++import 'package:aelf_flutter/widgets/offline_liturgy_common_widgets/private_hymn_pilot.dart';
+ import 'package:provider/provider.dart';
+ 
+ class SettingsMenu extends StatefulWidget {
+@@ -141,6 +142,17 @@ class SettingsMenuState extends State<SettingsMenu> {
+             if (isOfflineEnabled) ...[
+               _buildSectionHeader(context, 'Psalmodie'),
+               _buildPsalmodieSection(context, advancedModeEnabled),
++              if (privateHymnPilotBuild) ...[
++                _buildSectionHeader(context, 'Hymnes'),
++                SwitchListTile(
++                  title: const Text('Hymnes en latin'),
++                  subtitle: const Text(
++                      'Essai privé, lorsqu’une hymne est disponible'),
++                  value: context.watch<LiturgyState>().privateHymnsEnabled,
++                  onChanged:
++                      context.read<LiturgyState>().updatePrivateHymnsEnabled,
++                ),
++              ],
+               if (advancedModeEnabled) ...[
+                 _buildSectionHeader(context, 'Lectures'),
+                 _buildLecturesSection(context),
+diff --git a/lib/states/liturgyState.dart b/lib/states/liturgyState.dart
+index c24dc75..7dbaabc 100644
+--- a/lib/states/liturgyState.dart
++++ b/lib/states/liturgyState.dart
+@@ -141,6 +141,7 @@ class LiturgyState extends ChangeNotifier {
+ 
+   bool useScrollMode = false;
+   bool psalmSvgEnabled = false;
++  bool privateHymnsEnabled = false;
+   bool isFullScreen = false;
+   bool? _scrollModeBeforeFullScreen;
+   String? epiphanyDateOverride;
+@@ -196,6 +197,7 @@ class LiturgyState extends ChangeNotifier {
+     initScrollMode();
+     initEpiphanyAscension();
+     initPsalmSvg();
++    _initPrivateHymns();
+   }
+ 
+   bool _disposed = false;
+@@ -1469,6 +1471,18 @@ class LiturgyState extends ChangeNotifier {
+     }
+   }
+ 
++  Future<void> _initPrivateHymns() async {
++    privateHymnsEnabled = await getPrivateHymnsEnabled();
++    notifyListeners();
++  }
++
++  void updatePrivateHymnsEnabled(bool value) {
++    if (privateHymnsEnabled == value) return;
++    privateHymnsEnabled = value;
++    setPrivateHymnsEnabled(value);
++    notifyListeners();
++  }
++
+   void initPsalmSvg() async {
+     psalmSvgEnabled = await getPsalmSvgEnabled();
+     notifyListeners();
+diff --git a/lib/utils/settings.dart b/lib/utils/settings.dart
+index 03f7f37..0f7cea2 100644
+--- a/lib/utils/settings.dart
++++ b/lib/utils/settings.dart
+@@ -325,3 +325,16 @@ String _getDefaultRegionFromLocale() {
+   if (africanCountries.contains(countryCode)) return 'afrique';
+   return 'romain';
+ }
++
++const keyPrivateHymnsEnabled = 'private_hymns_enabled';
++
++Future<bool> getPrivateHymnsEnabled() async =>
++    (await SharedPreferences.getInstance()).getBool(keyPrivateHymnsEnabled) ??
++    false;
++
++Future<void> setPrivateHymnsEnabled(bool enabled) async {
++  await (await SharedPreferences.getInstance()).setBool(
++    keyPrivateHymnsEnabled,
++    enabled,
++  );
++}
+diff --git a/lib/widgets/offline_liturgy_common_widgets/hymn_selector.dart b/lib/widgets/offline_liturgy_common_widgets/hymn_selector.dart
+index e3ff20c..10fb75a 100644
+--- a/lib/widgets/offline_liturgy_common_widgets/hymn_selector.dart
++++ b/lib/widgets/offline_liturgy_common_widgets/hymn_selector.dart
+@@ -1,4 +1,6 @@
+ import 'package:flutter/material.dart';
++import 'package:aelf_flutter/states/liturgyState.dart';
++import 'package:aelf_flutter/widgets/offline_liturgy_common_widgets/private_hymn_pilot.dart';
+ import 'package:provider/provider.dart';
+ import 'package:offline_liturgy/classes/office_elements_class.dart';
+ import 'package:offline_liturgy/classes/hymns_class.dart';
+@@ -21,6 +23,7 @@ class HymnSelectorWithTitle extends StatelessWidget {
+   final int selectedIndex;
+   final ValueChanged<int> onSelected;
+   final bool shrinkWrap;
++  final bool allowPrivatePilot;
+   final Widget? footer;
+ 
+   const HymnSelectorWithTitle({
+@@ -30,6 +33,7 @@ class HymnSelectorWithTitle extends StatelessWidget {
+     required this.selectedIndex,
+     required this.onSelected,
+     this.shrinkWrap = false,
++    this.allowPrivatePilot = false,
+     this.footer,
+   });
+ 
+@@ -45,21 +49,27 @@ class HymnSelectorWithTitle extends StatelessWidget {
+     // shrink (a new day's office) without this index being reset.
+     final clampedIndex = selectedIndex.clamp(0, hymns.length - 1);
+     final selectedHymn = _selectedHymn(clampedIndex);
++    final useLatinPilot =
++        privateHymnPilotBuild &&
++        allowPrivatePilot &&
++        context.select<LiturgyState?, bool>(
++          (state) => state?.privateHymnsEnabled ?? false,
++        );
+ 
+     final zoom = context.watch<CurrentZoom>().value;
+     final bodyStyle = Theme.of(context).textTheme.bodyMedium;
+     final errorColor = Theme.of(context).colorScheme.secondary;
+-    final hymnTitleStyle = Theme.of(context).textTheme.titleMedium?.copyWith(
+-          fontSize: 16 * zoom / 100,
+-          fontWeight: FontWeight.bold,
+-        );
++    final hymnTitleStyle = Theme.of(context).textTheme.titleMedium
++        ?.copyWith(fontSize: 16 * zoom / 100, fontWeight: FontWeight.bold);
+ 
+     return ListView(
+       shrinkWrap: shrinkWrap,
+       physics: shrinkWrap ? const NeverScrollableScrollPhysics() : null,
+-      padding: tabScrollPadding(zoom,
+-          shrinkWrap: shrinkWrap,
+-          base: EdgeInsets.only(bottom: 16.0 * zoom / 100)),
++      padding: tabScrollPadding(
++        zoom,
++        shrinkWrap: shrinkWrap,
++        base: EdgeInsets.only(bottom: 16.0 * zoom / 100),
++      ),
+       children: [
+         LiturgyPartTitle(title, left: LiturgyRowLeft.indent),
+         LiturgyRow(
+@@ -103,7 +113,7 @@ class HymnSelectorWithTitle extends StatelessWidget {
+                   },
+                 ),
+               if (selectedHymn != null) ...[
+-                if (hymns.length == 1)
++                if (hymns.length == 1 && !useLatinPilot)
+                   Text(selectedHymn.title, style: hymnTitleStyle),
+                 if (selectedHymn.author != null &&
+                     selectedHymn.author!.isNotEmpty) ...[
+@@ -132,8 +142,30 @@ class HymnSelectorWithTitle extends StatelessWidget {
+           SizedBox(height: 16 * zoom / 100),
+           LiturgyRow(
+             left: LiturgyRowLeft.none,
+-            builder: (context, _) =>
+-                HymnContentDisplay(content: selectedHymn.content),
++            builder: (context, _) {
++              final french = Column(
++                crossAxisAlignment: CrossAxisAlignment.stretch,
++                children: [
++                  HymnContentDisplay(content: selectedHymn.content),
++                  HymnAttribution(selectedHymn.frenchTranslationCredit),
++                ],
++              );
++              if (!useLatinPilot) return french;
++              return PrivateHymnPilot(
++                key: ValueKey(hymns[clampedIndex].code),
++                code: hymns[clampedIndex].code,
++                frenchContent: french,
++                missingPilotContent: hymns.length == 1
++                    ? Column(
++                        crossAxisAlignment: CrossAxisAlignment.start,
++                        children: [
++                          Text(selectedHymn.title, style: hymnTitleStyle),
++                          french,
++                        ],
++                      )
++                    : french,
++              );
++            },
+           ),
+         ],
+         if (footer != null && !shrinkWrap) footer!,
+diff --git a/lib/widgets/offline_liturgy_common_widgets/office_common_widgets.dart b/lib/widgets/offline_liturgy_common_widgets/office_common_widgets.dart
+index ce542e9..8dcb2ba 100644
+--- a/lib/widgets/offline_liturgy_common_widgets/office_common_widgets.dart
++++ b/lib/widgets/offline_liturgy_common_widgets/office_common_widgets.dart
+@@ -804,6 +804,7 @@ class HymnsTabWidget extends StatelessWidget {
+     return HymnSelectorWithTitle(
+       title: title ?? liturgyLabels['hymns'] ?? 'Hymnes',
+       hymns: hymns,
++      allowPrivatePilot: title == null,
+       selectedIndex: selectedIndex,
+       onSelected: onSelected,
+       shrinkWrap: shrinkWrap,
+diff --git a/lib/widgets/offline_liturgy_common_widgets/private_hymn_pilot.dart b/lib/widgets/offline_liturgy_common_widgets/private_hymn_pilot.dart
+new file mode 100644
+index 0000000..81e51b3
+--- /dev/null
++++ b/lib/widgets/offline_liturgy_common_widgets/private_hymn_pilot.dart
+@@ -0,0 +1,260 @@
++import 'dart:convert';
++
++import 'package:flutter/material.dart';
++import 'package:flutter/services.dart';
++import 'package:flutter_svg/flutter_svg.dart';
++
++const privateHymnPilotBuild = bool.fromEnvironment('AELF_PRIVATE_HYMN_PILOT');
++const privateHymnPilotAsset = 'assets/private_hymn_pilot/catalogue.json';
++
++enum _HymnLanguage { latin, french, bilingual }
++
++/// An overlay for the already resolved offline hymn. Never chooses an office
++/// or a melody from a title (or from a code shared by several melodies).
++class PrivateHymnPilot extends StatefulWidget {
++  const PrivateHymnPilot({
++    super.key,
++    required this.code,
++    required this.frenchContent,
++    this.bundle,
++    this.missingPilotContent,
++  });
++  final String code;
++  final Widget frenchContent;
++  final Widget? missingPilotContent;
++  final AssetBundle? bundle;
++
++  @override
++  State<PrivateHymnPilot> createState() => _PrivateHymnPilotState();
++}
++
++class _PrivateHymnPilotState extends State<PrivateHymnPilot> {
++  late Future<Map<String, dynamic>?> _data;
++  _HymnLanguage _mode = _HymnLanguage.latin;
++
++  @override
++  void initState() {
++    super.initState();
++    _load();
++  }
++
++  @override
++  void didUpdateWidget(PrivateHymnPilot oldWidget) {
++    super.didUpdateWidget(oldWidget);
++    if (widget.code != oldWidget.code || widget.bundle != oldWidget.bundle) {
++      _mode = _HymnLanguage.latin;
++      _load();
++    }
++  }
++
++  void _load() {
++    _data = _loadHymn(widget.bundle ?? rootBundle, widget.code);
++  }
++
++  @override
++  Widget build(BuildContext context) => FutureBuilder(
++    future: _data,
++    builder: (context, result) {
++      final item = result.connectionState == ConnectionState.done
++          ? result.data
++          : null;
++      if (item == null)
++        return widget.missingPilotContent ?? widget.frenchContent;
++      final title = item['titre'] as String;
++      final french = item['francais'] as List?;
++      final score = item['partition'] as Map<String, dynamic>?;
++      return Column(
++        crossAxisAlignment: CrossAxisAlignment.stretch,
++        children: [
++          Semantics(
++            header: true,
++            child: Text(title, style: Theme.of(context).textTheme.titleMedium),
++          ),
++          Wrap(
++            spacing: 8,
++            children: [
++              for (final (mode, label) in [
++                (_HymnLanguage.latin, 'Latin'),
++                (_HymnLanguage.french, 'Français'),
++                if (french != null) (_HymnLanguage.bilingual, 'Bilingue'),
++              ])
++                ChoiceChip(
++                  label: Text(label),
++                  selected: _mode == mode,
++                  onSelected: (selected) {
++                    if (selected) setState(() => _mode = mode);
++                  },
++                ),
++            ],
++          ),
++          if (_mode != _HymnLanguage.french && score != null)
++            ExpansionTile(
++              key: ValueKey(widget.code),
++              title: const Text('Partition'),
++              subtitle: Text(
++                'Strophes notées : ${(score['strophesNotees'] as List).join(", ")}',
++              ),
++              children: [
++                SingleChildScrollView(
++                  scrollDirection: Axis.horizontal,
++                  child: ColoredBox(
++                    color: Colors.white,
++                    child: SvgPicture.asset(
++                      score['asset'] as String,
++                      bundle: widget.bundle,
++                      width: 660,
++                      semanticsLabel: 'Partition : $title',
++                      errorBuilder: (context, error, stackTrace) => const Text(
++                        'Partition indisponible. Texte ci-dessous.',
++                      ),
++                    ),
++                  ),
++                ),
++                HymnAttribution(score['sourceMusicale']),
++              ],
++            ),
++          if (_mode != _HymnLanguage.french)
++            HymnAttribution(item['sourceLatine']),
++          if (_mode != _HymnLanguage.french && item['note'] is String)
++            Text(item['note'] as String),
++          if (_mode == _HymnLanguage.french && french == null)
++            widget.frenchContent,
++          for (final (index, strophe) in (item['strophes'] as List).indexed)
++            Padding(
++              padding: const EdgeInsets.only(bottom: 12),
++              child: Column(
++                crossAxisAlignment: CrossAxisAlignment.stretch,
++                children: [
++                  if (_mode != _HymnLanguage.french)
++                    Text.rich(
++                      privateHymnLatinSpan(strophe as Map),
++                      textAlign: TextAlign.left,
++                    ),
++                  if (_mode != _HymnLanguage.latin && french != null)
++                    Text(
++                      (french[index] as List).join('\n'),
++                      textAlign: _mode == _HymnLanguage.bilingual
++                          ? TextAlign.right
++                          : TextAlign.left,
++                      style: TextStyle(
++                        fontStyle: _mode == _HymnLanguage.bilingual
++                            ? FontStyle.italic
++                            : FontStyle.normal,
++                      ),
++                    ),
++                ],
++              ),
++            ),
++          if (_mode != _HymnLanguage.latin && french != null)
++            HymnAttribution(item['creditTraduction']),
++        ],
++      );
++    },
++  );
++}
++
++/// A source label is optional and never filled with a generic rightsholder.
++class HymnAttribution extends StatelessWidget {
++  const HymnAttribution(this.value, {super.key});
++  final Object? value;
++
++  @override
++  Widget build(BuildContext context) {
++    final credit = value;
++    if (credit is! String || credit.trim().isEmpty) {
++      return const SizedBox.shrink();
++    }
++    return Padding(
++      padding: const EdgeInsets.symmetric(vertical: 4),
++      child: Text(credit.trim(), style: Theme.of(context).textTheme.bodySmall),
++    );
++  }
++}
++
++Future<Map<String, dynamic>?> _loadHymn(AssetBundle assets, String code) async {
++  try {
++    final catalog = jsonDecode(await assets.loadString(privateHymnPilotAsset));
++    if (catalog is! Map || catalog['version'] != 1) return null;
++    final entries = catalog['hymnes'];
++    if (entries is! Map) return null;
++    final item = entries[code];
++    if (item is! Map<String, dynamic> || item['titre'] is! String) return null;
++    final strophes = item['strophes'];
++    if (strophes is! List ||
++        strophes.isEmpty ||
++        !strophes.every(
++          (s) =>
++              s is Map &&
++              s['vers'] is List &&
++              (s['vers'] as List).every((v) => v is String),
++        ))
++      return null;
++    final fr = item['francais'];
++    if (fr is! List ||
++        fr.length != strophes.length ||
++        !fr.every((s) => s is List && s.every((v) => v is String))) {
++      item.remove('francais');
++    }
++    final score = item['partition'];
++    if (score is! Map<String, dynamic> ||
++        score['code'] != code ||
++        score['strophesNotees'] is! List ||
++        (score['strophesNotees'] as List).isEmpty ||
++        score['asset'] is! String ||
++        !RegExp(r'^assets/private_hymn_pilot/[a-z0-9-]+\.svg$')
++            .hasMatch(score['asset'] as String)) {
++      item.remove('partition');
++    }
++    return item;
++  } on FlutterError {
++    return null; // No bundled corpus in the public build.
++  } on FormatException {
++    return null;
++  }
++}
++
++/// Offsets in the editorial catalogue are Unicode code points, not bytes.
++TextSpan privateHymnLatinSpan(Map strophe) {
++  final spans = <TextSpan>[];
++  final marks = strophe['elisions'] is List
++      ? strophe['elisions'] as List
++      : const [];
++  final verses = (strophe['vers'] as List).cast<String>();
++  for (final (index, verse) in verses.indexed) {
++    if (index != 0) spans.add(const TextSpan(text: '\n'));
++    final points = verse.runes.toList();
++    String part(int start, int end) =>
++        String.fromCharCodes(points.sublist(start, end));
++    final here =
++        marks
++            .whereType<Map>()
++            .where(
++              (m) =>
++                  m['vers'] == index + 1 &&
++                  m['debut'] is int &&
++                  m['fin'] is int,
++            )
++            .toList()
++          ..sort((a, b) => (a['debut'] as int).compareTo(b['debut'] as int));
++    var offset = 0;
++    for (final m in here) {
++      final start = m['debut'] as int;
++      final end = m['fin'] as int;
++      if (start < offset ||
++          end <= start ||
++          end > points.length ||
++          part(start, end) != m['lettres'])
++        continue;
++      spans.add(TextSpan(text: part(offset, start)));
++      spans.add(
++        TextSpan(
++          text: part(start, end),
++          style: const TextStyle(fontStyle: FontStyle.italic),
++        ),
++      );
++      offset = end;
++    }
++    spans.add(TextSpan(text: part(offset, points.length)));
++  }
++  return TextSpan(children: spans);
++}
+diff --git a/test/widgets/private_hymn_pilot_test.dart b/test/widgets/private_hymn_pilot_test.dart
+new file mode 100644
+index 0000000..1ff5b5f
+--- /dev/null
++++ b/test/widgets/private_hymn_pilot_test.dart
+@@ -0,0 +1,134 @@
++import 'dart:convert';
++
++import 'package:flutter/material.dart';
++import 'package:flutter/services.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++import 'package:aelf_flutter/widgets/offline_liturgy_common_widgets/private_hymn_pilot.dart';
++
++class _Bundle extends CachingAssetBundle {
++  _Bundle(this.entries);
++  final Map<String, Object> entries;
++
++  @override
++  Future<ByteData> load(String key) async {
++    if (key == privateHymnPilotAsset) {
++      return ByteData.sublistView(
++        Uint8List.fromList(
++          utf8.encode(jsonEncode({'version': 1, 'hymnes': entries})),
++        ),
++      );
++    }
++    if (key.endsWith('/synthetic.svg')) {
++      return ByteData.sublistView(
++        Uint8List.fromList(
++          utf8.encode(
++            '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="50">'
++            '<path d="M0 10h100" stroke="black"/></svg>',
++          ),
++        ),
++      );
++    }
++    throw FlutterError('Absent: $key');
++  }
++}
++
++Map<String, Object> _sample({required String scoreCode}) => {
++  'titre': 'Titre de recette',
++  'sourceLatine': 'Source latine de recette',
++  'creditTraduction': 'Traducteur de recette',
++  'strophes': [
++    {
++      'vers': ['Amet.'],
++      'elisions': [
++        {'vers': 1, 'debut': 2, 'fin': 4, 'lettres': 'et'},
++      ],
++    },
++  ],
++  'francais': [
++    ['Vers français de recette.'],
++  ],
++  'partition': {
++    'code': scoreCode,
++    'asset': 'assets/private_hymn_pilot/synthetic.svg',
++    'strophesNotees': [1],
++    'sourceMusicale': 'Source musicale de recette',
++  },
++};
++
++Widget _app(String code, AssetBundle bundle) => MaterialApp(
++  home: Scaffold(
++    body: SingleChildScrollView(
++      child: PrivateHymnPilot(
++        code: code,
++        bundle: bundle,
++        frenchContent: const Text('Vue AELF inchangée'),
++      ),
++    ),
++  ),
++);
++
++void main() {
++  test('elisions italique : offsets Unicode et contrôle des lettres', () {
++    final span = privateHymnLatinSpan({
++      'vers': ['A😀met'],
++      'elisions': [
++        {'vers': 1, 'debut': 0, 'fin': 1, 'lettres': 'Z'},
++        {'vers': 1, 'debut': 3, 'fin': 5, 'lettres': 'et'},
++      ],
++    });
++    expect(span.toPlainText(), 'A😀met');
++    final italic = span.children!.cast<TextSpan>().where(
++      (x) => x.style?.fontStyle == FontStyle.italic,
++    );
++    expect(italic.map((x) => x.text), ['et']);
++  });
++
++  testWidgets('garde le français sans entrée ni partition mal associée', (
++    tester,
++  ) async {
++    await tester.pumpWidget(_app('inconnue', _Bundle({})));
++    await tester.pumpAndSettle();
++    expect(find.text('Vue AELF inchangée'), findsOneWidget);
++    await tester.pumpWidget(
++      _app('hymne', _Bundle({'hymne': _sample(scoreCode: 'autre')})),
++    );
++    await tester.pumpAndSettle();
++    expect(find.text('Titre de recette'), findsOneWidget);
++    expect(find.text('Partition'), findsNothing);
++  });
++
++  testWidgets(
++    'ouvre la partition locale puis respecte les modes français et bilingue',
++    (tester) async {
++      await tester.pumpWidget(
++        _app('hymne', _Bundle({'hymne': _sample(scoreCode: 'hymne')})),
++      );
++      await tester.pumpAndSettle();
++      expect(find.text('Partition'), findsOneWidget);
++      expect(find.text('Source latine de recette'), findsOneWidget);
++      expect(find.text('Traducteur de recette'), findsNothing);
++      await tester.tap(find.text('Partition'));
++      await tester.pumpAndSettle();
++      expect(
++        find.bySemanticsLabel('Partition : Titre de recette'),
++        findsOneWidget,
++      );
++      expect(find.text('Source musicale de recette'), findsOneWidget);
++      await tester.tap(find.text('Bilingue'));
++      await tester.pumpAndSettle();
++      final finder = find.text('Vers français de recette.');
++      Text text() => tester.widget<Text>(finder);
++      expect(text().textAlign, TextAlign.right);
++      expect(find.text('Traducteur de recette'), findsOneWidget);
++      expect(text().style?.fontStyle, FontStyle.italic);
++      await tester.tap(find.text('Français'));
++      await tester.pumpAndSettle();
++      expect(text().textAlign, TextAlign.left);
++      expect(find.text('Source latine de recette'), findsNothing);
++      expect(text().style?.fontStyle, FontStyle.normal);
++      expect(find.text('Titre de recette'), findsOneWidget);
++      expect(find.text('Partition'), findsNothing);
++    },
++  );
++}
