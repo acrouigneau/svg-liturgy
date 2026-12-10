@@ -1,0 +1,1211 @@
+From 6b282acc8f6ad891ced072f260835c2ecccd12af Mon Sep 17 00:00:00 2001
+From: Contribution hymnaire <hymnaire@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 14:15:22 +0100
+Subject: [PATCH 2/5] feat(ios): connect the offline hymnal to the resolved
+ liturgical office
+
+---
+ docs/recette-hymnaire-ios.md                  |  37 ++
+ .../hymnaire_office_device_test.dart          |  85 ++++
+ lib/app_screens/settings_screen.dart          |   2 +-
+ .../base_office_view_state.dart               |  38 +-
+ .../hymn_selector.dart                        |  39 +-
+ .../hymnaire_office_panel.dart                | 432 ++++++++++++++++++
+ .../office_common_widgets.dart                |  22 +-
+ .../offline_liturgy_compline_view.dart        |  57 +--
+ .../offline_liturgy_middle_of_day_view.dart   |   4 +
+ test/widgets/hymnaire_office_panel_test.dart  | 227 +++++++++
+ 10 files changed, 876 insertions(+), 67 deletions(-)
+ create mode 100644 docs/recette-hymnaire-ios.md
+ create mode 100644 integration_test/hymnaire_office_device_test.dart
+ create mode 100644 lib/widgets/offline_liturgy_common_widgets/hymnaire_office_panel.dart
+ create mode 100644 test/widgets/hymnaire_office_panel_test.dart
+
+diff --git a/docs/recette-hymnaire-ios.md b/docs/recette-hymnaire-ios.md
+new file mode 100644
+index 0000000..d78568e
+--- /dev/null
++++ b/docs/recette-hymnaire-ios.md
+@@ -0,0 +1,37 @@
++# Recette iOS : Hymnaire
++
++Le réglage « Hymnes en latin » (désactivé par défaut) apparaît dans les
++builds avec `--dart-define=AELF_PRIVATE_HYMN_PILOT=true`, en mode liturgie
++hors ligne. Dans l’onglet des hymnes, ouvrir « Hymnes de l’Hymnaire ». Le
++bloc natif de l’AELF reste accessible, sans changement de son choix, de
++l’invitatoire, de la messe ni du PDF exporté.
++
++Le moteur requis est la version corrigée de la PR n°14, commit
++`a836dbb95a53724b80b0b46b85191b204d3c391a` (corpus et raccordement réunis). Pour une recette locale, les lier par
++`pubspec_overrides.yaml` ; ne pas versionner cet override.
++
++Vérifications utiles :
++- Vêpres du 10 déc. 2026 : Conditor, strophe notée 1, fol. 17.
++- Vêpres après le 16 déc. : changement de texte d’Avent.
++- Complies du 11 févr. 2027 : Christe qui splendor sur le modèle de
++  Te lucis du Carême ; bien distinguer texte et ton dans l’affichage.
++- Complies du temps ordinaire : les modèles changent selon le rang.
++- Français seul à gauche, sans italique ; bilingue français à droite
++  en italique ; élisions latines en italique sur les seules lettres.
++- Les deux panneaux mariaux et de séquence de la messe ne sont pas
++  confondus avec le choix des hymnes de l’office.
++
++Test sur simulateur iOS :
++```sh
++flutter test integration_test/hymnaire_office_device_test.dart -d DEVICE_ID \
++  --dart-define=AELF_PRIVATE_HYMN_PILOT=true
++```
++
++Recette de référence réussie sur iPhone 16 simulé / iOS 18.6 : ouverture et
++décodage du SVG de Conditor et du ton modèle aux Complies après les Cendres.
++
++Avant la mise en production : choisir le mode de distribution, refaire la
++recette sur appareil réel et en mode avion, et solder les crédits français
++qui ne sont pas précisés dans les sources. Ce raccordement n’active ni un
++nouveau comportement du calendrier ni la compatibilité des autres
++plateformes avec le site AELF.
+diff --git a/integration_test/hymnaire_office_device_test.dart b/integration_test/hymnaire_office_device_test.dart
+new file mode 100644
+index 0000000..7d08b66
+--- /dev/null
++++ b/integration_test/hymnaire_office_device_test.dart
+@@ -0,0 +1,85 @@
++import 'package:aelf_flutter/app_screens/aelf_home_page.dart';
++import 'package:aelf_flutter/states/liturgyState.dart';
++import 'package:aelf_flutter/utils/settings.dart';
++import 'package:flutter/material.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:flutter_svg/flutter_svg.dart';
++import 'package:integration_test/integration_test.dart';
++import 'package:offline_liturgy/assets/libraries/french_liturgy_labels.dart';
++import 'package:provider/provider.dart';
++
++import 'helpers/app_harness.dart';
++
++Future<void> _openHymnaire(WidgetTester tester, String section) async {
++  await tapSectionByName(tester, section);
++  await closeSectionMenu(tester);
++  await settle(tester, duration: const Duration(seconds: 4));
++  final hymnsTab = find.widgetWithText(Tab, liturgyLabels['hymns']!);
++  if (hymnsTab.evaluate().isNotEmpty) {
++    await tester.tap(hymnsTab.first);
++    await settle(tester);
++  }
++  final panel = find.text('Hymnes de l’Hymnaire');
++  if (panel.evaluate().isEmpty &&
++      find.byType(CustomScrollView).evaluate().isNotEmpty) {
++    await tester.scrollUntilVisible(panel, 280,
++        scrollable: find
++            .descendant(
++              of: find.byType(CustomScrollView).first,
++              matching: find.byType(Scrollable),
++            )
++            .first);
++  }
++  await waitFor(tester, panel);
++  await tester.ensureVisible(panel.first);
++  await tester.tap(panel.first);
++  await settle(tester);
++}
++
++Future<void> _verifyVisibleScore(WidgetTester tester, Finder tile) async {
++  final preview = find.descendant(of: tile, matching: find.byType(SvgPicture));
++  await waitFor(tester, preview);
++  final picture = await vg.loadPicture(
++      tester.widget<SvgPicture>(preview).bytesLoader, tester.element(preview));
++  expect(picture.size.width, greaterThan(0));
++  expect(picture.size.height, greaterThan(0));
++  picture.picture.dispose();
++  await settle(tester);
++  expect(find.textContaining('Partition indisponible'), findsNothing);
++}
++
++void main() {
++  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
++
++  testWidgets('ouvre les ressources de deux offices réels sur iOS',
++      (tester) async {
++    await launchApp(tester, prefs: {
++      keyFeatureOfflineLiturgy: true,
++      keyPrivateHymnsEnabled: true,
++    });
++
++    final state =
++        tester.element(find.byType(AelfHomePage)).read<LiturgyState>();
++    state.updateDate('2026-12-10');
++    await _openHymnaire(tester, 'offline_vespers');
++    await waitFor(tester, find.byKey(const ValueKey('partition-hs-p001-01')));
++    final partition = find.text('Partition');
++    await tester.ensureVisible(partition.first);
++    await tester.tap(partition.first);
++    await waitFor(tester, find.textContaining('fol. 17'));
++    await _verifyVisibleScore(
++        tester, find.byKey(const ValueKey('partition-hs-p001-01')));
++    expect(tester.takeException(), isNull);
++
++    state.updateDate('2027-02-11');
++    await _openHymnaire(tester, 'offline_complines');
++    final model = find.text('Ton modèle');
++    await waitFor(tester, model);
++    final modelTile = find.byKey(const ValueKey('partition-hs-p028-03'));
++    expect(modelTile, findsOneWidget);
++    await tester.ensureVisible(model);
++    await tester.tap(model);
++    await _verifyVisibleScore(tester, modelTile);
++    expect(tester.takeException(), isNull);
++  });
++}
+diff --git a/lib/app_screens/settings_screen.dart b/lib/app_screens/settings_screen.dart
+index e482a26..c152846 100644
+--- a/lib/app_screens/settings_screen.dart
++++ b/lib/app_screens/settings_screen.dart
+@@ -147,7 +147,7 @@ class SettingsMenuState extends State<SettingsMenu> {
+                 SwitchListTile(
+                   title: const Text('Hymnes en latin'),
+                   subtitle: const Text(
+-                      'Essai privé, lorsqu’une hymne est disponible'),
++                      'Propose les hymnes de l’Hymnaire pour l’office affiché'),
+                   value: context.watch<LiturgyState>().privateHymnsEnabled,
+                   onChanged:
+                       context.read<LiturgyState>().updatePrivateHymnsEnabled,
+diff --git a/lib/widgets/offline_liturgy_common_widgets/base_office_view_state.dart b/lib/widgets/offline_liturgy_common_widgets/base_office_view_state.dart
+index 3c80a22..13dffdb 100644
+--- a/lib/widgets/offline_liturgy_common_widgets/base_office_view_state.dart
++++ b/lib/widgets/offline_liturgy_common_widgets/base_office_view_state.dart
+@@ -1,3 +1,4 @@
++import 'package:aelf_flutter/widgets/offline_liturgy_common_widgets/hymnaire_office_panel.dart';
+ import 'package:flutter/material.dart';
+ import 'package:offline_liturgy/offline_liturgy.dart';
+ import 'package:offline_liturgy/assets/libraries/french_liturgy_labels.dart';
+@@ -40,6 +41,16 @@ abstract class BaseOfficeViewState<W extends StatefulWidget, T> extends State<W>
+   Calendar get calendar;
+   String get debugOfficeName;
+ 
++  /// Hymnaire context follows the office actually displayed.
++  String hymnOfficeName(CelebrationContext definition) =>
++      switch (debugOfficeName) {
++        'Morning' => 'lauds',
++        'Readings' => 'readings',
++        'Vespers' => definition.isFirstVespers ? 'vespers1' : 'vespers2',
++        _ => '',
++      };
++
++
+   /// Whether this office depends on the two-year reading cycle setting
+   /// (only the Office of Readings), and must reload when it changes.
+   bool get usesTwoYearReadings => false;
+@@ -416,22 +427,33 @@ abstract class BaseOfficeViewState<W extends StatefulWidget, T> extends State<W>
+     if (celebrationKey != null &&
+         selectedDefinition != null &&
+         officeData != null) {
+-      return buildOfficeDisplay(
++      final definition = selectedDefinition.copyWith(
++        showImprecatoryVerses: _imprecatoryVerses,
++        precedence: context.read<LocalSolemnitiesState>().precedenceOverride(
++                  selectedDefinition.date,
++                  selectedDefinition.celebrationCode,
++                ) ??
++            selectedDefinition.precedence,
++      );
++      final display = buildOfficeDisplay(
+         context,
+         celebrationKey: celebrationKey,
+-        definition: selectedDefinition.copyWith(
+-          showImprecatoryVerses: _imprecatoryVerses,
+-          precedence: context.read<LocalSolemnitiesState>().precedenceOverride(
+-                  selectedDefinition.date,
+-                  selectedDefinition.celebrationCode) ??
+-              selectedDefinition.precedence,
+-        ),
++        definition: definition,
+         officeData: officeData,
+         selectedCommon: _selectedCommon,
+         onCelebrationChanged: _onCelebrationChanged,
+         onCommonChanged: _onCommonChanged,
+         onPrecedenceOverridden: _onPrecedenceOverridden,
+       );
++      final office = hymnOfficeName(definition);
++      return office.isEmpty
++          ? display
++          : HymnaireOfficeScope(
++              office: office,
++              definition: definition,
++              calendar: calendar,
++              child: display,
++            );
+     }
+     return Center(child: Text(liturgyLabels['no-data']!));
+   }
+diff --git a/lib/widgets/offline_liturgy_common_widgets/hymn_selector.dart b/lib/widgets/offline_liturgy_common_widgets/hymn_selector.dart
+index 10fb75a..ed472c8 100644
+--- a/lib/widgets/offline_liturgy_common_widgets/hymn_selector.dart
++++ b/lib/widgets/offline_liturgy_common_widgets/hymn_selector.dart
+@@ -1,5 +1,7 @@
+ import 'package:flutter/material.dart';
+-import 'package:aelf_flutter/states/liturgyState.dart';
++
++import 'package:aelf_flutter/widgets/offline_liturgy_common_widgets/hymnaire_office_panel.dart';
++
+ import 'package:aelf_flutter/widgets/offline_liturgy_common_widgets/private_hymn_pilot.dart';
+ import 'package:provider/provider.dart';
+ import 'package:offline_liturgy/classes/office_elements_class.dart';
+@@ -23,7 +25,7 @@ class HymnSelectorWithTitle extends StatelessWidget {
+   final int selectedIndex;
+   final ValueChanged<int> onSelected;
+   final bool shrinkWrap;
+-  final bool allowPrivatePilot;
++  final bool showOfficeHymnaire;
+   final Widget? footer;
+ 
+   const HymnSelectorWithTitle({
+@@ -33,7 +35,7 @@ class HymnSelectorWithTitle extends StatelessWidget {
+     required this.selectedIndex,
+     required this.onSelected,
+     this.shrinkWrap = false,
+-    this.allowPrivatePilot = false,
++    this.showOfficeHymnaire = false,
+     this.footer,
+   });
+ 
+@@ -49,17 +51,12 @@ class HymnSelectorWithTitle extends StatelessWidget {
+     // shrink (a new day's office) without this index being reset.
+     final clampedIndex = selectedIndex.clamp(0, hymns.length - 1);
+     final selectedHymn = _selectedHymn(clampedIndex);
+-    final useLatinPilot =
+-        privateHymnPilotBuild &&
+-        allowPrivatePilot &&
+-        context.select<LiturgyState?, bool>(
+-          (state) => state?.privateHymnsEnabled ?? false,
+-        );
+-
+     final zoom = context.watch<CurrentZoom>().value;
+     final bodyStyle = Theme.of(context).textTheme.bodyMedium;
+     final errorColor = Theme.of(context).colorScheme.secondary;
+-    final hymnTitleStyle = Theme.of(context).textTheme.titleMedium
++    final hymnTitleStyle = Theme.of(context)
++        .textTheme
++        .titleMedium
+         ?.copyWith(fontSize: 16 * zoom / 100, fontWeight: FontWeight.bold);
+ 
+     return ListView(
+@@ -72,6 +69,7 @@ class HymnSelectorWithTitle extends StatelessWidget {
+       ),
+       children: [
+         LiturgyPartTitle(title, left: LiturgyRowLeft.indent),
++        if (showOfficeHymnaire) const HymnaireOfficePanel(),
+         LiturgyRow(
+           builder: (context, _) => Column(
+             crossAxisAlignment: CrossAxisAlignment.start,
+@@ -113,7 +111,7 @@ class HymnSelectorWithTitle extends StatelessWidget {
+                   },
+                 ),
+               if (selectedHymn != null) ...[
+-                if (hymns.length == 1 && !useLatinPilot)
++                if (hymns.length == 1)
+                   Text(selectedHymn.title, style: hymnTitleStyle),
+                 if (selectedHymn.author != null &&
+                     selectedHymn.author!.isNotEmpty) ...[
+@@ -143,28 +141,13 @@ class HymnSelectorWithTitle extends StatelessWidget {
+           LiturgyRow(
+             left: LiturgyRowLeft.none,
+             builder: (context, _) {
+-              final french = Column(
++              return Column(
+                 crossAxisAlignment: CrossAxisAlignment.stretch,
+                 children: [
+                   HymnContentDisplay(content: selectedHymn.content),
+                   HymnAttribution(selectedHymn.frenchTranslationCredit),
+                 ],
+               );
+-              if (!useLatinPilot) return french;
+-              return PrivateHymnPilot(
+-                key: ValueKey(hymns[clampedIndex].code),
+-                code: hymns[clampedIndex].code,
+-                frenchContent: french,
+-                missingPilotContent: hymns.length == 1
+-                    ? Column(
+-                        crossAxisAlignment: CrossAxisAlignment.start,
+-                        children: [
+-                          Text(selectedHymn.title, style: hymnTitleStyle),
+-                          french,
+-                        ],
+-                      )
+-                    : french,
+-              );
+             },
+           ),
+         ],
+diff --git a/lib/widgets/offline_liturgy_common_widgets/hymnaire_office_panel.dart b/lib/widgets/offline_liturgy_common_widgets/hymnaire_office_panel.dart
+new file mode 100644
+index 0000000..2444183
+--- /dev/null
++++ b/lib/widgets/offline_liturgy_common_widgets/hymnaire_office_panel.dart
+@@ -0,0 +1,432 @@
++import 'package:flutter/material.dart';
++import 'package:flutter_svg/flutter_svg.dart';
++import 'package:offline_liturgy/offline_liturgy.dart';
++import 'package:offline_liturgy/tools/hymnaire_office_rules.dart';
++import 'package:provider/provider.dart';
++
++import 'package:aelf_flutter/states/liturgyState.dart';
++import 'package:aelf_flutter/utils/flutter_data_loader.dart';
++
++import 'package:aelf_flutter/widgets/offline_liturgy_common_widgets/private_hymn_pilot.dart';
++
++/// Installed by the office that has resolved the celebration, not inferred
++/// from the title of a hymn or from the calendar's default celebration.
++class HymnaireOfficeScope extends InheritedWidget {
++  const HymnaireOfficeScope({
++    super.key,
++    required this.office,
++    required this.definition,
++    this.isEveCompline = false,
++    this.catalogue,
++    this.calendar,
++    required super.child,
++  });
++
++  final String office;
++  final bool isEveCompline;
++  final Calendar? calendar;
++  final Future<HymnaireCatalog?>? catalogue;
++  final CelebrationContext definition;
++
++  static HymnaireOfficeScope? maybeOf(BuildContext context) =>
++      context.dependOnInheritedWidgetOfExactType<HymnaireOfficeScope>();
++
++  /// Small hours and Compline can use the native ferial text even on a
++  /// feast/obligatory memorial. The printed Hymnaire gives these days
++  /// different tones. Do not select an optional memorial or break a tie.
++  int? get tonePrecedence {
++    final rank = definition.precedence;
++    if (rank != 13 ||
++        definition.liturgicalTime != 'ot' ||
++        definition.date.weekday == DateTime.sunday ||
++        !const {'compline', 'tierce', 'sexte', 'none'}.contains(office)) {
++      return rank;
++    }
++    final day = calendar?.getDayContent(definition.date);
++    if (day == null || day.precedence != 13) return rank;
++    final ranks = day.feastList.keys
++        .where((r) => r < 12 && day.feastList[r]!.isNotEmpty)
++        .toList()
++      ..sort();
++    if (ranks.isEmpty ||
++        !const {5, 7, 8, 10, 11}.contains(ranks.first) ||
++        day.feastList[ranks.first]!.length != 1) return rank;
++    return ranks.first;
++  }
++
++  @override
++  bool updateShouldNotify(HymnaireOfficeScope oldWidget) =>
++      office != oldWidget.office ||
++      definition != oldWidget.definition ||
++      isEveCompline != oldWidget.isEveCompline ||
++      calendar != oldWidget.calendar;
++}
++
++bool showHymnaireForOffice(BuildContext context) =>
++    privateHymnPilotBuild &&
++    HymnaireOfficeScope.maybeOf(context) != null &&
++    context.select<LiturgyState?, bool>(
++      (state) => state?.privateHymnsEnabled ?? false,
++    );
++
++Future<HymnaireCatalog?>? _catalogue;
++
++Future<HymnaireCatalog?> _bundledCatalogue() => _catalogue ??=
++        HymnaireCatalog.load(FlutterDataLoader()).then<HymnaireCatalog?>(
++      (catalogue) => catalogue,
++      onError: (Object _, StackTrace __) {
++        _catalogue = null;
++        return null;
++      },
++    );
++
++/// An explicit alternative to the existing AELF hymn, never a replacement of
++/// the selected native hymn, invitatory, or PDF content.
++class HymnaireOfficePanel extends StatelessWidget {
++  const HymnaireOfficePanel({super.key, this.catalogue});
++
++  // Injectable for testing, the normal build reads the offline package assets.
++  final Future<HymnaireCatalog?>? catalogue;
++
++  @override
++  Widget build(BuildContext context) {
++    final scope = HymnaireOfficeScope.maybeOf(context);
++    if (scope == null) return const SizedBox.shrink();
++    final def = scope.definition;
++    final time = def.liturgicalTime;
++    if (time == null || def.votiveOffice != null) {
++      return const SizedBox.shrink();
++    }
++    final ids = HymnaireOfficeRules.select(
++      date: def.date,
++      office: scope.office,
++      liturgicalTime: time,
++      celebrationCode: def.celebrationCode,
++      precedence: scope.tonePrecedence,
++      psalterWeek: def.breviaryWeek,
++      ferialCode: def.ferialCode,
++      celebrationType: def.celebrationType,
++      isEveCompline: scope.isEveCompline,
++    );
++    if (ids.isEmpty) return const SizedBox.shrink();
++
++    return FutureBuilder<HymnaireCatalog?>(
++      future: catalogue ?? scope.catalogue ?? _bundledCatalogue(),
++      builder: (context, snapshot) {
++        final data = snapshot.data;
++        if (data == null) return const SizedBox.shrink();
++        final choices = <_HymnaireChoice>[
++          for (final id in ids)
++            if (_HymnaireChoice.read(data, id, def, scope.tonePrecedence, ids)
++                case final choice?)
++              choice,
++        ];
++        if (choices.isEmpty) return const SizedBox.shrink();
++        return ExpansionTile(
++          key: ValueKey((
++            scope.office,
++            def.date,
++            def.celebrationCode,
++            ids.join(','),
++          )),
++          title: const Text('Hymnes de l’Hymnaire'),
++          subtitle: Text(choices.first.situation),
++          children: [_HymnaireChoices(choices: choices)],
++        );
++      },
++    );
++  }
++}
++
++class _HymnaireChoice {
++  const _HymnaireChoice({
++    required this.id,
++    required this.title,
++    required this.situation,
++    required this.when,
++    required this.strophes,
++    required this.french,
++    required this.score,
++    required this.scoreCredit,
++    required this.modelTitle,
++    required this.notatedStrophes,
++  });
++  final String id;
++  final String title;
++  final String situation;
++  final String? when;
++  final List<Map> strophes;
++  final List<List<String>?> french;
++  final String? score;
++  final String? scoreCredit;
++  final String? modelTitle;
++  final List<int> notatedStrophes;
++
++  static _HymnaireChoice? read(
++    HymnaireCatalog data,
++    String id,
++    CelebrationContext def,
++    int? tonePrecedence,
++    List<String> officeOccurrences,
++  ) {
++    final occurrence = data.occurrence(id);
++    final hymnId = occurrence?['hymneId'];
++    if (hymnId is! String || occurrence == null) return null;
++    final hymn = data.hymn(hymnId);
++    final title = hymn?['titre'];
++    final verses = hymn?['strophes'];
++    if (title is! String || verses is! List) return null;
++    final strophes = verses.whereType<Map>().where((s) {
++      final lines = s['vers'];
++      return lines is List && lines.every((v) => v is String);
++    }).toList(growable: true);
++    if (strophes.isEmpty || strophes.length != verses.length) return null;
++
++    final translations = data.frenchTranslation(hymnId);
++    final frenchByNumber = translations?['strophes'];
++    final french = <List<String>?>[
++      for (final strophe in strophes)
++        if (frenchByNumber is Map &&
++            frenchByNumber[strophe['numero'].toString()] is List)
++          (frenchByNumber[strophe['numero'].toString()] as List)
++              .whereType<String>()
++              .toList()
++        else
++          null,
++    ];
++    // One explicitly recorded textual variant occurs in the Passion hymn.
++    // Apply it only on the source's named occasion, preserving the other
++    // strophes and removing any offset that belonged to the replaced verse.
++    final variants = hymn?['variantes'];
++    if (hymnId == 'vexilla-regis-prodeunt' &&
++        def.date.month == 9 &&
++        def.date.day == 14 &&
++        (occurrence['tempsOuFete'] as String? ?? '').contains('Croix') &&
++        variants is List) {
++      for (final variant in variants.whereType<Map>()) {
++        final index = strophes.indexWhere(
++          (s) => s['numero'] == variant['numero'],
++        );
++        final line = variant['ligne'];
++        final text = variant['texte'];
++        if (index < 0 || line is! int || text is! String) continue;
++        final strophe = Map.of(strophes[index]);
++        final lines = (strophe['vers'] as List).cast<String>().toList();
++        if (line < 1 || line > lines.length) continue;
++        lines[line - 1] = text;
++        strophe['vers'] = lines;
++        strophe['elisions'] = (strophe['elisions'] as List? ?? const [])
++            .whereType<Map>()
++            .where((m) => m['vers'] != line)
++            .toList();
++        strophes[index] = strophe;
++        // A separate translation is only used if the catalogue gives it.
++        final frVariants = translations?['variantes'];
++        final verified = frVariants is List
++            ? frVariants
++                .whereType<Map>()
++                .where(
++                  (v) =>
++                      v['numero'] == variant['numero'] &&
++                      v['condition'] == variant['condition'],
++                )
++                .firstOrNull
++            : null;
++        final frLine = verified?['ligne'];
++        final frText = verified?['texte'];
++        if (frLine is int &&
++            frText is String &&
++            french[index] != null &&
++            frLine > 0 &&
++            frLine <= french[index]!.length) {
++          french[index]![frLine - 1] = frText;
++        } else {
++          french[index] = null;
++        }
++      }
++    }
++
++    final contextModel = HymnaireOfficeRules.melodyModelFor(
++      occurrenceId: id,
++      date: def.date,
++      liturgicalTime: def.liturgicalTime ?? '',
++      celebrationCode: def.celebrationCode,
++      celebrationType: def.celebrationType,
++      precedence: tonePrecedence,
++    );
++    final modelId = data.melodyModelForOccurrence(
++      id,
++      officeOccurrences:
++          contextModel == null ? officeOccurrences : [contextModel],
++    );
++    final photographedModel = data.photographedModelForOccurrence(id);
++    final score = data.scoreAssetForOccurrence(modelId ?? id) ??
++        photographedModel?['asset'] as String?;
++    final scoreInfo = data.scoreForOccurrence(modelId ?? id);
++    final model = modelId == null ? null : data.occurrence(modelId);
++    final folios = (model ?? occurrence)['folio'];
++    final folio = photographedModel?['folio'] ??
++        (folios is List && folios.isNotEmpty ? folios.first : null);
++
++    return _HymnaireChoice(
++      id: id,
++      title: title,
++      when: _readingMoment(occurrence['noteSource']),
++      situation: [
++        if (occurrence['tempsOuFete'] is String) occurrence['tempsOuFete'],
++        if (occurrence['office'] is String) occurrence['office'],
++      ].join(' · '),
++      strophes: strophes,
++      french: french,
++      score: score,
++      modelTitle:
++          (model?['titreSource'] ?? photographedModel?['titre']) as String?,
++      scoreCredit: score != null && folio is int
++          ? 'Source musicale : Hymnaire, Abbaye Saint-Pierre de Solesmes, fol. $folio. Nouvelle gravure.'
++          : null,
++      notatedStrophes: (scoreInfo?['strophesNotees'] as List? ?? const [])
++          .whereType<int>()
++          .toList(),
++    );
++  }
++
++  static String? _readingMoment(Object? note) {
++    if (note is! String) return null;
++    final value = note.toLowerCase();
++    if (value.contains('nuit') || value.contains('tôt le matin')) {
++      return 'Nuit ou tôt le matin';
++    }
++    if (value.contains('le jour')) return 'Le jour';
++    return null;
++  }
++}
++
++enum _Language { latin, french, bilingual }
++
++class _HymnaireChoices extends StatefulWidget {
++  const _HymnaireChoices({required this.choices});
++  final List<_HymnaireChoice> choices;
++
++  @override
++  State<_HymnaireChoices> createState() => _HymnaireChoicesState();
++}
++
++class _HymnaireChoicesState extends State<_HymnaireChoices> {
++  String? _selected;
++  _Language _language = _Language.latin;
++
++  @override
++  Widget build(BuildContext context) {
++    final item = widget.choices.where((x) => x.id == _selected).firstOrNull ??
++        widget.choices.first;
++    final hasFrench = item.french.any((x) => x?.isNotEmpty ?? false);
++    final language = hasFrench ? _language : _Language.latin;
++    final latin = language != _Language.french;
++    final french = language != _Language.latin;
++    final theme = Theme.of(context).textTheme;
++    return Padding(
++      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
++      child: Column(
++        crossAxisAlignment: CrossAxisAlignment.stretch,
++        children: [
++          if (widget.choices.length > 1)
++            DropdownButton<String>(
++              key: const ValueKey('hymnaire-occurrence-picker'),
++              value: item.id,
++              isExpanded: true,
++              items: [
++                for (final choice in widget.choices)
++                  DropdownMenuItem(
++                    value: choice.id,
++                    child: Text(
++                      choice.when == null
++                          ? choice.title
++                          : '${choice.when} · ${choice.title}',
++                      overflow: TextOverflow.ellipsis,
++                    ),
++                  ),
++              ],
++              onChanged: (id) => setState(() => _selected = id),
++            )
++          else
++            Text(item.title, style: theme.titleMedium),
++          if (hasFrench)
++            Wrap(
++              spacing: 8,
++              children: [
++                for (final (mode, label) in [
++                  (_Language.latin, 'Latin'),
++                  (_Language.french, 'Français'),
++                  (_Language.bilingual, 'Bilingue'),
++                ])
++                  ChoiceChip(
++                    selected: language == mode,
++                    label: Text(label),
++                    onSelected: (active) {
++                      if (active) setState(() => _language = mode);
++                    },
++                  ),
++              ],
++            ),
++          if (latin && item.score != null)
++            ExpansionTile(
++              key: ValueKey('partition-${item.id}'),
++              title: Text(item.modelTitle == null ? 'Partition' : 'Ton modèle'),
++              subtitle: item.modelTitle != null
++                  ? Text('${item.modelTitle} : texte du modèle')
++                  : item.notatedStrophes.isEmpty
++                      ? null
++                      : Text(
++                          'Strophes notées : ${item.notatedStrophes.join(', ')}',
++                        ),
++              children: [
++                SingleChildScrollView(
++                  scrollDirection: Axis.horizontal,
++                  child: ColoredBox(
++                    color: Colors.white,
++                    child: SvgPicture.asset(
++                      'assets/${item.score!}',
++                      package: 'offline_liturgy',
++                      width: 660,
++                      semanticsLabel:
++                          'Partition : ${item.modelTitle ?? item.title}',
++                      errorBuilder: (_, __, ___) => const Text(
++                        'Partition indisponible. Texte ci-dessous.',
++                      ),
++                    ),
++                  ),
++                ),
++                HymnAttribution(item.scoreCredit),
++              ],
++            ),
++          if (latin && item.score == null)
++            const Text('Pas de partition associée à cette occurrence.'),
++          for (final (i, strophe) in item.strophes.indexed)
++            Padding(
++              padding: const EdgeInsets.only(bottom: 12),
++              child: Column(
++                crossAxisAlignment: CrossAxisAlignment.stretch,
++                children: [
++                  if (latin)
++                    Text.rich(
++                      privateHymnLatinSpan(strophe),
++                      textAlign: TextAlign.left,
++                    ),
++                  if (french && item.french[i] != null)
++                    Text(
++                      item.french[i]!.join('\n'),
++                      textAlign: latin ? TextAlign.right : TextAlign.left,
++                      style: TextStyle(
++                        fontStyle: latin ? FontStyle.italic : FontStyle.normal,
++                      ),
++                    ),
++                  if (french && item.french[i] == null)
++                    const Text('Traduction de cette strophe indisponible.'),
++                ],
++              ),
++            ),
++        ],
++      ),
++    );
++  }
++}
+diff --git a/lib/widgets/offline_liturgy_common_widgets/office_common_widgets.dart b/lib/widgets/offline_liturgy_common_widgets/office_common_widgets.dart
+index 8dcb2ba..d774652 100644
+--- a/lib/widgets/offline_liturgy_common_widgets/office_common_widgets.dart
++++ b/lib/widgets/offline_liturgy_common_widgets/office_common_widgets.dart
+@@ -1,3 +1,4 @@
++import 'package:aelf_flutter/widgets/offline_liturgy_common_widgets/hymnaire_office_panel.dart';
+ import 'package:flutter/material.dart';
+ import 'package:flutter/services.dart';
+ import 'package:provider/provider.dart';
+@@ -763,6 +764,7 @@ class HymnsTabWidget extends StatelessWidget {
+     required this.onSelected,
+     this.title,
+     this.emptyMessage,
++    this.showOfficeHymnaire = true,
+     this.shrinkWrap = false,
+     this.footer,
+   });
+@@ -777,6 +779,7 @@ class HymnsTabWidget extends StatelessWidget {
+   // shouldn't be labelled "Hymnes").
+   final String? title;
+   final String? emptyMessage;
++  final bool showOfficeHymnaire;
+   final bool shrinkWrap;
+ 
+   /// Widget appended after the hymn content, only when [shrinkWrap] is
+@@ -786,12 +789,23 @@ class HymnsTabWidget extends StatelessWidget {
+ 
+   @override
+   Widget build(BuildContext context) {
++    final showCatalogue =
++        showOfficeHymnaire && title == null && showHymnaireForOffice(context);
+     if (hymns.isEmpty) {
+-      if (footer == null || shrinkWrap) {
+-        return Center(
+-          child: Text(emptyMessage ?? 'No hymn available'),
++      if (showCatalogue) {
++        return ListView(
++          shrinkWrap: shrinkWrap,
++          physics: shrinkWrap ? const NeverScrollableScrollPhysics() : null,
++          children: [
++            const HymnaireOfficePanel(),
++            Center(child: Text(emptyMessage ?? 'No hymn available')),
++            if (footer != null && !shrinkWrap) footer!,
++          ],
+         );
+       }
++      if (footer == null || shrinkWrap) {
++        return Center(child: Text(emptyMessage ?? 'No hymn available'));
++      }
+       final zoom = context.watch<CurrentZoom>().value;
+       return ListView(
+         padding: tabScrollPadding(zoom, shrinkWrap: shrinkWrap),
+@@ -804,7 +818,7 @@ class HymnsTabWidget extends StatelessWidget {
+     return HymnSelectorWithTitle(
+       title: title ?? liturgyLabels['hymns'] ?? 'Hymnes',
+       hymns: hymns,
+-      allowPrivatePilot: title == null,
++      showOfficeHymnaire: showCatalogue,
+       selectedIndex: selectedIndex,
+       onSelected: onSelected,
+       shrinkWrap: shrinkWrap,
+diff --git a/lib/widgets/offline_liturgy_compline_view.dart b/lib/widgets/offline_liturgy_compline_view.dart
+index 9b2ee29..4f85000 100644
+--- a/lib/widgets/offline_liturgy_compline_view.dart
++++ b/lib/widgets/offline_liturgy_compline_view.dart
+@@ -1,3 +1,4 @@
++import 'package:aelf_flutter/widgets/offline_liturgy_common_widgets/hymnaire_office_panel.dart';
+ import 'package:flutter/material.dart';
+ import 'package:provider/provider.dart';
+ import 'package:aelf_flutter/states/currentZoomState.dart';
+@@ -89,12 +90,13 @@ class _ComplineViewState extends State<ComplineView> {
+     // 1. On vérifie qu'une clé est bien sélectionnée
+     if (selectedComplineKey == null) return;
+ 
++    final requestKey = selectedComplineKey!;
+     setState(() => _isLoading = true);
+ 
+     try {
+       // 2. On récupère la définition dans la Map passée au Widget
+       // Note: on utilise widget.complineDefinitionsList car on est dans le State
+-      final definition = widget.complineDefinitionsList[selectedComplineKey]!;
++      final definition = widget.complineDefinitionsList[requestKey]!;
+       _imprecatoryVerses = await getImprecatoryVerses();
+ 
+       // 3. On appelle la fonction d'export que nous avons créée
+@@ -103,7 +105,9 @@ class _ComplineViewState extends State<ComplineView> {
+         definition.copyWith(showImprecatoryVerses: _imprecatoryVerses),
+       );
+ 
+-      if (mounted) {
++      if (mounted &&
++          selectedComplineKey == requestKey &&
++          identical(widget.complineDefinitionsList[requestKey], definition)) {
+         setState(() {
+           currentCompline = compiledCompline;
+           _isLoading = false;
+@@ -111,8 +115,9 @@ class _ComplineViewState extends State<ComplineView> {
+       }
+     } catch (e) {
+       debugPrint("${liturgyLabels['error-office']}: $e");
+-      if (mounted) {
++      if (mounted && selectedComplineKey == requestKey) {
+         setState(() {
++          currentCompline = null;
+           _isLoading = false;
+         });
+       }
+@@ -123,6 +128,8 @@ class _ComplineViewState extends State<ComplineView> {
+     if (newKey != null && newKey != selectedComplineKey) {
+       setState(() {
+         selectedComplineKey = newKey;
++        _selectedHymnIndex = 0;
++        _selectedMarialHymnIndex = 0;
+       });
+       _loadCompline();
+     }
+@@ -130,7 +137,7 @@ class _ComplineViewState extends State<ComplineView> {
+ 
+   @override
+   Widget build(BuildContext context) {
+-    if (_isLoading && currentCompline == null) {
++    if (_isLoading) {
+       return const Center(child: CircularProgressIndicator());
+     }
+ 
+@@ -138,28 +145,24 @@ class _ComplineViewState extends State<ComplineView> {
+       return Center(child: Text(liturgyLabels['error-office']!));
+     }
+ 
+-    return Stack(
+-      children: [
+-        ComplineOfficeDisplay(
+-          compline: currentCompline!,
+-          complineDefinitionsList: widget.complineDefinitionsList,
+-          selectedKey: selectedComplineKey!,
+-          onComplineChanged: _onComplineChanged,
+-          calendar: widget.calendar,
+-          date: widget.date,
+-          selectedHymnIndex: _selectedHymnIndex,
+-          onHymnChanged: _onHymnChanged,
+-          selectedMarialHymnIndex: _selectedMarialHymnIndex,
+-          onMarialHymnChanged: _onMarialHymnChanged,
+-        ),
+-        if (_isLoading)
+-          const Positioned(
+-            top: 0,
+-            left: 0,
+-            right: 0,
+-            child: LinearProgressIndicator(minHeight: 2),
+-          ),
+-      ],
++    final definition = widget.complineDefinitionsList[selectedComplineKey]!;
++    return HymnaireOfficeScope(
++      office: 'compline',
++      definition: definition.context,
++      calendar: widget.calendar,
++      isEveCompline: definition.isEveCompline,
++      child: ComplineOfficeDisplay(
++        compline: currentCompline!,
++        complineDefinitionsList: widget.complineDefinitionsList,
++        selectedKey: selectedComplineKey!,
++        onComplineChanged: _onComplineChanged,
++        calendar: widget.calendar,
++        date: widget.date,
++        selectedHymnIndex: _selectedHymnIndex,
++        onHymnChanged: _onHymnChanged,
++        selectedMarialHymnIndex: _selectedMarialHymnIndex,
++        onMarialHymnChanged: _onMarialHymnChanged,
++      ),
+     );
+   }
+ }
+@@ -293,6 +296,7 @@ class ComplineOfficeDisplay extends StatelessWidget {
+             _OrationTab(compline: compline, shrinkWrap: true),
+             HymnsTabWidget(
+               hymns: compline.marialHymnRef ?? [],
++              showOfficeHymnaire: false,
+               selectedIndex: selectedMarialHymnIndex,
+               onSelected: onMarialHymnChanged,
+               emptyMessage: liturgyLabels['no-marial-hymn']!,
+@@ -381,6 +385,7 @@ class ComplineOfficeDisplay extends StatelessWidget {
+       _OrationTab(compline: compline),
+       HymnsTabWidget(
+         hymns: compline.marialHymnRef ?? [],
++        showOfficeHymnaire: false,
+         selectedIndex: selectedMarialHymnIndex,
+         onSelected: onMarialHymnChanged,
+         emptyMessage: liturgyLabels['no-marial-hymn']!,
+diff --git a/lib/widgets/offline_liturgy_middle_of_day_view.dart b/lib/widgets/offline_liturgy_middle_of_day_view.dart
+index 55a69cf..018fc9e 100644
+--- a/lib/widgets/offline_liturgy_middle_of_day_view.dart
++++ b/lib/widgets/offline_liturgy_middle_of_day_view.dart
+@@ -70,6 +70,10 @@ class _MiddleOfDayOfficeViewState
+   @override
+   String get debugOfficeName => 'MiddleOfDay';
+ 
++  @override
++  String hymnOfficeName(CelebrationContext definition) =>
++      widget.officeName.toLowerCase();
++
+   // middleOfDayDetection bakes the local solemnity override into which
+   // celebration it picks (ferial vs. the solemnity), like vespersDetection
+   // does for First Vespers — so raising/lowering one needs the list
+diff --git a/test/widgets/hymnaire_office_panel_test.dart b/test/widgets/hymnaire_office_panel_test.dart
+new file mode 100644
+index 0000000..62b6807
+--- /dev/null
++++ b/test/widgets/hymnaire_office_panel_test.dart
+@@ -0,0 +1,227 @@
++import 'package:aelf_flutter/states/currentZoomState.dart';
++import 'package:aelf_flutter/states/liturgyState.dart';
++import 'package:aelf_flutter/utils/flutter_data_loader.dart';
++import 'package:aelf_flutter/utils/theme_provider.dart';
++import 'package:aelf_flutter/widgets/offline_liturgy_common_widgets/hymnaire_office_panel.dart';
++import 'package:aelf_flutter/widgets/offline_liturgy_common_widgets/office_common_widgets.dart';
++import 'package:aelf_flutter/widgets/offline_liturgy_common_widgets/private_hymn_pilot.dart';
++import 'package:flutter/material.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:offline_liturgy/classes/hymns_class.dart';
++import 'package:offline_liturgy/offline_liturgy.dart';
++import 'package:provider/provider.dart';
++import 'package:shared_preferences/shared_preferences.dart';
++
++Future<HymnaireCatalog?>? _testCatalogue;
++
++class _PilotSetting extends ChangeNotifier implements LiturgyState {
++  @override
++  bool privateHymnsEnabled = false;
++
++  void enable() {
++    privateHymnsEnabled = true;
++    notifyListeners();
++  }
++
++  @override
++  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
++}
++
++CelebrationContext _def(
++  DateTime date,
++  String code,
++  String time,
++  int rank, {
++  String? type,
++}) =>
++    CelebrationContext(
++      date: date,
++      celebrationCode: code,
++      ferialCode: code.startsWith('roman/') ? 'ot_5_4' : code,
++      liturgicalTime: time,
++      precedence: rank,
++      celebrationType: type,
++      breviaryWeek: 1,
++      dataLoader: FlutterDataLoader(),
++    );
++
++Widget _app(_PilotSetting settings,
++    {required String office,
++    required CelebrationContext definition,
++    bool showOfficeHymnaire = true}) {
++  return MultiProvider(
++    providers: [
++      ChangeNotifierProvider(create: (_) => CurrentZoom()),
++      ChangeNotifierProvider(create: (_) => ThemeNotifier()),
++      ChangeNotifierProvider<LiturgyState>.value(value: settings),
++    ],
++    child: MaterialApp(
++      home: Scaffold(
++        body: HymnaireOfficeScope(
++          office: office,
++          definition: definition,
++          catalogue: _testCatalogue,
++          child: HymnsTabWidget(
++            hymns: [
++              HymnEntry(
++                code: 'aelf-native-example',
++                hymnData:
++                    const Hymns(title: 'Hymne AELF', content: 'Texte natif.'),
++              ),
++            ],
++            selectedIndex: 0,
++            onSelected: (_) {},
++            showOfficeHymnaire: showOfficeHymnaire,
++          ),
++        ),
++      ),
++    ),
++  );
++}
++
++Future<void> _loadRealCorpus(WidgetTester tester) async {
++  final real =
++      await tester.runAsync(() => HymnaireCatalog.load(FlutterDataLoader()));
++  expect(real, isNotNull);
++  _testCatalogue = Future.value(real);
++}
++
++Future<void> _loaded(WidgetTester tester) async {
++  await tester.runAsync(() async {
++    await Future<void>.delayed(const Duration(milliseconds: 350));
++  });
++  await tester.pumpAndSettle();
++}
++
++void main() {
++  setUp(() => SharedPreferences.setMockInitialValues({}));
++  test(
++      'ferial Compline uses a unique obligatory memorial tone, not an optional one',
++      () {
++    final date = DateTime(2026, 2, 12);
++    final definition = _def(date, 'ot_5_4', 'ot', 13);
++    int? rank(Map<int, List<String>> feasts) {
++      final calendar = Calendar()
++        ..addDayContent(
++            date,
++            DayContent(
++              liturgicalYear: 2026,
++              liturgicalTime: 'ot',
++              defaultCelebrationTitle: 'ot_5_4',
++              precedence: 13,
++              liturgicalColor: 'green',
++              breviaryWeek: 1,
++              feastList: feasts,
++            ));
++      return HymnaireOfficeScope(
++              definition: definition,
++              office: 'compline',
++              calendar: calendar,
++              child: const SizedBox.shrink())
++          .tonePrecedence;
++    }
++
++    expect(
++        rank({
++          10: ['memorial']
++        }),
++        10);
++    expect(
++        rank({
++          7: ['feast'],
++          12: ['optional']
++        }),
++        7);
++    expect(
++        rank({
++          12: ['optional']
++        }),
++        13);
++    expect(
++        rank({
++          10: ['memorial A', 'memorial B']
++        }),
++        13);
++    expect(
++        rank({
++          3: ['solemnity'],
++          7: ['feast']
++        }),
++        13);
++  });
++
++  testWidgets('preserves the native office and opens the actual Advent score',
++      (tester) async {
++    tester.view.physicalSize = const Size(390, 844);
++    tester.view.devicePixelRatio = 1;
++    addTearDown(tester.view.resetPhysicalSize);
++    addTearDown(tester.view.resetDevicePixelRatio);
++    await _loadRealCorpus(tester);
++    final settings = _PilotSetting();
++    await tester.pumpWidget(_app(settings,
++        office: 'vespers2',
++        definition: _def(DateTime(2026, 12, 10), 'advent_2_4', 'advent', 13)));
++    expect(find.text('Hymne AELF'), findsOneWidget);
++    expect(find.text('Hymnes de l’Hymnaire'), findsNothing);
++    settings.enable();
++    await tester.pump();
++    await _loaded(tester);
++    if (!privateHymnPilotBuild) {
++      expect(find.text('Hymnes de l’Hymnaire'), findsNothing);
++      return;
++    }
++    await tester.tap(find.text('Hymnes de l’Hymnaire'));
++    await tester.pumpAndSettle();
++    expect(find.byKey(const ValueKey('partition-hs-p001-01')), findsOneWidget);
++    await tester.tap(find.text('Partition'));
++    await _loaded(tester);
++    expect(find.textContaining('fol. 17'), findsOneWidget);
++    expect(find.textContaining('Partition indisponible'), findsNothing);
++    expect(tester.takeException(), isNull);
++  });
++
++  testWidgets('changes the actual Compline tone when the resolved rank changes',
++      (tester) async {
++    await _loadRealCorpus(tester);
++    final settings = _PilotSetting()..enable();
++    final situations = [
++      ('ot_5_0', 6, 'sunday', 'hs-p142-01', DateTime(2026, 2, 8)),
++      (
++        'roman/solemnity_example',
++        3,
++        'solemnity',
++        'hs-p142-02',
++        DateTime(2026, 2, 12)
++      ),
++      ('roman/feast_example', 7, 'normal', 'hs-p142-03', DateTime(2026, 2, 12)),
++      (
++        'roman/memorial_example',
++        10,
++        'normal',
++        'hs-p143-01',
++        DateTime(2026, 2, 12)
++      ),
++      ('ot_5_4', 13, 'normal', 'hs-p143-02', DateTime(2026, 2, 12)),
++    ];
++    for (final (code, rank, kind, expected, date) in situations) {
++      await tester.pumpWidget(_app(settings,
++          office: 'compline',
++          definition: _def(date, code, 'ot', rank, type: kind)));
++      await _loaded(tester);
++      if (!privateHymnPilotBuild) {
++        expect(find.text('Hymnes de l’Hymnaire'), findsNothing);
++        continue;
++      }
++      await tester.tap(find.text('Hymnes de l’Hymnaire'));
++      await tester.pumpAndSettle();
++      expect(find.byKey(ValueKey('partition-$expected')), findsOneWidget);
++    }
++    await tester.pumpWidget(_app(settings,
++        office: 'compline',
++        definition: _def(DateTime(2026, 2, 12), 'ot_5_4', 'ot', 13),
++        showOfficeHymnaire: false));
++    await _loaded(tester);
++    expect(find.text('Hymnes de l’Hymnaire'), findsNothing);
++    expect(tester.takeException(), isNull);
++  });
++}
