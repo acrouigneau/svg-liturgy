@@ -1,0 +1,1223 @@
+From 0ecbab6574ca7b9ad7ed4fa7bc802d227083e67e Mon Sep 17 00:00:00 2001
+From: acrouigneau <acrouigneau@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 15:25:31 +0100
+Subject: [PATCH 2/2] feat(hymnaire): integrate the corpus and score each
+ hymn's first strophe
+
+Resolve hymns by office and their documented tones by liturgical rank. Engrave the selected hymn's own first strophe on each shared tune, preserving the original neumes and italicizing the elided letters. Verify all 136 texts, note sequences, and SVG assets.
+---
+ docs/hymnaire-offices.md                 |  37 ++
+ lib/offline_liturgy.dart                 |   2 +
+ lib/tools/hymnaire_catalog.dart          | 173 ++++++++
+ lib/tools/hymnaire_office_rules.dart     | 479 +++++++++++++++++++++++
+ pubspec.yaml                             |   2 +
+ test/hymnaire_catalog_test.dart          | 111 ++++++
+ test/hymnaire_office_rules_test.dart     | 236 +++++++++++
+ test/hymnaire_resolved_offices_test.dart | 104 +++++
+ 8 files changed, 1144 insertions(+)
+ create mode 100644 docs/hymnaire-offices.md
+ create mode 100644 lib/tools/hymnaire_catalog.dart
+ create mode 100644 lib/tools/hymnaire_office_rules.dart
+ create mode 100644 test/hymnaire_catalog_test.dart
+ create mode 100644 test/hymnaire_office_rules_test.dart
+ create mode 100644 test/hymnaire_resolved_offices_test.dart
+
+diff --git a/docs/hymnaire-offices.md b/docs/hymnaire-offices.md
+new file mode 100644
+index 00000000..c3e64eee
+--- /dev/null
++++ b/docs/hymnaire-offices.md
+@@ -0,0 +1,37 @@
++# Raccordement aux offices de l’Hymnaire
++
++`HymnaireOfficeRules` utilise le contexte de la célébration effectivement
++résolue : date, heure, premières ou secondes vêpres, temps liturgique,
++précédence, semaine du psautier et code férial. Le catalogue et le calendrier
++n’utilisent pas l’incipit pour choisir un ton.
++
++- Temps ordinaire : `Te lucis` aux complies a cinq gravures réellement
++  distinctes (dimanche, solennité, fête, mémoire, férie), vérifiées aux
++  folios 212–214 ; le même principe vaut pour `Nunc, Sancte` à tierce.
++- Carême, fol. 44 : `Te lucis` en semaines 1, 3 et 5 ; `Christe qui splendor`
++  les jours après les Cendres et en semaines 2 et 4. Le mercredi des Cendres
++  lui-même ne reçoit pas de sélection implicite à partir de cette rubrique.
++- Avent : séparation du 17 décembre ; Noël : Épiphanie prise dans le
++  calendrier local (pas déduite du 6 janvier). Premières et secondes vêpres
++  restent distinctes quand la source les distingue.
++- Heure médiane ordinaire, fol. 161 et 189 : les textes du premier ensemble
++  restent proposés au rang du jour ; les textes du second ensemble sont des
++  alternatives, pas des remplacements automatiques les semaines paires.
++- Retenir un renvoi est différent d’adapter une partition. Aux Rameaux,
++  Celsae est une alternative pour l’heure médiane, sans attribution à une
++  heure précise. À la Pentecôte et sur les emprunts d’Avent et de Noël, la
++  source règle le texte et le modèle par deux références distinctes.
++- Les deux modèles marials photographiés (fol. 224 et 225) ont leur libellé et
++  leur première strophe propre ; ils ne deviennent pas les partitions du
++  texte qui fait le renvoi.
++
++156 occurrences sont référencées dans les règles et leurs modèles ; les 14
++autres sont des renvois collectifs déjà suivis via leurs cibles. Le test
++annuel sur le calendrier de France (1er déc. 2026–30 nov. 2027) contrôle
++3 057 combinaisons heure/célébration, dont 2 070 proposent au moins une
++occurrence. Ce n’est pas une validation éditoriale des offices propres
++absents du scan : ils gardent le comportement natif, sans association forcée.
++
++L’app peut afficher séparément une « Partition » de l’occurrence et un
++« Ton modèle ». Un modèle reste sur ses propres paroles. Les possibilités
++de nuit et de jour à l’office des lectures restent des choix explicites.
+diff --git a/lib/offline_liturgy.dart b/lib/offline_liturgy.dart
+index f6865214..e3811f7a 100644
+--- a/lib/offline_liturgy.dart
++++ b/lib/offline_liturgy.dart
+@@ -36,3 +36,5 @@ export 'offices/votive_offices.dart';
+ export 'classes/mass_class.dart';
+ export 'offices/masses/mass_export.dart';
+ export 'offices/masses/mass_detection.dart';
++
++export 'tools/hymnaire_catalog.dart';
+diff --git a/lib/tools/hymnaire_catalog.dart b/lib/tools/hymnaire_catalog.dart
+new file mode 100644
+index 00000000..c1ca16a1
+--- /dev/null
++++ b/lib/tools/hymnaire_catalog.dart
+@@ -0,0 +1,173 @@
++import 'dart:convert';
++
++import 'data_loader.dart';
++
++/// Supplemental Latin hymn corpus, independent of automatic office selection.
++/// A partition is only returned for an identified source occurrence.
++class HymnaireCatalog {
++  final Map<String, dynamic> _corpus;
++  final Map<String, dynamic> _translations;
++
++  const HymnaireCatalog._(this._corpus, this._translations);
++
++  static const assetPrefix = 'hymnaire/';
++
++  static Future<HymnaireCatalog> load(DataLoader loader) async {
++    Future<Map<String, dynamic>> read(String file) async {
++      final result = jsonDecode(await loader.loadJson('$assetPrefix$file'));
++      if (result is! Map<String, dynamic> || result['versionSchema'] != 1) {
++        throw FormatException('Unsupported hymn catalogue: $file');
++      }
++      return result;
++    }
++
++    return HymnaireCatalog._(
++      await read('catalogue.json'),
++      await read('traductions-fr.json'),
++    );
++  }
++
++  Map<String, dynamic>? hymn(String id) => _entry(_corpus, 'hymnes', id);
++
++  Map<String, dynamic>? frenchTranslation(String id) =>
++      _entry(_translations, 'hymnes', id);
++
++  Map<String, dynamic>? occurrence(String id) {
++    final parts = id.split(':');
++    if (parts.length == 1) return _entry(_corpus, 'occurrences', id);
++    if (parts.length != 2) return null;
++    final parent = _entry(_corpus, 'occurrences', parts.first);
++    final text = _entry(_corpus, 'occurrences', parts.last);
++    if (parent == null || text?['hymneId'] is! String) return null;
++    final relations = (parent['renvois'] as List? ?? const []).whereType<Map>();
++    final wanted = relations.any((r) =>
++        const {
++          'hymnes_heure_médiane',
++          'hymnes_heure_médiane_et_complies',
++          'textes_de_sexte_et_none'
++        }.contains(r['relation']) &&
++        (r['occurrencesCibles'] as List? ?? const []).whereType<String>().any(
++              (target) =>
++                  target == parts.last ||
++                  _entry(_corpus, 'occurrences', target)?['hymneId'] ==
++                      text?['hymneId'],
++            ));
++    if (!wanted) return null;
++    return Map.unmodifiable({
++      ...parent,
++      'hymneId': text!['hymneId'],
++      'titreSource': text['titreSource'],
++      'partitionId': null,
++      'partitionAffichableId': null,
++      if (parent['type'] == 'ton' &&
++          scoreAssetForOccurrence(parts.first) != null)
++        'modelOccurrenceId': parts.first,
++    });
++  }
++
++  /// Returns a melody model only when the printed reference resolves
++  /// unambiguously. This is not a score of the hymn's own words.
++  String? melodyModelForOccurrence(String id,
++      {required Iterable<String> officeOccurrences}) {
++    if (scoreAssetForOccurrence(id) != null) return null;
++    final info = occurrence(id);
++    final explicit = info?['modelOccurrenceId'];
++    if (explicit is String && scoreAssetForOccurrence(explicit) != null) {
++      return explicit;
++    }
++    final relations = (info?['renvois'] as List? ?? const []).whereType<Map>();
++    final models = <String>{};
++    for (final reference in relations) {
++      final relation = reference['relation'];
++      if (relation != 'mélodie' && relation != 'mélodies_selon_degré') continue;
++      for (final target in (reference['occurrencesCibles'] as List? ?? const [])
++          .whereType<String>()) {
++        if (target != id &&
++            scoreAssetForOccurrence(target) != null &&
++            (relation != 'mélodies_selon_degré' ||
++                officeOccurrences.contains(target))) {
++          models.add(target);
++        }
++      }
++    }
++    return models.length == 1 ? models.single : null;
++  }
++
++  /// A model photographed separately from the main scan, never the own score.
++  Map<String, dynamic>? photographedModelForOccurrence(String id) {
++    final modelId = occurrence(id)?['modelePhotoId'];
++    if (modelId is! String) return null;
++    final model = _entry(_corpus, 'modelesPhotos', modelId);
++    final path = model?['svg'];
++    if (path is! String ||
++        !RegExp(r'^scores/[a-z0-9-]+\.svg$').hasMatch(path)) {
++      return null;
++    }
++    return Map.unmodifiable({...model!, 'asset': '$assetPrefix$path'});
++  }
++
++  Map<String, dynamic>? scoreForOccurrence(String occurrenceId) {
++    final current = occurrence(occurrenceId);
++    final scoreId = current?['partitionAffichableId'];
++    if (scoreId is! String || current?['hymneId'] is! String) return null;
++    final score = _entry(_corpus, 'partitions', scoreId);
++    if (score?['hymneChanteId'] != current?['hymneId']) return null;
++    return score;
++  }
++
++  String? scoreAssetForOccurrence(String occurrenceId) {
++    final path = scoreForOccurrence(occurrenceId)?['svg'];
++    if (path is! String ||
++        !RegExp(r'^scores/[a-z0-9-]+\.svg$').hasMatch(path)) {
++      return null;
++    }
++    return '$assetPrefix$path';
++  }
++
++  /// The score to sing, with the selected hymn's own words. For a renvoi,
++  /// the source melody is retained but its words are not displayed in place
++  /// of this hymn's first strophe. Ambiguous ranks require an office context.
++  Map<String, dynamic>? chantScoreForOccurrence(
++    String id, {
++    Iterable<String> officeOccurrences = const [],
++  }) {
++    final direct = scoreForOccurrence(id);
++    if (direct != null) {
++      return Map.unmodifiable(
++          {...direct, 'asset': scoreAssetForOccurrence(id)});
++    }
++    final choices = _entry(_corpus, 'adaptationsPremiereStrophe', id);
++    if (choices == null || choices.isEmpty) return null;
++    final photoId = occurrence(id)?['modelePhotoId'];
++    final model = melodyModelForOccurrence(
++      id,
++      officeOccurrences: officeOccurrences,
++    );
++    final target = photoId is String
++        ? choices['photo:$photoId']
++        : model != null
++            ? choices[model]
++            : choices.length == 1
++                ? choices.values.single
++                : null;
++    if (target is! String) return null;
++    final score = _entry(_corpus, 'partitionsAdaptees', target);
++    final path = score?['svg'];
++    if (score?['hymneChanteId'] != occurrence(id)?['hymneId'] ||
++        path is! String ||
++        !RegExp(r'^scores/[a-z0-9-]+[.]svg$').hasMatch(path)) {
++      return null;
++    }
++    return Map.unmodifiable({...score!, 'asset': '$assetPrefix$path'});
++  }
++
++  static Map<String, dynamic>? _entry(
++    Map<String, dynamic> source,
++    String collection,
++    String id,
++  ) {
++    final table = source[collection];
++    final entry = table is Map ? table[id] : null;
++    return entry is Map<String, dynamic> ? Map.unmodifiable(entry) : null;
++  }
++}
+diff --git a/lib/tools/hymnaire_office_rules.dart b/lib/tools/hymnaire_office_rules.dart
+new file mode 100644
+index 00000000..56ef733a
+--- /dev/null
++++ b/lib/tools/hymnaire_office_rules.dart
+@@ -0,0 +1,479 @@
++/// Selects occurrences by the rubrics in the scanned Hymnaire (fols. 17–101
++/// and 157–214), not by incipit or by the French hymn supplied by the app.
++/// These are occurrences, not score IDs: an explicit melodic renvoi does not
++/// grant a score with a different text, even when its contour is the same.
++abstract final class HymnaireOfficeRules {
++  static List<String> select({
++    required DateTime date,
++    required String office,
++    required String liturgicalTime,
++    String? celebrationCode,
++    String? ferialCode,
++    int? precedence,
++    int? psalterWeek,
++    List<String> celebrationCodes = const [],
++    String? celebrationType,
++    bool isEveCompline = false,
++    bool? readingsAtNight,
++  }) {
++    final resolved = _code(celebrationCode);
++    final ferial = _code(ferialCode);
++    final hour = _hour(office, celebrationType);
++    if (hour.isEmpty) return const [];
++    final selected = _choose(
++      date,
++      hour,
++      liturgicalTime,
++      resolved,
++      ferial,
++      precedence,
++      psalterWeek,
++      celebrationType,
++      readingsAtNight,
++    );
++    return List.unmodifiable(selected.map((id) => 'hs-$id'));
++  }
++
++  /// Contextual melodic *model*, never the score of the selected text.
++  /// The app can name or link to this model separately. Returns null when
++  /// there is no verified contextual override; use the occurrence's own
++  /// renvoi metadata in that case instead.
++  static String? melodyModelFor({
++    required String occurrenceId,
++    required DateTime date,
++    required String liturgicalTime,
++    String? celebrationCode,
++    String? celebrationType,
++    int? precedence,
++  }) {
++    if (occurrenceId.contains(':')) {
++      final sourceId = occurrenceId.split(':').first;
++      return const {
++        'hs-p004-01': 'hs-p004-01', // Before 17 December: Rector potens.
++        'hs-p008-02': 'hs-p004-01', // From 17 December: same model.
++        'hs-p013-01': 'hs-p006-01', // Christmas to Epiphany: Veni redemptor.
++        'hs-p023-01': 'hs-p023-01', // After Epiphany: Dicamus laudes.
++        'hs-p065-01': 'hs-p064-01', // Pentecost: Iam Christus.
++      }[sourceId];
++    }
++    if (liturgicalTime != 'ot') return null;
++    final grade =
++        _grade(date.weekday == DateTime.sunday, precedence, celebrationType);
++    if (occurrenceId == 'hs-p144-01') {
++      final model = _compline[grade];
++      return model == null ? null : 'hs-$model';
++    }
++    if (const {
++      'hs-p093-01',
++      'hs-p093-02',
++      'hs-p119-01',
++      'hs-p120-01',
++      'hs-p120-02'
++    }.contains(occurrenceId)) {
++      final model = _tierce[grade];
++      return model == null ? null : 'hs-$model';
++    }
++    return null;
++  }
++
++  static String _code(String? code) => (code ?? '').split('/').last;
++
++  static String _hour(String value, String? type) => switch (value) {
++        'laudes' || 'morning' => 'm',
++        'readings' || 'lectures' => 'r',
++        'vespers1' || 'vespersI' => 'v1',
++        'vespers2' || 'vespersII' => 'v2',
++        'vespers' || 'vepres' => type == 'vespers1'
++            ? 'v1'
++            : type == 'vespers2'
++                ? 'v2'
++                : 'v',
++        'compline' || 'complies' => 'c',
++        'tierce' || 'terce' => 't',
++        'sexte' || 'sext' => 's',
++        'none' || 'nones' => 'n',
++        _ => '',
++      };
++
++  static List<String> _choose(
++    DateTime date,
++    String hour,
++    String season,
++    String code,
++    String ferial,
++    int? rank,
++    int? week,
++    String? type,
++    bool? readingsAtNight,
++  ) {
++    final vespers = hour.startsWith('v');
++    final sunday = date.weekday == DateTime.sunday;
++    final smallHour = hour == 't' || hour == 's' || hour == 'n';
++    final majorHour = vespers || hour == 'm' || hour == 'r';
++    final office = vespers ? 'v' : hour;
++    final temporal = ferial.isNotEmpty ? ferial : code;
++    final isFerial = code.isEmpty
++        ? temporal.isNotEmpty && (rank == 6 || (rank ?? 0) >= 9)
++        : code == temporal &&
++            (code.startsWith('ot_') ||
++                code.startsWith('advent') ||
++                (code.startsWith('christmas') &&
++                    !const {'christmas_26', 'christmas_27', 'christmas_28'}
++                        .contains(code)) ||
++                code.startsWith('lent_') ||
++                code.startsWith('easter_'));
++
++    // Explicit propers override the current weekday or Sunday.
++    final proper = _proper[code];
++    if (proper != null && majorHour) return proper[office] ?? const [];
++    if (majorHour && code.startsWith('baptism_of_the_lord_')) {
++      return switch (hour) {
++        'v1' => const ['p023-02'],
++        'v2' || 'r' => const ['p025-01'],
++        'm' => const ['p026-01'],
++        _ => const [],
++      };
++    }
++    if (majorHour && code == 'nativity') {
++      return _three(office, 'p009-01', 'p011-01', 'p012-02');
++    }
++    if (majorHour && code == 'ascension') {
++      return _three(office, 'p055-01', 'p058-01', 'p059-01');
++    }
++    if (code == 'pentecost') {
++      return switch (office) {
++        'v' => const ['p061-01'],
++        'r' => const ['p061-03'],
++        'm' => const ['p063-01'],
++        'c' => const ['p061-02'],
++        't' => const ['p064-01'],
++        // Fol. 81: same texts as before Ascension but a different model.
++        's' => const ['p065-01:hs-p053-02'],
++        'n' => const ['p065-01:hs-p054-01'],
++        _ => const [],
++      };
++    }
++
++    // Do not mistake a proper/Common celebration for the ferial hymn.
++    if (majorHour && !isFerial && code != 'epiphany') return const [];
++
++    switch (season) {
++      case 'advent':
++        final late = date.month == DateTime.december && date.day >= 17;
++        if (majorHour) {
++          return late
++              ? _three(office, 'p004-02', 'p006-01', 'p008-01')
++              : _three(office, 'p001-01', 'p002-01', 'p003-01');
++        }
++        // Fol. 20 prints Rector potens; the borrowed texts at the other
++        // small hours have no verified underlay on this tune.
++        if (!smallHour) return const [];
++        if (late) return [_borrowedMiddle('p008-02', office, second: true)];
++        if (office == 's') return const ['p004-01'];
++        return [_borrowedMiddle('p004-01', office)];
++      case 'nativity':
++      case 'christmasoctave':
++      case 'christmas':
++        final afterEpiphany = code == 'epiphany' ||
++            RegExp(r'^christmas_2_[0-6]$').hasMatch(temporal);
++        if (afterEpiphany) {
++          if (office == 's') return const ['p023-01'];
++          if (smallHour) {
++            return [_borrowedMiddle('p023-01', office, second: true)];
++          }
++          return _three(office, 'p020-01', 'p021-01', 'p022-01');
++        }
++        if (smallHour) return [_borrowedMiddle('p013-01', office)];
++        return _three(office, 'p009-01', 'p012-01', 'p012-02');
++      case 'lent':
++        if (office == 't') return const ['p033-01'];
++        if (office == 's') return const ['p034-01'];
++        if (office == 'n') return const ['p034-02'];
++        if (office == 'c') {
++          final match = RegExp(r'^lent_([0-5])_[0-6]$').firstMatch(temporal);
++          if (match == null) return const [];
++          final lentWeek = int.parse(match.group(1)!);
++          // Fol. 44 groups the days following Ash Wednesday with
++          // weeks 2 and 4 (Christe); Ash Wednesday itself is not specified.
++          if (temporal == 'lent_0_3') return const [];
++          return lentWeek == 0 || lentWeek == 2 || lentWeek == 4
++              ? const ['p028-03']
++              : const ['p028-02'];
++        }
++        final regularLent = sunday
++            ? _three(office, 'p027-01', 'p030-01', 'p031-01')
++            : _three(office, 'p028-01', 'p030-02', 'p032-01');
++        if (RegExp(r'^lent_5_[1-6]$').hasMatch(temporal)) {
++          // Fol. 51 expressly permits the Holy Week hymns from Monday 5.
++          return [
++            ...regularLent,
++            ..._three(office, 'p035-01', 'p036-01', 'p037-01')
++          ];
++        }
++        return regularLent;
++      case 'holyweek':
++        if (temporal == 'lent_6_6') {
++          return switch (office) {
++            'v' => const ['p044-01'],
++            'r' => const ['p042-01'],
++            'm' => const ['p043-01'],
++            // Fol. 59: comme le Vendredi saint.
++            't' => const ['p040-01'],
++            's' => const ['p040-02'],
++            'n' => const ['p041-01'],
++            _ => const [],
++          };
++        }
++        if (temporal == 'lent_6_5') {
++          return switch (office) {
++            't' => const ['p040-01'],
++            's' => const ['p040-02'],
++            'n' => const ['p041-01'],
++            'r' => const ['p036-01'],
++            'm' => const ['p037-01'],
++            'v' => const ['p035-01'], // only if the engine offers this office
++            _ => const [],
++          };
++        }
++        if (smallHour) {
++          // Fol. 54 says just "à une heure médiane" on Palm Sunday,
++          // without naming it. Offer the proper as an explicit alternate.
++          final regular =
++              {'t': 'p033-01', 's': 'p034-01', 'n': 'p034-02'}[office]!;
++          return [regular, if (temporal == 'lent_6_0') 'p038-01'];
++        }
++        if (temporal == 'lent_6_4' && (office == 'v' || office == 'c')) {
++          return const [];
++        }
++        if (office == 'c') return const ['p028-02'];
++        return _three(office, 'p035-01', 'p036-01', 'p037-01');
++      case 'paschaloctave':
++      case 'paschaltime':
++        // Fol. 76 sends the little hours and compline back to the same
++        // hymns before Ascension. Transferred Ascension has distinct codes.
++        if (office == 'c') return const ['p047-01'];
++        if (office == 't') return const ['p053-01'];
++        if (office == 's') return const ['p053-02'];
++        if (office == 'n') return const ['p054-01'];
++        final afterAscension = !temporal.endsWith('_before_ascension') &&
++            (code == 'ascension' ||
++                RegExp(r'^easter_(?:6_[5-6]|7_[0-6])$').hasMatch(temporal));
++        if (afterAscension) {
++          return _three(office, 'p056-01', 'p058-01', 'p059-01');
++        }
++        final normal = _three(office, 'p045-01', 'p048-01', 'p051-01');
++        if (season == 'paschaltime' && !sunday) {
++          return [
++            ...normal,
++            ..._three(office, 'p046-01', 'p050-01', 'p052-01')
++          ];
++        }
++        return normal;
++      case 'ot':
++        if (office == 'c') {
++          // Verified against fols. 212–214: five genuinely different
++          // Te lucis models, and Christe as an explicitly alternate text.
++          if (code == 'commemoration_of_all_the_faithful_departed') {
++            return const [];
++          }
++          final grade = _grade(sunday, rank, type);
++          final score = _compline[grade];
++          return score == null ? const [] : [score, 'p144-01'];
++        }
++        if (smallHour) {
++          // Fol. 161: the first set is for all days. The texts labelled
++          // “2e semaine” are additional options, not a calendar-parity rule.
++          if (office == 's') return const ['p093-01', 'p120-01'];
++          if (office == 'n') return const ['p093-02', 'p120-02'];
++          final score = _tierce[_grade(sunday, rank, type)];
++          return score == null ? const [] : [score, 'p119-01'];
++        }
++        if (week == null || week < 1 || week > 4) return const [];
++        final odd = week.isOdd;
++        final row = (odd ? _ordinaryOdd : _ordinaryEven)[date.weekday % 7];
++        var selected = row[hour] ?? const <String>[];
++        if (sunday && hour == 'v') selected = const [];
++        if (office == 'r' && readingsAtNight != null && selected.length > 1) {
++          selected = readingsAtNight ? [selected.first] : selected.sublist(1);
++        }
++        if (!sunday && temporal.startsWith('ot_34_')) {
++          return [
++            ..._three(office, 'p084-01', 'p081-01', 'p083-01'),
++            ...selected
++          ];
++        }
++        return selected;
++      default:
++        return const [];
++    }
++  }
++
++  static String _borrowedMiddle(String source, String hour,
++      {bool second = false}) {
++    final text = switch ((second, hour)) {
++      (false, 't') => 'p091-01',
++      (false, 's') => 'p093-01',
++      (false, 'n') => 'p093-02',
++      (true, 't') => 'p119-01',
++      (true, 's') => 'p120-01',
++      (true, 'n') => 'p120-02',
++      _ => throw ArgumentError.value(hour),
++    };
++    return '$source:hs-$text';
++  }
++
++  static String? _grade(bool sunday, int? rank, String? type) {
++    if (type?.startsWith('holy_') ?? false) return null;
++    if (type == 'solemnity' ||
++        type == 'solemnityeve' ||
++        (rank != null && rank <= 4 && rank >= 1)) {
++      return 'solemnity';
++    }
++    if (rank == 5 || rank == 7 || rank == 8) return 'feast';
++    if (sunday && (rank == null || rank == 6)) return 'sunday';
++    if (rank == 10 || rank == 11 || rank == 12) return 'memorial';
++    if (rank == 9 || rank == 13) return 'ferial';
++    return null;
++  }
++
++  static List<String> _three(String hour, String v, String r, String m) =>
++      switch (hour) { 'v' => [v], 'r' => [r], 'm' => [m], _ => const [] };
++
++  static const _compline = {
++    'sunday': 'p142-01',
++    'solemnity': 'p142-02',
++    'feast': 'p142-03',
++    'memorial': 'p143-01',
++    'ferial': 'p143-02',
++  };
++  static const _tierce = {
++    'sunday': 'p091-01',
++    'solemnity': 'p091-02',
++    'feast': 'p092-01',
++    'memorial': 'p092-02',
++    'ferial': 'p092-03',
++  };
++  static const _proper = {
++    'holy_family_sunday': {
++      'v': ['p014-01'],
++      'r': ['p015-01'],
++      'm': ['p016-01']
++    },
++    'holy_family_week': {
++      'v': ['p014-01'],
++      'r': ['p015-01'],
++      'm': ['p016-01']
++    },
++    'mary_mother_of_god': {
++      'v': ['p017-01'],
++      'r': ['p019-01'],
++      'm': ['p019-02']
++    },
++    'holy_trinity': {
++      'v': ['p066-01'],
++      'r': ['p067-01'],
++      'm': ['p068-01']
++    },
++    'corpus_domini': {
++      'v': ['p070-01'],
++      'r': ['p072-01'],
++      'm': ['p073-01']
++    },
++    'sacred_heart': {
++      'v': ['p074-01'],
++      'r': ['p075-01'],
++      'm': ['p076-01']
++    },
++    'christ_king': {
++      'v': ['p078-01'],
++      'r': ['p079-01'],
++      'm': ['p080-01']
++    },
++  };
++
++  // Sunday through Saturday, indexed by the date of the resolved office.
++  static const _ordinaryOdd = [
++    {
++      'v1': ['p087-01', 'p088-01'],
++      'r': ['p088-02', 'p089-01'],
++      'm': ['p090-01'],
++      'v2': ['p094-01']
++    },
++    {
++      'r': ['p095-01', 'p095-02'],
++      'm': ['p096-01'],
++      'v': ['p098-01'],
++      'v2': ['p098-01']
++    },
++    {
++      'r': ['p099-01', 'p099-02'],
++      'm': ['p100-01'],
++      'v': ['p101-02'],
++      'v2': ['p101-02']
++    },
++    {
++      'r': ['p102-01', 'p102-02'],
++      'm': ['p103-01'],
++      'v': ['p104-02'],
++      'v2': ['p104-02']
++    },
++    {
++      'r': ['p105-01', 'p105-02'],
++      'm': ['p106-01'],
++      'v': ['p107-02'],
++      'v2': ['p107-02']
++    },
++    {
++      'r': ['p108-01', 'p109-01'],
++      'm': ['p109-02'],
++      'v': ['p110-02'],
++      'v2': ['p110-02']
++    },
++    {
++      'r': ['p111-01', 'p112-01'],
++      'm': ['p113-01']
++    },
++  ];
++  static const _ordinaryEven = [
++    {
++      'v1': ['p114-01'],
++      'r': ['p115-01', 'p116-02', 'p116-01'],
++      'm': ['p118-01'],
++      'v2': ['p121-01']
++    },
++    {
++      'r': ['p122-01', 'p122-02'],
++      'm': ['p123-01'],
++      'v': ['p124-02'],
++      'v2': ['p124-02']
++    },
++    {
++      'r': ['p125-01', 'p126-01'],
++      'm': ['p127-01'],
++      'v': ['p128-02'],
++      'v2': ['p128-02']
++    },
++    {
++      'r': ['p129-01', 'p130-01'],
++      'm': ['p130-02'],
++      'v': ['p131-02'],
++      'v2': ['p131-02']
++    },
++    {
++      'r': ['p132-01', 'p133-01'],
++      'm': ['p134-01'],
++      'v': ['p135-02'],
++      'v2': ['p135-02']
++    },
++    {
++      'r': ['p136-01', 'p137-01'],
++      'm': ['p137-02'],
++      'v': ['p138-02'],
++      'v2': ['p138-02']
++    },
++    {
++      'r': ['p139-01', 'p139-02'],
++      'm': ['p140-01']
++    },
++  ];
++}
+diff --git a/pubspec.yaml b/pubspec.yaml
+index 05c20081..f5e969dc 100644
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -41,6 +41,8 @@ flutter:
+     - assets/calendar_data/sanctoral/vannes/
+     - assets/calendar_data/complines/
+     - assets/hymns/
++    - assets/hymnaire/
++    - assets/hymnaire/scores/
+     - assets/mass_missal/elements/
+     - assets/mass_missal/prefaces/
+     - assets/mass_missal/blessings/
+diff --git a/test/hymnaire_catalog_test.dart b/test/hymnaire_catalog_test.dart
+new file mode 100644
+index 00000000..ae95d673
+--- /dev/null
++++ b/test/hymnaire_catalog_test.dart
+@@ -0,0 +1,111 @@
++import 'dart:convert';
++import 'dart:io';
++
++import 'package:offline_liturgy/offline_liturgy.dart';
++import 'package:test/test.dart';
++
++void main() {
++  test('the complete corpus is consistent and available offline', () async {
++    final loader = FileSystemDataLoader();
++    final catalogue = await HymnaireCatalog.load(loader);
++    final corpus =
++        jsonDecode(await loader.loadJson('hymnaire/catalogue.json')) as Map;
++    final hymns = corpus['hymnes'] as Map;
++    final occurrences = corpus['occurrences'] as Map;
++    expect(hymns, hasLength(136));
++    expect(occurrences, hasLength(170));
++    expect(
++        (corpus['partitions'] as Map).length +
++            (corpus['modelesPhotos'] as Map).length,
++        85);
++    for (final hymn in hymns.keys.cast<String>()) {
++      expect(catalogue.hymn(hymn), isNotNull);
++      expect(catalogue.frenchTranslation(hymn), isNotNull);
++    }
++    for (final id in occurrences.keys.cast<String>()) {
++      final item = catalogue.occurrence(id)!;
++      final hymnId = item['hymneId'];
++      if (hymnId is String) {
++        expect(catalogue.hymn(hymnId), isNotNull);
++      } else {
++        expect(item['type'], 'renvoi_collectif');
++        expect(item['renvois'], isNotEmpty);
++      }
++      final score = catalogue.scoreAssetForOccurrence(id);
++      if (item['partitionAffichableId'] == null) {
++        expect(score, isNull);
++      } else {
++        expect(score, isNotNull);
++        expect(await File('assets/$score').exists(), isTrue);
++      }
++    }
++    expect(catalogue.scoreAssetForOccurrence('hs-p001-01'),
++        'hymnaire/scores/conditor-alme-siderum.svg');
++    expect(catalogue.scoreAssetForOccurrence('te-lucis-ante-terminum'), isNull);
++    expect(catalogue.hymn('unknown'), isNull);
++  });
++
++  test('references show a verified model without reusing its words as a score',
++      () async {
++    final catalog = await HymnaireCatalog.load(FileSystemDataLoader());
++    const pentecost = 'hs-p065-01:hs-p053-02';
++    expect(catalog.occurrence(pentecost)?['hymneId'],
++        catalog.occurrence('hs-p053-02')?['hymneId']);
++    expect(catalog.scoreAssetForOccurrence(pentecost), isNull);
++    expect(catalog.melodyModelForOccurrence(pentecost, officeOccurrences: []),
++        'hs-p064-01');
++    expect(catalog.occurrence('hs-p065-01:hs-p004-01'), isNull);
++    expect(
++        catalog.melodyModelForOccurrence('hs-p144-01', officeOccurrences: []),
++        isNull);
++    expect(
++        catalog.melodyModelForOccurrence('hs-p144-01',
++            officeOccurrences: ['hs-p143-01']),
++        'hs-p143-01');
++    expect(
++        catalog.melodyModelForOccurrence('hs-p144-01',
++            officeOccurrences: ['hs-p143-01', 'hs-p142-01']),
++        isNull);
++    expect(catalog.scoreAssetForOccurrence('hs-p019-01'), isNull);
++    expect(catalog.photographedModelForOccurrence('hs-p019-01')?['folio'], 224);
++    expect(catalog.photographedModelForOccurrence('hs-p019-02')?['folio'], 225);
++  });
++  test('shared melodies have a playable first strophe for the selected text',
++      () async {
++    final loader = FileSystemDataLoader();
++    final catalogue = await HymnaireCatalog.load(loader);
++    final corpus =
++        jsonDecode(await loader.loadJson('hymnaire/catalogue.json')) as Map;
++    final partitions = corpus['partitionsAdaptees'] as Map;
++    final adaptations = corpus['adaptationsPremiereStrophe'] as Map;
++    final coverage = <String>{
++      for (final p in (corpus['partitions'] as Map).values)
++        p['hymneChanteId'] as String,
++    };
++    expect(partitions, hasLength(103));
++    final seenPartitions = <String>{};
++    for (final entry in adaptations.entries) {
++      final id = entry.key as String;
++      final models = entry.value as Map;
++      final hymn = catalogue.occurrence(id)!['hymneId'] as String;
++      coverage.add(hymn);
++      for (final m in models.entries) {
++        final score =
++            catalogue.chantScoreForOccurrence(id, officeOccurrences: [m.key]);
++        expect(score?['hymneChanteId'], hymn, reason: '$id / ${m.key}');
++        expect(score?['strophesNotees'], [1]);
++        expect(score?['sha256'], partitions[m.value]['sha256']);
++        if (seenPartitions.add(m.value as String)) {
++          expect(await File('assets/${score!['asset']}').exists(), isTrue);
++        }
++      }
++    }
++    expect(coverage, hasLength(136));
++    expect(seenPartitions, hasLength(partitions.length));
++    expect(catalogue.chantScoreForOccurrence('hs-p144-01'), isNull);
++    expect(
++        catalogue.chantScoreForOccurrence('hs-p144-01',
++            officeOccurrences: ['hs-p143-01', 'hs-p142-01']),
++        isNull);
++  });
++}
+diff --git a/test/hymnaire_office_rules_test.dart b/test/hymnaire_office_rules_test.dart
+new file mode 100644
+index 00000000..396fee4d
+--- /dev/null
++++ b/test/hymnaire_office_rules_test.dart
+@@ -0,0 +1,236 @@
++import 'dart:convert';
++import 'dart:io';
++
++import 'package:offline_liturgy/tools/hymnaire_office_rules.dart';
++import 'package:offline_liturgy/tools/hymnaire_catalog.dart';
++import 'package:offline_liturgy/tools/data_loader.dart';
++import 'package:test/test.dart';
++
++void main() {
++  List<String> select(
++    String day,
++    String hour,
++    String season,
++    String code, {
++    String? ferial,
++    int? rank = 13,
++    int? week = 1,
++    String? type,
++    bool? night,
++  }) =>
++      HymnaireOfficeRules.select(
++        date: DateTime.parse(day),
++        office: hour,
++        liturgicalTime: season,
++        celebrationCode: code,
++        ferialCode: ferial,
++        precedence: rank,
++        psalterWeek: week,
++        celebrationType: type,
++        readingsAtNight: night,
++      );
++
++  test('December 17 changes the Advent hymns and middle-hour text', () {
++    expect(select('2026-12-16', 'vespers', 'advent', 'advent_3_3'),
++        ['hs-p001-01']);
++    expect(select('2026-12-17', 'morning', 'advent', 'advent-17_3_4'),
++        ['hs-p008-01']);
++    expect(
++        select('2026-12-16', 'sexte', 'advent', 'advent_3_3'), ['hs-p004-01']);
++    expect(select('2026-12-17', 'sexte', 'advent', 'advent-17_3_4'),
++        ['hs-p008-02:hs-p120-01']);
++  });
++
++  test('Christmas before and from Epiphany, and baptismal Vespers differ', () {
++    expect(select('2027-01-02', 'vespers', 'christmas', 'christmas-2_1_6'),
++        ['hs-p009-01']);
++    expect(select('2027-01-03', 'vespers', 'christmas', 'roman/epiphany'),
++        ['hs-p020-01']);
++    expect(select('2027-01-04', 'vespers', 'christmas', 'christmas_2_1'),
++        ['hs-p020-01']);
++    expect(
++        select(
++            '2027-01-01', 'morning', 'christmas', 'roman/mary_mother_of_god'),
++        ['hs-p019-02']);
++    expect(
++        select('2027-01-10', 'vespers1', 'christmas',
++            'roman/baptism_of_the_lord_sunday'),
++        ['hs-p023-02']);
++    expect(
++        select('2027-01-10', 'vespers2', 'christmas',
++            'roman/baptism_of_the_lord_sunday'),
++        ['hs-p025-01']);
++    expect(
++        select('2027-01-10', 'vespers', 'christmas',
++            'roman/baptism_of_the_lord_sunday'),
++        isEmpty);
++  });
++
++  test('Lent Compline follows the exact weekly alternation of folio 44', () {
++    expect(select('2027-02-10', 'compline', 'lent', 'lent_0_3'), isEmpty);
++    expect(
++        select('2027-02-11', 'compline', 'lent', 'lent_0_4'), ['hs-p028-03']);
++    expect(
++        select('2027-02-14', 'compline', 'lent', 'lent_1_0'), ['hs-p028-02']);
++    expect(
++        select('2027-02-21', 'compline', 'lent', 'lent_2_0'), ['hs-p028-03']);
++    expect(
++        select('2027-03-08', 'compline', 'lent', 'lent_4_1'), ['hs-p028-03']);
++    expect(
++        select('2027-03-15', 'compline', 'lent', 'lent_5_1'), ['hs-p028-02']);
++    expect(select('2027-03-15', 'vespers', 'lent', 'lent_5_1'),
++        ['hs-p028-01', 'hs-p035-01']);
++  });
++
++  test('Palm Sunday and the Triduum preserve source exceptions', () {
++    expect(select('2027-03-21', 'vespers1', 'holyweek', 'lent_6_0'),
++        ['hs-p035-01']);
++    expect(select('2027-03-21', 'none', 'holyweek', 'lent_6_0'),
++        ['hs-p034-02', 'hs-p038-01']);
++    expect(
++        select('2027-03-25', 'tierce', 'holyweek', 'lent_6_4'), ['hs-p033-01']);
++    expect(select('2027-03-26', 'readings', 'holyweek', 'lent_6_5'),
++        ['hs-p036-01']);
++    expect(
++        select('2027-03-26', 'tierce', 'holyweek', 'lent_6_5'), ['hs-p040-01']);
++    expect(
++        select('2027-03-27', 'tierce', 'holyweek', 'lent_6_6'), ['hs-p040-01']);
++    expect(select('2027-03-27', 'readings', 'holyweek', 'lent_6_6'),
++        ['hs-p042-01']);
++    expect(select('2027-03-27', 'vespers2', 'holyweek', 'lent_6_6'),
++        ['hs-p044-01']);
++  });
++
++  test('Paschal options, shifted Ascension, and Pentecost proper tone', () {
++    expect(select('2027-03-29', 'vespers', 'paschaloctave', 'easter_1_1'),
++        ['hs-p045-01']);
++    expect(
++        select('2027-05-07', 'vespers', 'paschaltime',
++            'easter_6_5_before_ascension'),
++        ['hs-p045-01', 'hs-p046-01']);
++    expect(select('2027-05-06', 'vespers1', 'paschaltime', 'roman/ascension'),
++        ['hs-p055-01']);
++    expect(select('2027-05-07', 'vespers', 'paschaltime', 'easter_6_5'),
++        ['hs-p056-01']);
++    expect(select('2027-05-10', 'none', 'paschaltime', 'easter_7_1'),
++        ['hs-p054-01']);
++    expect(select('2027-05-16', 'none', 'paschaltime', 'roman/pentecost'),
++        ['hs-p065-01:hs-p054-01']);
++  });
++
++  test('first and second Ordinary Sundays, readings at night or by day', () {
++    expect(select('2027-02-07', 'vespers1', 'ot', 'ot_5_0', week: 1, rank: 6),
++        ['hs-p087-01', 'hs-p088-01']);
++    expect(select('2027-02-07', 'vespers2', 'ot', 'ot_5_0', week: 1, rank: 6),
++        ['hs-p094-01']);
++    expect(
++        select('2027-01-17', 'readings', 'ot', 'ot_2_0', week: 2, night: true),
++        ['hs-p115-01']);
++    expect(
++        select('2027-01-17', 'readings', 'ot', 'ot_2_0', week: 2, night: false),
++        ['hs-p116-02', 'hs-p116-01']);
++    expect(select('2027-01-18', 'morning', 'ot', 'ot_2_1', week: 2),
++        ['hs-p123-01']);
++  });
++
++  test('rank selects the tone, not psalter parity', () {
++    final cases = {
++      3: ('p091-02', 'p142-02'),
++      5: ('p092-01', 'p142-03'),
++      10: ('p092-02', 'p143-01'),
++      13: ('p092-03', 'p143-02'),
++    };
++    for (final entry in cases.entries) {
++      final (tierce, compline) = entry.value;
++      expect(
++          select('2027-01-18', 'tierce', 'ot', 'ot_2_1',
++              rank: entry.key, week: 2),
++          ['hs-$tierce', 'hs-p119-01']);
++      expect(
++          select('2027-01-18', 'compline', 'ot', 'ot_2_1',
++              rank: entry.key, week: 2),
++          ['hs-$compline', 'hs-p144-01']);
++    }
++    expect(select('2027-01-17', 'compline', 'ot', 'ot_2_0', rank: 6),
++        ['hs-p142-01', 'hs-p144-01']);
++    expect(
++        HymnaireOfficeRules.melodyModelFor(
++            occurrenceId: 'hs-p144-01',
++            date: DateTime(2027, 1, 17),
++            liturgicalTime: 'ot',
++            precedence: 6),
++        'hs-p142-01');
++    expect(
++        HymnaireOfficeRules.melodyModelFor(
++            occurrenceId: 'hs-p065-01:hs-p054-01',
++            date: DateTime(2027, 5, 16),
++            liturgicalTime: 'paschaltime'),
++        'hs-p064-01');
++  });
++
++  test('unknown propers and a generic middle office do not get a wrong hymn',
++      () {
++    expect(
++        select('2027-01-25', 'morning', 'ot', 'roman/conversion_of_pauls',
++            ferial: 'ot_3_1', rank: 7),
++        isEmpty);
++    expect(select('2027-01-25', 'middleday', 'ot', 'ot_3_1'), isEmpty);
++    expect(
++        select('2027-11-02', 'compline', 'ot',
++            'roman/commemoration_of_all_the_faithful_departed',
++            rank: 3),
++        isEmpty);
++    expect(
++        select('2027-05-30', 'morning', 'ot', 'roman/corpus_domini',
++            ferial: 'ot_9_0', rank: 3),
++        ['hs-p073-01']);
++  });
++
++  test('all borrowed texts resolve in the catalog without a false score',
++      () async {
++    final catalog = await HymnaireCatalog.load(FileSystemDataLoader());
++    final cases = [
++      ('2026-12-16', 'advent', 'advent_3_3', 'hs-p004-01'),
++      ('2026-12-17', 'advent', 'advent-17_3_4', 'hs-p004-01'),
++      ('2026-12-25', 'nativity', 'roman/nativity', 'hs-p006-01'),
++      ('2027-01-03', 'christmas', 'roman/epiphany', 'hs-p023-01'),
++      ('2027-05-16', 'paschaltime', 'roman/pentecost', 'hs-p064-01'),
++    ];
++    for (final (day, season, code, model) in cases) {
++      final borrowed = [
++        for (final hour in ['tierce', 'sexte', 'none'])
++          ...select(day, hour, season, code).where((id) => id.contains(':')),
++      ];
++      expect(borrowed.length, greaterThanOrEqualTo(2), reason: code);
++      for (final id in borrowed) {
++        expect(catalog.occurrence(id)?['hymneId'], isA<String>(), reason: id);
++        expect(catalog.scoreAssetForOccurrence(id), isNull, reason: id);
++        final actual = HymnaireOfficeRules.melodyModelFor(
++          occurrenceId: id,
++          date: DateTime.parse(day),
++          liturgicalTime: season,
++          celebrationCode: code,
++        );
++        expect(actual, model, reason: id);
++        expect(catalog.scoreAssetForOccurrence(model), isNotNull, reason: id);
++      }
++    }
++  });
++
++  test('mapped occurrence IDs and contextual models exist in the corpus', () {
++    final data =
++        jsonDecode(File('assets/hymnaire/catalogue.json').readAsStringSync())
++            as Map<String, dynamic>;
++    final occurrences = data['occurrences'] as Map<String, dynamic>;
++    final source =
++        File('lib/tools/hymnaire_office_rules.dart').readAsStringSync();
++    final ids = RegExp(r'p\d{3}-\d{2}')
++        .allMatches(source)
++        .map((match) => 'hs-${match.group(0)!}')
++        .toSet();
++    expect(ids.length, greaterThan(140));
++    for (final id in ids) {
++      expect(occurrences, contains(id));
++    }
++  });
++}
+diff --git a/test/hymnaire_resolved_offices_test.dart b/test/hymnaire_resolved_offices_test.dart
+new file mode 100644
+index 00000000..2bb115d1
+--- /dev/null
++++ b/test/hymnaire_resolved_offices_test.dart
+@@ -0,0 +1,104 @@
++import 'package:offline_liturgy/offline_liturgy.dart';
++import 'package:offline_liturgy/tools/hymnaire_office_rules.dart';
++import 'package:test/test.dart';
++
++List<String> selection(CelebrationContext ctx, String office,
++    {bool eve = false}) {
++  return HymnaireOfficeRules.select(
++    date: ctx.date,
++    office: office,
++    liturgicalTime: ctx.liturgicalTime ?? '',
++    celebrationCode: ctx.celebrationCode,
++    ferialCode: ctx.ferialCode,
++    precedence: ctx.precedence,
++    psalterWeek: ctx.breviaryWeek,
++    celebrationType: ctx.celebrationType,
++    isEveCompline: eve,
++  );
++}
++
++void main() {
++  test('matches real French-calendar office contexts over an annual cycle',
++      () async {
++    final data = await LiturgyData.load();
++    final loader = FileSystemDataLoader();
++    final start = DateTime(2026, 12, 1);
++    final calendar = getCalendar(Calendar(), start, 'france', data);
++    getCalendar(calendar, DateTime(2027, 11, 30), 'france', data);
++    final catalogue = await HymnaireCatalog.load(loader);
++    var examined = 0;
++    var offered = 0;
++    final ids = <String>{};
++
++    void verify(CelebrationContext ctx, String hour, {bool eve = false}) {
++      final result = selection(ctx, hour, eve: eve);
++      examined++;
++      if (result.isNotEmpty) offered++;
++      for (final id in result) {
++        ids.add(id);
++        final actual = catalogue.occurrence(id);
++        expect(actual, isNotNull, reason: '$id / $hour / ${ctx.date}');
++        expect(catalogue.hymn(actual!['hymneId'] as String), isNotNull);
++        final sourceModel = HymnaireOfficeRules.melodyModelFor(
++          occurrenceId: id,
++          date: ctx.date,
++          liturgicalTime: ctx.liturgicalTime ?? '',
++          celebrationCode: ctx.celebrationCode,
++          celebrationType: ctx.celebrationType,
++          precedence: ctx.precedence,
++        );
++        final score = catalogue.chantScoreForOccurrence(
++          id,
++          officeOccurrences: sourceModel == null ? result : [sourceModel],
++        );
++        expect(score, isNotNull, reason: '$id / $hour / ${ctx.date}');
++        expect(score!['hymneChanteId'], actual['hymneId']);
++        expect(score['strophesNotees'], contains(1));
++      }
++    }
++
++    for (var cursor = DateTime.utc(start.year, start.month, start.day);
++        cursor.isBefore(DateTime.utc(2027, 12, 1));
++        cursor = cursor.add(const Duration(days: 1))) {
++      final date = DateTime(cursor.year, cursor.month, cursor.day);
++      final (lauds, readings, vespers, complines, middle) = await (
++        morningDetection(calendar, date, loader),
++        readingsDetection(calendar, date, loader),
++        vespersDetection(calendar, date, loader),
++        complineDetection(calendar, date, loader),
++        middleOfDayDetection(calendar, date, loader),
++      ).wait;
++      for (final ctx in lauds.values.where((c) => c.isCelebrable)) {
++        verify(ctx, 'lauds');
++      }
++      for (final ctx in readings.values.where((c) => c.isCelebrable)) {
++        verify(ctx, 'readings');
++      }
++      for (final ctx in vespers.values.where((c) => c.isCelebrable)) {
++        verify(ctx, ctx.isFirstVespers ? 'vespers1' : 'vespers2');
++      }
++      for (final item in complines.values.where((c) => c.isCelebrable)) {
++        verify(item.context, 'compline', eve: item.isEveCompline);
++      }
++      for (final ctx in middle.values.where((c) => c.isCelebrable)) {
++        for (final hour in ['tierce', 'sexte', 'none']) {
++          verify(ctx, hour);
++        }
++      }
++    }
++    expect(examined, greaterThan(2400));
++    expect(offered, greaterThan(1400));
++    expect(
++        ids,
++        containsAll([
++          'hs-p001-01',
++          'hs-p028-03',
++          'hs-p065-01:hs-p054-01',
++          'hs-p142-01',
++          'hs-p142-02',
++          'hs-p143-02'
++        ]));
++    print(
++        'Hymnaire: $examined dates/celebrations/hours, $offered with an offer, ${ids.length} distinct resolution keys.');
++  }, timeout: const Timeout(Duration(minutes: 3)));
++}

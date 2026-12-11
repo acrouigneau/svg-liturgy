@@ -1,0 +1,198 @@
+From 7b5cda43e35bb4deba78bcef1d299fc292e55e48 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Armand=20Crou=C3=AFgneau?=
+ <acrouigneau@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 08:46:35 +0100
+Subject: [PATCH 5/5] =?UTF-8?q?Pr=C3=A9f=C3=A9rer=20l=E2=80=99hymne=20gr?=
+ =?UTF-8?q?=C3=A9gorienne=20en=20mode=20avanc=C3=A9?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ docs/recette-hymnaire-ios.md                  |  4 +++
+ lib/app_screens/settings_screen.dart          | 10 +++++++
+ lib/states/featureFlagsState.dart             | 11 +++++++
+ lib/utils/settings.dart                       | 11 +++++++
+ .../hymnaire_office_panel.dart                |  8 +++--
+ test/widgets/hymnaire_office_panel_test.dart  | 30 +++++++++++++++++++
+ 6 files changed, 72 insertions(+), 2 deletions(-)
+
+diff --git a/docs/recette-hymnaire-ios.md b/docs/recette-hymnaire-ios.md
+index 167daae..77f425e 100644
+--- a/docs/recette-hymnaire-ios.md
++++ b/docs/recette-hymnaire-ios.md
+@@ -6,6 +6,10 @@ office, puis revient au français, sans perdre le choix du menu AELF.
+ Sans correspondance, pas de bouton. L’invitatoire, la messe et le PDF
+ exporté restent inchangés.
+ 
++En mode avancé, « Chant liturgique → Proposer d’abord l’hymne grégorienne »
++(décoché par défaut) inverse uniquement le choix à l’ouverture. Le bouton
++reste disponible ; la préférence n’a pas d’effet en mode simple.
++
+ Le moteur requis est la version corrigée de la PR n°14, commit
+ `a836dbb95a53724b80b0b46b85191b204d3c391a` (corpus et raccordement réunis). Pour une recette locale, les lier par
+ `pubspec_overrides.yaml` ; ne pas versionner cet override.
+diff --git a/lib/app_screens/settings_screen.dart b/lib/app_screens/settings_screen.dart
+index 1e252fe..c7f6957 100644
+--- a/lib/app_screens/settings_screen.dart
++++ b/lib/app_screens/settings_screen.dart
+@@ -1,3 +1,4 @@
++import 'package:aelf_flutter/widgets/offline_liturgy_common_widgets/private_hymn_pilot.dart' show privateHymnPilotBuild;
+ import 'package:aelf_flutter/utils/text_management.dart';
+ import 'package:aelf_flutter/states/currentZoomState.dart';
+ import 'package:aelf_flutter/states/liturgyState.dart';
+@@ -144,6 +145,15 @@ class SettingsMenuState extends State<SettingsMenu> {
+               if (advancedModeEnabled) ...[
+                 _buildSectionHeader(context, 'Lectures'),
+                 _buildLecturesSection(context),
++                if (privateHymnPilotBuild) ...[
++                  _buildSectionHeader(context, 'Chant liturgique'),
++                  CheckboxListTile(
++                    title: const Text('Proposer d’abord l’hymne grégorienne'),
++                    value: context.watch<FeatureFlagsState>().preferGregorianHymn,
++                    onChanged: (value) => context.read<FeatureFlagsState>()
++                        .setPreferGregorianHymnEnabled(value ?? false),
++                  ),
++                ],
+               ],
+             ],
+             _buildSectionHeader(context, 'Localisation'),
+diff --git a/lib/states/featureFlagsState.dart b/lib/states/featureFlagsState.dart
+index 1fa811c..ac57f8f 100644
+--- a/lib/states/featureFlagsState.dart
++++ b/lib/states/featureFlagsState.dart
+@@ -5,6 +5,7 @@ class FeatureFlagsState extends ChangeNotifier {
+   bool _offlineLiturgyEnabled;
+   bool _offlineGeolocationEnabled = false;
+   bool _advancedModeEnabled = false;
++  bool _preferGregorianHymn = false;
+ 
+   // Accepts a value preloaded (synchronously, before the first frame) in
+   // main() so widgets gating UI on offlineLiturgyEnabled — e.g. the "Mode
+@@ -19,9 +20,13 @@ class FeatureFlagsState extends ChangeNotifier {
+   bool get offlineGeolocationEnabled => _offlineGeolocationEnabled;
+   bool get advancedModeEnabled => _advancedModeEnabled;
+ 
++  bool get preferGregorianHymn =>
++      _advancedModeEnabled && _preferGregorianHymn;
++
+   Future<void> _load() async {
+     _offlineLiturgyEnabled = await getFeatureOfflineLiturgy();
+     _offlineGeolocationEnabled = await getOfflineGeolocation();
++    _preferGregorianHymn = await getPreferGregorianHymn();
+     _advancedModeEnabled = await getAdvancedMode();
+     notifyListeners();
+   }
+@@ -42,6 +47,12 @@ class FeatureFlagsState extends ChangeNotifier {
+     notifyListeners();
+   }
+ 
++  Future<void> setPreferGregorianHymnEnabled(bool enabled) async {
++    _preferGregorianHymn = enabled;
++    await setPreferGregorianHymn(enabled);
++    notifyListeners();
++  }
++
+   Future<void> setAdvancedModeEnabled(bool enabled) async {
+     _advancedModeEnabled = enabled;
+     await setAdvancedMode(enabled);
+diff --git a/lib/utils/settings.dart b/lib/utils/settings.dart
+index 03f7f37..ef3d21f 100644
+--- a/lib/utils/settings.dart
++++ b/lib/utils/settings.dart
+@@ -325,3 +325,14 @@ String _getDefaultRegionFromLocale() {
+   if (africanCountries.contains(countryCode)) return 'afrique';
+   return 'romain';
+ }
++
++const keyPreferGregorianHymn = 'prefer_gregorian_hymn';
++
++Future<bool> getPreferGregorianHymn() async =>
++    (await SharedPreferences.getInstance()).getBool(keyPreferGregorianHymn) ??
++    false;
++
++Future<void> setPreferGregorianHymn(bool enabled) async {
++  await (await SharedPreferences.getInstance())
++      .setBool(keyPreferGregorianHymn, enabled);
++}
+diff --git a/lib/widgets/offline_liturgy_common_widgets/hymnaire_office_panel.dart b/lib/widgets/offline_liturgy_common_widgets/hymnaire_office_panel.dart
+index 669864a..6751a80 100644
+--- a/lib/widgets/offline_liturgy_common_widgets/hymnaire_office_panel.dart
++++ b/lib/widgets/offline_liturgy_common_widgets/hymnaire_office_panel.dart
+@@ -5,6 +5,7 @@ import 'package:offline_liturgy/tools/hymnaire_office_rules.dart';
+ import 'package:provider/provider.dart';
+ 
+ import 'package:aelf_flutter/states/currentZoomState.dart';
++import 'package:aelf_flutter/states/featureFlagsState.dart';
+ import 'package:aelf_flutter/widgets/offline_liturgy_common_widgets/language_toggle_pill.dart';
+ import 'package:aelf_flutter/utils/flutter_data_loader.dart';
+ 
+@@ -326,8 +327,11 @@ class _HymnaireChoicesState extends State<_HymnaireChoices> {
+   Widget build(BuildContext context) {
+     final frenchHymn = widget.frenchHymn;
+     final first = frenchHymn == null ? 0 : -1;
+-    final selected =
+-        (_selection ?? first).clamp(first, widget.choices.length - 1);
++    final preferGregorian = context.select<FeatureFlagsState?, bool>(
++      (flags) => flags?.preferGregorianHymn ?? false,
++    );
++    final selected = (_selection ?? (preferGregorian ? 0 : first))
++        .clamp(first, widget.choices.length - 1);
+     final next = selected + 1 == widget.choices.length ? first : selected + 1;
+     final zoom = context.watch<CurrentZoom>().value;
+     final nextLabel = next < 0
+diff --git a/test/widgets/hymnaire_office_panel_test.dart b/test/widgets/hymnaire_office_panel_test.dart
+index 58307d5..456943c 100644
+--- a/test/widgets/hymnaire_office_panel_test.dart
++++ b/test/widgets/hymnaire_office_panel_test.dart
+@@ -1,3 +1,5 @@
++import 'package:aelf_flutter/states/featureFlagsState.dart';
++import 'package:aelf_flutter/utils/settings.dart';
+ import 'package:aelf_flutter/states/currentZoomState.dart';
+ import 'package:aelf_flutter/utils/flutter_data_loader.dart';
+ import 'package:aelf_flutter/utils/theme_provider.dart';
+@@ -48,9 +50,11 @@ Widget _app({
+   required String office,
+   required CelebrationContext definition,
+   bool showOfficeHymnaire = true,
++  FeatureFlagsState? flags,
+ }) {
+   return MultiProvider(
+     providers: [
++      if (flags != null) ChangeNotifierProvider.value(value: flags),
+       ChangeNotifierProvider(create: (_) => CurrentZoom()),
+       ChangeNotifierProvider(create: (_) => ThemeNotifier()),
+     ],
+@@ -275,6 +279,32 @@ void main() {
+     expect(find.text('Hymne AELF'), findsOneWidget);
+   });
+ 
++  testWidgets('advanced preference sets the opening hymn but not the cycle',
++      (tester) async {
++    await _loadRealCorpus(tester);
++    SharedPreferences.setMockInitialValues({
++      keyPreferGregorianHymn: true,
++    });
++    final flags = FeatureFlagsState();
++    Widget screen() => _app(
++          office: 'vespers2',
++          definition: _def(DateTime(2026, 12, 10), 'advent_2_4', 'advent', 13),
++          flags: flags,
++        );
++    await tester.pumpWidget(screen());
++    await _loaded(tester);
++    expect(find.text('Hymne AELF'), findsOneWidget);
++    if (!privateHymnPilotBuild) return;
++    await flags.setAdvancedModeEnabled(true);
++    await tester.pumpAndSettle();
++    expect(find.byKey(const ValueKey('partition-hs-p001-01')), findsOneWidget);
++    await _cycle(tester);
++    expect(find.text('Hymne AELF'), findsOneWidget);
++    expect(flags.preferGregorianHymn, isTrue);
++    await _cycle(tester);
++    expect(find.byKey(const ValueKey('partition-hs-p001-01')), findsOneWidget);
++  });
++
+   testWidgets('a shared Compline tone shows the selected first strophe', (
+     tester,
+   ) async {

@@ -1,0 +1,32 @@
+From 3a196b544411dcb81321127d974023bae55fb8ff Mon Sep 17 00:00:00 2001
+From: Contribution hymnaire <hymnaire@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 11:49:38 +0100
+Subject: [PATCH] =?UTF-8?q?Actualiser=20la=20recette=20iOS=20pour=20le=20d?=
+ =?UTF-8?q?=C3=A9p=C3=B4t=20de=20partitions?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ docs/recette-hymnaire-ios.md | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/docs/recette-hymnaire-ios.md b/docs/recette-hymnaire-ios.md
+index 77f425e..53b323c 100644
+--- a/docs/recette-hymnaire-ios.md
++++ b/docs/recette-hymnaire-ios.md
+@@ -10,9 +10,11 @@ En mode avancé, « Chant liturgique → Proposer d’abord l’hymne grégorien
+ (décoché par défaut) inverse uniquement le choix à l’ouverture. Le bouton
+ reste disponible ; la préférence n’a pas d’effet en mode simple.
+ 
+-Le moteur requis est la version corrigée de la PR n°14, commit
+-`a836dbb95a53724b80b0b46b85191b204d3c391a` (corpus et raccordement réunis). Pour une recette locale, les lier par
+-`pubspec_overrides.yaml` ; ne pas versionner cet override.
++Pour la recette locale, appliquer les correctifs moteur et copier les
++ressources de [svg-liturgy](https://github.com/franzoom/svg-liturgy), puis
++lier cette copie d’offline-liturgy avec `pubspec_overrides.yaml`.
++Ne pas versionner cet override. En production, utiliser une révision du
++moteur qui intègre ces changements.
+ 
+ Vérifications utiles :
+ - Vêpres du 10 déc. 2026 : Conditor, strophe notée 1, fol. 17.
