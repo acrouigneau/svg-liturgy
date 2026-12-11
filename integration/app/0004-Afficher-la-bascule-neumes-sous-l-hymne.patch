@@ -1,9 +1,9 @@
-From 352e95eb69440947d5c2c714ec2afb181e9fdf42 Mon Sep 17 00:00:00 2001
+From 5608edca46738a531d0ce3262e6dc91add16561c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Armand=20Crou=C3=AFgneau?=
  <acrouigneau@users.noreply.github.com>
 Date: Thu, 10 Dec 2026 08:46:01 +0100
-Subject: [PATCH 4/5] =?UTF-8?q?Afficher=20la=20bascule=20=C3=A0=20neumes?=
- =?UTF-8?q?=20sous=20l=E2=80=99hymne?=
+Subject: [PATCH 4/5] =?UTF-8?q?Afficher=20la=20bascule=20=C3=A0=20neumes=20sou?=
+ =?UTF-8?q?s=20l=E2=80=99hymne?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,10 +17,10 @@ Content-Transfer-Encoding: 8bit
  lib/utils/settings.dart                       |  13 -
  .../hymn_selector.dart                        |  32 +-
  .../hymnaire_office_panel.dart                | 132 +++++---
- .../language_toggle_pill.dart                 |  44 ++-
+ .../language_toggle_pill.dart                 |  58 +++-
  .../office_common_widgets.dart                |   5 +-
  test/widgets/hymnaire_office_panel_test.dart  | 287 +++++++++++-------
- 11 files changed, 330 insertions(+), 224 deletions(-)
+ 11 files changed, 344 insertions(+), 224 deletions(-)
 
 diff --git a/docs/recette-hymnaire-ios.md b/docs/recette-hymnaire-ios.md
 index d78568e..167daae 100644
@@ -442,7 +442,7 @@ index 12d99f0..669864a 100644
              Wrap(
                spacing: 8,
 diff --git a/lib/widgets/offline_liturgy_common_widgets/language_toggle_pill.dart b/lib/widgets/offline_liturgy_common_widgets/language_toggle_pill.dart
-index 3d81190..a4fa1a7 100644
+index 3d81190..3144c9e 100644
 --- a/lib/widgets/offline_liturgy_common_widgets/language_toggle_pill.dart
 +++ b/lib/widgets/offline_liturgy_common_widgets/language_toggle_pill.dart
 @@ -11,6 +11,7 @@ class LanguageTogglePill extends StatelessWidget {
@@ -475,7 +475,7 @@ index 3d81190..a4fa1a7 100644
 +                SizedBox(
 +                  width: 18 * zoom / 100,
 +                  height: 14 * zoom / 100,
-+                  child: CustomPaint(painter: _PesPainter(color, active)),
++                  child: CustomPaint(painter: _ClivisPainter(color, active)),
 +                )
 +              else
 +                LanguageToggleIcon(
@@ -487,14 +487,14 @@ index 3d81190..a4fa1a7 100644
                SizedBox(width: 2 * zoom / 100),
                Icon(Icons.sync, size: 11 * zoom / 100, color: color),
              ],
-@@ -54,3 +63,26 @@ class LanguageTogglePill extends StatelessWidget {
+@@ -54,3 +63,40 @@ class LanguageTogglePill extends StatelessWidget {
      );
    }
  }
 +
-+// A two-note rising pes, drawn rather than relying on a music font.
-+class _PesPainter extends CustomPainter {
-+  const _PesPainter(this.color, this.active);
++// A clivis: two descending square notes and a left stem, without a font.
++class _ClivisPainter extends CustomPainter {
++  const _ClivisPainter(this.color, this.active);
 +  final Color color;
 +  final bool active;
 +
@@ -503,15 +503,29 @@ index 3d81190..a4fa1a7 100644
 +    canvas.save();
 +    canvas.scale(size.width / 18, size.height / 14);
 +    final ink = Paint()..color = color;
-+    final thickness = active ? 4.0 : 3.5;
-+    canvas.drawRect(Rect.fromLTWH(3, 8, 6, thickness), ink);
-+    canvas.drawRect(Rect.fromLTWH(9, 3, 6, thickness), ink);
-+    canvas.drawRect(Rect.fromLTWH(8, 4, 1.5, 6), ink);
++    final height = active ? 5.6 : 5.3;
++    canvas.drawRect(const Rect.fromLTWH(3, 3.5, 1.15, 9.5), ink);
++    canvas.drawPath(_notehead(3, 1.5, height), ink);
++    canvas.drawPath(_notehead(9.5, 6, height), ink);
 +    canvas.restore();
 +  }
 +
++  // The curved edges retain the silhouette of a printed chant notehead
++  // without thinning it at the default 18 × 14 logical pixels.
++  static Path _notehead(double x, double y, double height) {
++    final bottom = y + height;
++    return Path()
++      ..moveTo(x, bottom)
++      ..lineTo(x, y + 1.2)
++      ..quadraticBezierTo(x, y, x + 3, y)
++      ..quadraticBezierTo(x + 6, y, x + 6, y + 1.2)
++      ..lineTo(x + 6, bottom)
++      ..quadraticBezierTo(x + 3, bottom - 1.1, x, bottom)
++      ..close();
++  }
++
 +  @override
-+  bool shouldRepaint(_PesPainter oldDelegate) =>
++  bool shouldRepaint(_ClivisPainter oldDelegate) =>
 +      color != oldDelegate.color || active != oldDelegate.active;
 +}
 diff --git a/lib/widgets/offline_liturgy_common_widgets/office_common_widgets.dart b/lib/widgets/offline_liturgy_common_widgets/office_common_widgets.dart
@@ -913,3 +927,6 @@ index 9dfd2fd..58307d5 100644
      expect(score.semanticsLabel, contains('Christe'));
      final size = await tester.runAsync(() async {
        final picture = await vg.loadPicture(loader, null);
+-- 
+2.56.1
+
