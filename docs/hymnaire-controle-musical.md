@@ -1,0 +1,25 @@
+# Contrôle du corpus musical et étapes avant distribution
+
+État du 23 décembre 2026, sur `62f79a2` (hymnaire latin). Les contrôles portent sur le corpus du dépôt, pas sur la conformité de chaque note au volume imprimé de Solesmes ; aucune mélodie ni traduction n’est modifiée par ce lot.
+
+## Intégrité et prosodie
+
+- 136 hymnes et traductions, 170 occurrences liturgiques, 188 SVG/GABC dont 85 témoins et 103 adaptations de première strophe. Les 103 adaptations offrent la strophe chantée sur le modèle prévu, pas une simple image portant les paroles d'une autre hymne. L'audit renforcé contrôle les références, le modèle mélodique, les strophes et variantes, les empreintes des deux modèles photographiques et les 140 élisions.
+- Les positions `debut` et `fin` sont **à base zéro**, fin exclue, en points de code Unicode ; le numéro du vers est à base un. La convention textuelle du catalogue était contradictoire avec les 140 valeurs et avec le widget Flutter. Seule la convention est corrigée.
+- Les trois strophes 4 à 6 de *Quicumque Christum quaeritis* ouvrent les guillemets en tête de strophe et les ferment à la fin de la sixième : il s’agit d’un discours continu. Aucun guillemet isolé n’est ajouté sans vérifier l’édition.
+- Une annotation `H. ; Saint-Sacrement` et plusieurs formes `I`, `VII` sont signalées ; ne pas inventer l’annotation éditoriale manquante. Collation du folio imprimé nécessaire, car le mode musical ne suffit pas à restituer sa rubrique exacte.
+
+## Témoins et droits distincts
+
+- [GregoBase — données ouvertes](https://gregobase.net/downloads/) indique que ses transcriptions distribuées sont sous CC0, les scores marqués sous copyright étant exclus des exports GABC. Son export JSON du 23 décembre à 02:34 UTC contient les 78 références numérotées explicites de nos sources : aucune n'est marquée `copyrighted` ou `duplicate_of`, toutes comportent un GABC.
+- Comparaison grossière de la succession des hauteurs et clef de première strophe : 77/78 identiques. Écart unique : *Vox clara ecce intonat* (GregoBase [20362](https://gregobase.net/chant/20362), *Liber Hymnarius*, p. 6) a deux notes h sur « fugén- » dans le témoin GregoBase, contre une seule dans notre gravure qui cite aussi le PDF fourni p. 3. **À contrôler sur l'imprimé** ; aucune correction automatique. Ce contrôle ne valide ni les signes rythmiques ni la distribution exacte des neumes et paroles. Script reproductible : `python3 hymnaire-source/audit-gregobase-witnesses.py CHEMIN/gregobase.json.gz`.
+- Sept modèles sont directement transcrits des scans/photos de Solesmes sans témoin CC0 correspondant attesté : `conditor-alme-siderum`, `dicamus-laudes-domino-noel`, `nunc-sancte-nobis-spiritus-fetes`, `o-gloriosa-domina`, `o-lux-beata-trinitas`, `quem-terra-pontus-aethera`, `te-lucis-ante-terminum-semaine`. Dix adaptations réemploient leurs airs : 17 gravures au total demandent une vérification particulière du témoin et du droit de redistribution. Les 93 autres adaptations réemploient les 78 modèles GregoBase, mais leur libre redistribution ne découle pas automatiquement du seul statut du modèle.
+- [Solesmes — Hymnaire latin-français](https://www.abbayedesolesmes.fr/produit/hymnaire/) précise que les traductions sont officielles, certaines préexistantes. Cela n'établit pas un droit de les redistribuer dans une application : identifier les 136 crédits français, demander/établir l'autorisation couvrant la reproduction et la diffusion des textes et mélodies concernées. L’ancienneté d’un hymne latin ne rend pas automatiquement libre une édition critique, sa traduction ou ses variantes contemporaines.
+- Le [format GABC](https://gregorio-project.github.io/gabc/index.html) distingue `gabc-copyright` du droit sur la partition source (`score-copyright`) : conserver les références et crédits propres à chaque couche. On ne doit pas ajouter un LICENSE global affirmant libre tout le contenu faute d’avoir ces autorisations ; séparer code, fontes/gravures, transcriptions, textes/variantes et traductions. L'inclusion en production et la publication d'un corpus entièrement libre sont des décisions différentes.
+
+## Priorités de relecture
+
+1. Collation imprimée des sept témoins directs et de l’écart *Vox clara*. Vérifier en particulier la note répétée, les neumes, l’élision, la rubrique d’usage et la première strophe notée. Si une correction est confirmée, régénérer SVG, MIDI s'il existe, empreintes et adaptations dépendantes ensemble.
+2. Garder la première strophe propre à chaque hymne sur les airs partagés ; ne pas dédupliquer en remplaçant son texte par celui de l'air.
+3. Vérifier les rangs et le contexte d'office avec le moteur, notamment jours de semaine, dimanche, mémoires, fêtes, solennités, et usages propres au Triduum. Une image identique ne prouve pas une sélection liturgique correcte.
+4. Ne comparer des versions compactes qu’après vérification musicale et visuelle et mesure en conditions d'affichage. Ne pas imposer une fonte ou une nouvelle chaîne de gravure avant validation du rendu et des droits.
