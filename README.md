@@ -89,3 +89,25 @@ Le bouton alterne entre le français et les versions grégoriennes prévues pour
 `python3 hymnaire-source/audit-first-strophes.py` vérifie les premières strophes, les airs repris, les élisions des adaptations et les empreintes des SVG.
 
 Voir la [recette d’intégration](integration/README.md) pour appliquer les correctifs à leurs dépôts respectifs. Les SVG d’origine ne sont pas encore optimisés pour la distribution.
+
+### Distribution facultative des tons sans doublons
+
+Après production ou à partir d'une copie des assets du moteur, comparer et
+créer une distribution expérimentale dans un **nouveau dossier** :
+
+```sh
+python3 stage-psalm-tones.py build/psalm-tones /tmp/psalm-tones-compact
+```
+
+Le manifeste `aliases.json` (version 1) associe chaque nom logique au nom
+d'une partition physique présente dans le dossier, sans extension `.svg`.
+La table `sha256` porte sur les documents physiques. Un alias ne réunit que
+des SVG **intégralement identiques**, MIDI inclus ; aucune note, durée, police,
+coordonnée ni couleur n'est changée. La sélection du nom canonique est stable
+(ordre lexicographique). Le rapport distingue octets bruts, poids du manifeste
+et ZIP déterministe.
+
+Ne pas installer cette distribution dans le moteur antérieur : celui-ci essaie
+encore de charger les fichiers par leur nom logique. Déployer d'abord un
+résolveur capable de lire les alias, puis seulement remplacer les assets.
+Le build et l'installation historiques ne sont pas modifiés.
