@@ -1,0 +1,13 @@
+/original/
+/compact/
+/svg/
+/vec-*/
+/regenerated/
+/*-results.json
+/flutter-*.json
+/compiler-*.json
+/flutter-log-*.txt
+/summary-*.txt
+/flutter_bench/.dart_tool/
+/flutter_bench/build/
+/flutter_bench/.flutter-plugins-dependencies

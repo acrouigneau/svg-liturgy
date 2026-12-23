@@ -1,0 +1,13 @@
+name: svg_bench
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.4.1
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_svg: 2.4.0
+  crypto: 3.0.8
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
