@@ -1,0 +1,4660 @@
+{
+  "inputSha256": {
+    "scores.json": "ee956d11a7e346d70def26bab4adedd13cdc31600f8c105a1f7496b10a1a79b4",
+    "entries.json": "7eb2b34dab190c6a99ca6763cb5d67ca5572323eb2094b6fa76c8151d9501e69"
+  },
+  "generated": {
+    "sanctoral-aeterna-christi-munera": {
+      "sourceId": "aeterna-christi-munera",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          162,
+          163
+        ],
+        "pages_imprimees": [
+          236,
+          237
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "dc00aaae960e74f60c8b0c5cfacd64f2e257a42f0954191350989827f082596c"
+    },
+    "sanctoral-aeterne-rerum-conditor-anges": {
+      "sourceId": "aeterne-rerum-conditor-anges",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          308
+        ],
+        "pages_imprimees": [
+          390
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "4fd38b2284f41aa778fa822754a6a28bbc2416175ba077f2464ae18fcb89ba37"
+    },
+    "sanctoral-aeterne-sol-qui-lumine": {
+      "sourceId": "aeterne-sol-qui-lumine",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          179
+        ],
+        "pages_imprimees": [
+          255
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "107dfc513a881e48aa5c2b7e7ce6b17e992a124ead354ebe7d010982d03a6da4"
+    },
+    "sanctoral-angelum-pacis-michael-ad-istam": {
+      "sourceId": "angelum-pacis-michael-ad-istam",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          305
+        ],
+        "pages_imprimees": [
+          387
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "e6885202559ce0c267aa60ee5858e5ccf032f60411c062512ca0ef345cd644fd"
+    },
+    "sanctoral-anglorum-iam-apostolus": {
+      "sourceId": "anglorum-iam-apostolus",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          287,
+          288
+        ],
+        "pages_imprimees": [
+          367,
+          368
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "0b266a221a170fa86e90981212fc285d40fcffd11019abbf628c5b2278f5c812"
+    },
+    "sanctoral-aptata-virgo-lampade": {
+      "sourceId": "aptata-virgo-lampade",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          181,
+          182
+        ],
+        "pages_imprimees": [
+          258,
+          259
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "ad16d20312380e7fd6972c12ef4477502e8920b601b1eec80d526c2c75956841"
+    },
+    "sanctoral-audit-tyrannus-anxius": {
+      "sourceId": "audit-tyrannus-anxius",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          342
+        ],
+        "pages_imprimees": [
+          424
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "4da1e490d0dc5bd6087ab1651d90a6f45d15891753141088ca81e786de2ef2ba"
+    },
+    "sanctoral-aurora-velut-fulgida": {
+      "sourceId": "aurora-velut-fulgida",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          276
+        ],
+        "pages_imprimees": [
+          356
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "15dd46581cb233b3590c65cd3a23b1e445da204bcf6c6eff229a8b783b42b290"
+    },
+    "sanctoral-ave-maris-stella-fetes": {
+      "sourceId": "ave-maris-stella-fetes",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          154,
+          155
+        ],
+        "pages_imprimees": [
+          226,
+          227
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "3988ccd573b747a881b9d63d1fc2740b2c45e57fdc30369415dc331dc238e496"
+    },
+    "sanctoral-ave-maris-stella-memoires": {
+      "sourceId": "ave-maris-stella-memoires",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          154,
+          155
+        ],
+        "pages_imprimees": [
+          226,
+          227
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "0f3d57e3466f80f82961f382db4518c96828ea3e6442bef4ea6cc4b3d7bc4c0f"
+    },
+    "sanctoral-ave-maris-stella-solennites": {
+      "sourceId": "ave-maris-stella-solennites",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          154,
+          155
+        ],
+        "pages_imprimees": [
+          226,
+          227
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "ec20b83031c58da698e12a57c82d3844f0873cb401f9783d2a12df4b16dca079"
+    },
+    "sanctoral-beate-martyr-prospera": {
+      "sourceId": "beate-martyr-prospera",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          165
+        ],
+        "pages_imprimees": [
+          239
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "6a9e5439a7f498b960f546ebf665f9ff2653206a2170c41e41474731f06fae2f"
+    },
+    "sanctoral-bernarde-gemma-caelitum": {
+      "sourceId": "bernarde-gemma-caelitum",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          278,
+          279
+        ],
+        "pages_imprimees": [
+          358,
+          359
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "ea3bd6cd48e381d390c202e6868d2285652f0c19b7320fb8002e9180a998f14b"
+    },
+    "sanctoral-captator-olim-piscium": {
+      "sourceId": "captator-olim-piscium",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          329,
+          330
+        ],
+        "pages_imprimees": [
+          411,
+          412
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "1f472c97c2e0d8b8789fbbf0d6eb6a93d472a210f3a6fad3e2c3db1cd00186a7"
+    },
+    "sanctoral-christe-caelorum-habitator-alme": {
+      "sourceId": "christe-caelorum-habitator-alme",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          320
+        ],
+        "pages_imprimees": [
+          402
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "aa3a2ff9b24a0fda01d93890067280f85559ee503d1c5cf992b45f9cd0192d6e"
+    },
+    "sanctoral-christe-cunctorum-dominator-alme": {
+      "sourceId": "christe-cunctorum-dominator-alme",
+      "strophesNotees": [
+        1,
+        2
+      ],
+      "nonNotees": [
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          148,
+          149
+        ],
+        "pages_imprimees": [
+          219,
+          220
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "f8915bdf15c314bfefa07d508f161f161b3ddc5b512d10fab522558e3bee8745"
+    },
+    "sanctoral-christe-pastorum-caput-atque-princeps-eveque": {
+      "sourceId": "christe-pastorum-caput-atque-princeps-eveque",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          171,
+          172
+        ],
+        "pages_imprimees": [
+          246,
+          247
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "d5e48ebebc1ad041264aa470cc0e6ea61229b4fceebbde7ff34c2febb532471a"
+    },
+    "sanctoral-christe-pastorum-caput-atque-princeps-pape": {
+      "sourceId": "christe-pastorum-caput-atque-princeps-pape",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          171,
+          172
+        ],
+        "pages_imprimees": [
+          246,
+          247
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "d5e48ebebc1ad041264aa470cc0e6ea61229b4fceebbde7ff34c2febb532471a"
+    },
+    "sanctoral-christe-pastorum-caput-atque-princeps-pretre": {
+      "sourceId": "christe-pastorum-caput-atque-princeps-pretre",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          171,
+          172
+        ],
+        "pages_imprimees": [
+          246,
+          247
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "d5e48ebebc1ad041264aa470cc0e6ea61229b4fceebbde7ff34c2febb532471a"
+    },
+    "sanctoral-christe-redemptor-omnium-toussaint": {
+      "sourceId": "christe-redemptor-omnium-toussaint",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          318,
+          319
+        ],
+        "pages_imprimees": [
+          400,
+          401
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "deba9b11ef49bda5b968ab25cbecfb07ddca98a68de1f4ba82fc114765ef3da9"
+    },
+    "sanctoral-christus-est-vita-veniens-in-orbem": {
+      "sourceId": "christus-est-vita-veniens-in-orbem",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          336,
+          337
+        ],
+        "pages_imprimees": [
+          418,
+          419
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "2e99e83a9d0a38d7c05ee81b8e74a5b511c1079c72a0ec1429399d338b8e9ba8"
+    },
+    "sanctoral-claro-paschali-gaudio": {
+      "sourceId": "claro-paschali-gaudio",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          158
+        ],
+        "pages_imprimees": [
+          231
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "bfb53add015463ce889100b5be553d95e8fc0f8a422475b25b3f31b4210b096a"
+    },
+    "sanctoral-cohors-beata-seraphim": {
+      "sourceId": "cohors-beata-seraphim",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          339,
+          340
+        ],
+        "pages_imprimees": [
+          421,
+          422
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "7f0ff0267b9e8b86cf4fe17841db0d02ee7267586e70185740b60c6eb5ffbecb"
+    },
+    "sanctoral-commune-vos-apostoli": {
+      "sourceId": "commune-vos-apostoli",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          317
+        ],
+        "pages_imprimees": [
+          399
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "9c71548c54e51ca8cdeae0cc04184560846b8bab16ac46a96fc35897d4d013d9"
+    },
+    "sanctoral-custodes-hominum-psallimus-angelos": {
+      "sourceId": "custodes-hominum-psallimus-angelos",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          310
+        ],
+        "pages_imprimees": [
+          392
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "9dc31aeef74a67484800abb7dc2f55cc757e9a11c4c842974570dd5ceb8c9dbb"
+    },
+    "sanctoral-deus-tuorum-militum": {
+      "sourceId": "deus-tuorum-militum",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          168,
+          169
+        ],
+        "pages_imprimees": [
+          242,
+          243
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "034cfec8e8da5a9e6145e944b4d48781e4d76a2f9e06daa1fcff9fb80ee8d2fb"
+    },
+    "sanctoral-doctor-aeternus-coleris-piusque": {
+      "sourceId": "doctor-aeternus-coleris-piusque",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          178,
+          179
+        ],
+        "pages_imprimees": [
+          254,
+          255
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "8a0b061e65134d2758e953a15a956a9191a2acfe67d50a4a07c00a50efcb4c76"
+    },
+    "sanctoral-eia-mater-fons-amoris": {
+      "sourceId": "eia-mater-fons-amoris",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          298,
+          299
+        ],
+        "pages_imprimees": [
+          378,
+          379
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "acf19f1970f5b499923b471e8b3f3c31f02c5892d9317d0977ce68a205e317d1"
+    },
+    "sanctoral-eia-mater-fons-amoris-hii": {
+      "sourceId": "eia-mater-fons-amoris-hii",
+      "strophesNotees": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "nonNotees": [],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          298,
+          299
+        ],
+        "pages_imprimees": [
+          378,
+          379
+        ],
+        "note": "Mélodie principale entièrement notée dans le PDF; Amen final séparé."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "9e49e336cb5dbcaa25b711b56367e5e179134e34afb619f4a86863353acf7a4f"
+    },
+    "sanctoral-exsultet-caelum-laudibus": {
+      "sourceId": "exsultet-caelum-laudibus",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          159
+        ],
+        "pages_imprimees": [
+          232
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "095a4d9f58756870624bd696d9af0833a1e278160ec16f239cb348165e9c4076"
+    },
+    "sanctoral-festiva-canimus-laude-hieronymum": {
+      "sourceId": "festiva-canimus-laude-hieronymum",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          306,
+          307
+        ],
+        "pages_imprimees": [
+          388,
+          389
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "fb9f2afc33a07b7f7f7e1db23ece69269744440b1aff47f9132c12084ca91131"
+    },
+    "sanctoral-festiva-vos-archangeli": {
+      "sourceId": "festiva-vos-archangeli",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF et photographies fournis)",
+        "pages_imprimees": [
+          384,
+          385
+        ],
+        "pages_pdf": [],
+        "note": "Photographies p. imprimées 384–385, intégralité du texte et du modèle musical. Renvoi visuel indépendant à la même mélodie H.III, imprimée p.390 / PDF308.",
+        "photographiesFournies": true
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "83d4b01f032d9820c77a1278641fae32c435c2531d317e018770320ffb5b098a"
+    },
+    "sanctoral-festum-celebre-martyris": {
+      "sourceId": "festum-celebre-martyris",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          336
+        ],
+        "pages_imprimees": [
+          418
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "10ba4955df718fa24b21288a26b10f905d450d912058258fd1e7eff5cbfb077b"
+    },
+    "sanctoral-fortem-piumque-praesulem": {
+      "sourceId": "fortem-piumque-praesulem",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          330,
+          331
+        ],
+        "pages_imprimees": [
+          412,
+          413
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "e449b2e4482a2d48ac5ddd132a527977a856656b1032e595c7e7e5912b6c0888"
+    },
+    "sanctoral-fulget-in-caelis-celebris-sacerdos": {
+      "sourceId": "fulget-in-caelis-celebris-sacerdos",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          284,
+          285
+        ],
+        "pages_imprimees": [
+          364,
+          365
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "881682eeecf51e554eac12329abc74cbb41964a41a6b897623be253f456360be"
+    },
+    "sanctoral-gaudium-mundi-nova-stella-caeli": {
+      "sourceId": "gaudium-mundi-nova-stella-caeli",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          274,
+          275
+        ],
+        "pages_imprimees": [
+          354,
+          355
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "8db1a4e8fbcdaffbb072e10b0a82d768d275da4959cf73cf7226aa5862c3eef8"
+    },
+    "sanctoral-haec-femina-laudabilis": {
+      "sourceId": "haec-femina-laudabilis",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          187
+        ],
+        "pages_imprimees": [
+          265
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "2dad481f1b3a5543cd288dfbb6df2d077632328cf8d7a8fac65257e74e9e140d"
+    },
+    "sanctoral-hymnum-canentes-martyrum": {
+      "sourceId": "hymnum-canentes-martyrum",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          341
+        ],
+        "pages_imprimees": [
+          423
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "c208a646dd6752eab94dc7145b351543f55015cc567a054ef5c1b4353b113f16"
+    },
+    "sanctoral-iam-bone-pastor": {
+      "sourceId": "iam-bone-pastor",
+      "strophesNotees": [
+        1,
+        2
+      ],
+      "nonNotees": [
+        3
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF et photo fournis)",
+        "pages_pdf": [
+          326
+        ],
+        "pages_imprimees": [
+          408
+        ],
+        "note": "Photo complète p.408, collation avec PDF326 tronqué",
+        "photographiesFournies": true
+      },
+      "editorialAdaptations": [
+        {
+          "numero": 2,
+          "preuve": {
+            "kind": "split-neume-hypermeter",
+            "sourceStrophe": 1,
+            "verse": 1,
+            "sourceGroup": "dfd",
+            "adaptedGroups": [
+              "d",
+              "fd"
+            ],
+            "sourceNoteCount": 82,
+            "adaptedNoteCount": 82,
+            "pitchSequenceIdentical": true,
+            "note": "Répartition éditoriale proposée pour l’hypermètre Doctor egrégie ; la source n’imprime que la première strophe."
+          }
+        }
+      ],
+      "sourceGabcSha256": "7bfe14137663062bbb631428f8e683b2688dc6e6337092978237eff2c774506a"
+    },
+    "sanctoral-iesu-corona-celsior": {
+      "sourceId": "iesu-corona-celsior",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          183
+        ],
+        "pages_imprimees": [
+          261
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "385d95f1ab794dbc7a09dbc805cc119411d157f1692455fd9958d55169b68b4d"
+    },
+    "sanctoral-iesu-corona-virginum": {
+      "sourceId": "iesu-corona-virginum",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          182
+        ],
+        "pages_imprimees": [
+          259
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "0ad004635db3737ff60dc2b30240d7240f3eb607b53cb28437bde2661080b9d2"
+    },
+    "sanctoral-iesu-redemptor-omnium-communs": {
+      "sourceId": "iesu-redemptor-omnium-communs",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          185
+        ],
+        "pages_imprimees": [
+          263
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "d0561c64c67b6d1dfc743c683928121fb2cb9fdc4f7d069a36094604495f08df"
+    },
+    "sanctoral-immensae-rex-potentiae": {
+      "sourceId": "immensae-rex-potentiae",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          198,
+          199
+        ],
+        "pages_imprimees": [
+          276,
+          277
+        ],
+        "note": "P199 imprimé : qui nunc exútus (exúta, exúti). Féminin adapté quæ pour accord grammatical ; le texte de base masculin est exact."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "47555e9405983f8c79829b02e479d96869b5b6f71e665d21a875587d2d203e93"
+    },
+    "sanctoral-immensae-rex-potentiae-defunte": {
+      "sourceId": "immensae-rex-potentiae-defunte",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          198,
+          199
+        ],
+        "pages_imprimees": [
+          276,
+          277
+        ],
+        "note": "P199 imprimé : qui nunc exútus (exúta, exúti). Féminin adapté quæ pour accord grammatical ; le texte de base masculin est exact.",
+        "variant": "Texte et traduction alternatifs imprimés, p. 277"
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "47555e9405983f8c79829b02e479d96869b5b6f71e665d21a875587d2d203e93"
+    },
+    "sanctoral-immensae-rex-potentiae-defunts": {
+      "sourceId": "immensae-rex-potentiae-defunts",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          198,
+          199
+        ],
+        "pages_imprimees": [
+          276,
+          277
+        ],
+        "note": "P199 imprimé : qui nunc exútus (exúta, exúti). Féminin adapté quæ pour accord grammatical ; le texte de base masculin est exact.",
+        "variant": "Texte et traduction alternatifs imprimés, p. 277"
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "47555e9405983f8c79829b02e479d96869b5b6f71e665d21a875587d2d203e93"
+    },
+    "sanctoral-in-caelesti-collegio": {
+      "sourceId": "in-caelesti-collegio",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          311
+        ],
+        "pages_imprimees": [
+          393
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "fe0f215458be07441804d551fa66835fd35508413db86e834691da01e8f4da82"
+    },
+    "sanctoral-inclitos-christi-famulos-canamus": {
+      "sourceId": "inclitos-christi-famulos-canamus",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          186
+        ],
+        "pages_imprimees": [
+          264
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "646dbf13c0e3479ab309e51b5d2d6289f96e9efb616e153a9adeec94b4246a9b"
+    },
+    "sanctoral-inclitus-rector-pater-atque-prudens-eveque": {
+      "sourceId": "inclitus-rector-pater-atque-prudens-eveque",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          173,
+          174
+        ],
+        "pages_imprimees": [
+          248,
+          249
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "4f115ee3331b95fdad3327605dc7d1560d6ccd22c852ff77676f8b639b4ab4e4"
+    },
+    "sanctoral-inclitus-rector-pater-atque-prudens-pape": {
+      "sourceId": "inclitus-rector-pater-atque-prudens-pape",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          173,
+          174
+        ],
+        "pages_imprimees": [
+          248,
+          249
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "4f115ee3331b95fdad3327605dc7d1560d6ccd22c852ff77676f8b639b4ab4e4"
+    },
+    "sanctoral-inclitus-rector-pater-atque-prudens-pretre": {
+      "sourceId": "inclitus-rector-pater-atque-prudens-pretre",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          173,
+          174
+        ],
+        "pages_imprimees": [
+          248,
+          249
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "4f115ee3331b95fdad3327605dc7d1560d6ccd22c852ff77676f8b639b4ab4e4"
+    },
+    "sanctoral-iste-confessor-domini-sacratus-martin": {
+      "sourceId": "iste-confessor-domini-sacratus-martin",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          324,
+          325
+        ],
+        "pages_imprimees": [
+          406,
+          407
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "3a60770b11eeaf4eefd0ffaa0fc0846c156005f5c142a152383c235047a55262"
+    },
+    "sanctoral-laeti-colentes-famulum": {
+      "sourceId": "laeti-colentes-famulum",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          193
+        ],
+        "pages_imprimees": [
+          271
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "5f82c30b94fc5fdcde9e8f9b7222a32c9f3e8881ab705346571c5ace2c5fbec2"
+    },
+    "sanctoral-laude-te-cives-superi-coronant": {
+      "sourceId": "laude-te-cives-superi-coronant",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          291
+        ],
+        "pages_imprimees": [
+          371
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "17a79c528e6d786a5d9c7c641ef6cd0c98f716fa5254de48d66539bc15c95e82"
+    },
+    "sanctoral-lignum-crucis-mirabile": {
+      "sourceId": "lignum-crucis-mirabile",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          293,
+          294
+        ],
+        "pages_imprimees": [
+          373,
+          374
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "281b2f8fd2df07c76f4c8c8eaa33265cb542ef36daed52faa29a1fd6dc774aca"
+    },
+    "sanctoral-maria-quae-mortalium": {
+      "sourceId": "maria-quae-mortalium",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          151
+        ],
+        "pages_imprimees": [
+          222
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "a7105776fb677b025178d0ee35818f4a78f42df3b981ef7913ad7c52135eeb3b"
+    },
+    "sanctoral-martine-par-apostolis": {
+      "sourceId": "martine-par-apostolis",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          323
+        ],
+        "pages_imprimees": [
+          405
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "be1afad5daff991d7892a685ca1b771032fd8bd7d4ba99440a51456bc79f10e7"
+    },
+    "sanctoral-martyr-dei": {
+      "sourceId": "martyr-dei",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          167
+        ],
+        "pages_imprimees": [
+          241
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "f0fed41f0a4469acb7ca580b92368129aa4b6872ffe0fd940993b6ecd098438e"
+    },
+    "sanctoral-mole-gravati-criminum": {
+      "sourceId": "mole-gravati-criminum",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          282
+        ],
+        "pages_imprimees": [
+          362
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "c7b40a8c70656ba92c25b1115e29799c5c7ce8db70b496dd76cd154f862fc4b3"
+    },
+    "sanctoral-nobilem-christi-famulam": {
+      "sourceId": "nobilem-christi-famulam",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          188,
+          189
+        ],
+        "pages_imprimees": [
+          266,
+          267
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "ae3b2fd6cb25cb652b68b109b36545eaa79614f2804867854fcb65d1fc0fbade"
+    },
+    "sanctoral-o-castitatis-signifer": {
+      "sourceId": "o-castitatis-signifer",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          167,
+          168
+        ],
+        "pages_imprimees": [
+          241,
+          242
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "11c8cc15616132a034b01b3b1974ea1d4d02d1bc66f8eba93b58756d411b5c27"
+    },
+    "sanctoral-o-christe-flos-convallium": {
+      "sourceId": "o-christe-flos-convallium",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          166
+        ],
+        "pages_imprimees": [
+          240
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "bee07b754f580661a05ba1d532c06213b44e20501509a18f68ebf8082824583f"
+    },
+    "sanctoral-o-gloriosa-domina": {
+      "sourceId": "o-gloriosa-domina",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          153
+        ],
+        "pages_imprimees": [
+          225
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "09d61328ff2e06d3b6f504a85620c4f1497cd2717f6adf63838d06f028cdf097"
+    },
+    "sanctoral-o-quam-glorifica-luce-coruscas": {
+      "sourceId": "o-quam-glorifica-luce-coruscas",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          281
+        ],
+        "pages_imprimees": [
+          361
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "81ce458fa7ac06f92d0550dbaf7084cd769ea214624eeb8300445ed5862db136"
+    },
+    "sanctoral-o-redemptoris-pietas-colenda": {
+      "sourceId": "o-redemptoris-pietas-colenda",
+      "strophesNotees": [
+        1,
+        2
+      ],
+      "nonNotees": [
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          191,
+          192
+        ],
+        "pages_imprimees": [
+          269,
+          270
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "eb48986dd54832f546eb0dd22c611f6f23c649af6aafa5760803256d1340738a"
+    },
+    "sanctoral-o-sancta-mundi-domina": {
+      "sourceId": "o-sancta-mundi-domina",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          289
+        ],
+        "pages_imprimees": [
+          369
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "115665d24a1118a3dec45006aba188e9eabb54ea7d23a015dd19c883ffa815d4"
+    },
+    "sanctoral-o-sempiternae-curiae": {
+      "sourceId": "o-sempiternae-curiae",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          157
+        ],
+        "pages_imprimees": [
+          230
+        ],
+        "note": "En Carême et au temps pascal, hymnes propres."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "15ca2e1dd4a74f7f0536131ed0d48df9ea7976d1a98c53e9abf4c0badcc66117"
+    },
+    "sanctoral-orbis-patrator-optime": {
+      "sourceId": "orbis-patrator-optime",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          309
+        ],
+        "pages_imprimees": [
+          391
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "84e6c57b37a01748681235716fcf159f45ea20b6cee3c4f6092a4d032451165a"
+    },
+    "sanctoral-plausibus-luca-canimus-triumphum": {
+      "sourceId": "plausibus-luca-canimus-triumphum",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          315,
+          316
+        ],
+        "pages_imprimees": [
+          397,
+          398
+        ],
+        "note": "P398 collationnée sur photographie complète fournie par Armand.",
+        "photographiesFournies": true
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "1ccce794c95b2a4bb1bc929ba1fb333da618bb546c1260bc00343480f7be736f"
+    },
+    "sanctoral-praecessor-almus-gratiae": {
+      "sourceId": "praecessor-almus-gratiae",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          286
+        ],
+        "pages_imprimees": [
+          366
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "da70e962d3336f3ebbd2f4893540aaade24c46b05c5a67c3b2e235df5161d740"
+    },
+    "sanctoral-praeclara-custos-virginum": {
+      "sourceId": "praeclara-custos-virginum",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          334
+        ],
+        "pages_imprimees": [
+          416
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "31a62d5c9ec591522142774945f21478bb041766ce01aad8f56b16571502af06"
+    },
+    "sanctoral-praeclara-qua-tu-gloria": {
+      "sourceId": "praeclara-qua-tu-gloria",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          302,
+          303
+        ],
+        "pages_imprimees": [
+          382,
+          383
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "101ac54c3a6ec7ee3e34a59e6a84db7ad0df4bffcc399430ded50cf6663c0fef"
+    },
+    "sanctoral-propre-01-21-agnes-beatae-virginis": {
+      "sourceId": "propre-01-21-agnes-beatae-virginis",
+      "strophesNotees": [
+        1,
+        2,
+        3
+      ],
+      "nonNotees": [
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          203
+        ]
+      },
+      "editorialAdaptations": [
+        {
+          "numero": 2,
+          "preuve": {
+            "kind": "split-neume-hypermeter",
+            "verse": 1,
+            "sourceGroup": "gh",
+            "adaptedGroups": [
+              "g",
+              "h"
+            ],
+            "sourcePitchCount": 45,
+            "adaptedNoteCount": 45,
+            "why": "Le pes gh de la sixième position est ouvert entre ri et o de martýrio. Les deux voyelles restent articulées, la montée est conservée ; le mot fu-it reste dissyllabique. Aucune synizèse attestée par l’édition. Préférable à ouvrir le clivis fd plus tôt, qui déplacerait encore l’accent de martýrio.",
+            "sourceModel": "propre-01-21-agnes-beatae-virginis"
+          }
+        },
+        {
+          "numero": 3,
+          "preuve": {
+            "kind": "split-neume-hypermeter",
+            "verse": 2,
+            "sourceGroup": "hg",
+            "adaptedGroups": [
+              "h",
+              "g"
+            ],
+            "sourcePitchCount": 45,
+            "adaptedNoteCount": 45,
+            "why": "La clivis hg est répartie sur les deux syllabes de tædis : tæ reçoit la note supérieure, dis la résolution inférieure. Có de cógitur conserve le pes hi et la finale tur la note pointée. L’accent de adolére reste sur lé, même si la mélodie présente un sommet sur re ; aucune retouche de hauteur.",
+            "sourceModel": "propre-01-21-agnes-beatae-virginis"
+          }
+        }
+      ],
+      "sourceGabcSha256": "9be0044223a102db07d3976893e311be6c984cf635a871173255568eec2d06c5"
+    },
+    "sanctoral-propre-01-21-igne-divini-radians-amoris": {
+      "sourceId": "propre-01-21-igne-divini-radians-amoris",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          202
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "d9ebf2084556512bd3c6e4c050b1711489771c8f913550839dbd50831607011f"
+    },
+    "sanctoral-propre-01-25-excelsam-pauli-gloriam": {
+      "sourceId": "propre-01-25-excelsam-pauli-gloriam",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          206,
+          207
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "e42b776a5f88ade873c0498842ef675d31983830c02202f419312cc704d1bc6c"
+    },
+    "sanctoral-propre-01-25-pressi-malorum-pondere": {
+      "sourceId": "propre-01-25-pressi-malorum-pondere",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          204,
+          205
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "2dc8fc8a549c86b2c0b7b4e666a4473fe6ba944bdeca67abb0d9a2db3bda9b34"
+    },
+    "sanctoral-propre-02-02-adorna-sion-thalamum": {
+      "sourceId": "propre-02-02-adorna-sion-thalamum",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          210
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "bea526535a00c858e56c38c895c577ecdfbdedfda39544042107fc5134de03fc"
+    },
+    "sanctoral-propre-02-02-legis-sacratae-sanctis-caeremoniis": {
+      "sourceId": "propre-02-02-legis-sacratae-sanctis-caeremoniis",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          208,
+          209
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "ef15e05ef0e524365e2c6473b3ca602ad300e37c114350a4fb3039b4ee1c3347"
+    },
+    "sanctoral-propre-02-02-quod-chorus-vatum": {
+      "sourceId": "propre-02-02-quod-chorus-vatum",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          211
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "47a86b4c05d274a07e406616563bf7bb08accfbde1e216b414e4b7129484951e"
+    },
+    "sanctoral-propre-02-22-divina-vox-te-deligit": {
+      "sourceId": "propre-02-22-divina-vox-te-deligit",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          214,
+          215
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "683593d0d2150880a293877c68fbe064360fc4a6ccb44694e83a3fd8f5ba5428"
+    },
+    "sanctoral-propre-02-22-iam-bone-pastor": {
+      "sourceId": "propre-02-22-iam-bone-pastor",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        3
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF et photo fournis)",
+        "pages_pdf": [
+          326
+        ],
+        "pages_imprimees": [
+          408
+        ],
+        "note": "Photo complète p.408, collation avec PDF326 tronqué",
+        "photographiesFournies": true,
+        "referencePages": [
+          212
+        ],
+        "reference": "Renvoi imprimé explicite aux strophes 1, 3"
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "3f5026edea2f80a9e0993e57d6bc2dda2bcdb2f29046c050a69974dec72bd8e1"
+    },
+    "sanctoral-propre-02-22-petrus-beatus-catenarum-laqueos": {
+      "sourceId": "propre-02-22-petrus-beatus-catenarum-laqueos",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          213
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "92097b11e6f1bc6966f325bdf26b545cf82e1805f983ffe0bdb73ef4aec97219"
+    },
+    "sanctoral-propre-03-19-clitum-ioseph-decus": {
+      "sourceId": "propre-03-19-clitum-ioseph-decus",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          218,
+          219
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "a98bff7e270e6ccb646da5b6d28571bb6012b1321e96a22ccc57126ece02b8d9"
+    },
+    "sanctoral-propre-03-19-iste-quem-laeti-colimus": {
+      "sourceId": "propre-03-19-iste-quem-laeti-colimus",
+      "strophesNotees": [
+        1,
+        2
+      ],
+      "nonNotees": [
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          217,
+          218
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "7a14edfe910671384efaf3d4494f2fc0a43c98cb3227d5048e7c0b40210ba5ca"
+    },
+    "sanctoral-propre-03-19-te-ioseph-celebrent": {
+      "sourceId": "propre-03-19-te-ioseph-celebrent",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          216,
+          217
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "75f35e03ba10b624e4569e57717a485b19829aeb4b5a360f305499fd33589f8e"
+    },
+    "sanctoral-propre-03-25-agnoscat-omne-sculum": {
+      "sourceId": "propre-03-25-agnoscat-omne-sculum",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          220
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "6347b5ead7c9c0454ee081034c68ec30728aadd94322a6ef0a4c35210dad104d"
+    },
+    "sanctoral-propre-03-25-o-lux-salutis-nuntia": {
+      "sourceId": "propre-03-25-o-lux-salutis-nuntia",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          222,
+          223
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "c2a3359d7e08bfd30e0a4ba488673dc2db7ab3c0d7ba7cc300e2469a9472f5cb"
+    },
+    "sanctoral-propre-04-25-mentibus-laetis-tua-festa-marce": {
+      "sourceId": "propre-04-25-mentibus-laetis-tua-festa-marce",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          226
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "e5684400953db2761ec1c184926e9d1de4a1c626c3f26da2b6747f9d234a4e62"
+    },
+    "sanctoral-propre-04-25-o-vir-beate-apostolis-comes": {
+      "sourceId": "propre-04-25-o-vir-beate-apostolis-comes",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          225
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "d14b125de9f85732b4ca69c5b413a2ad1f22087330ed58ceff26cda461b94e82"
+    },
+    "sanctoral-propre-04-29-te-catharina-maximis": {
+      "sourceId": "propre-04-29-te-catharina-maximis",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          228,
+          229
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "d4e28c1dc01780e59e36acbeb3a675d0aee62d49d6e12008a5884b74fc7f4390"
+    },
+    "sanctoral-propre-04-29-virgo-prudentum-comitata-coetum": {
+      "sourceId": "propre-04-29-virgo-prudentum-comitata-coetum",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          227,
+          228
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "fffaf5f68726b2bd84447e9b8c6a38baaa7c83b41cc53289071bf2ad01ede549"
+    },
+    "sanctoral-propre-05-01-aurora-solis-nuntia": {
+      "sourceId": "propre-05-01-aurora-solis-nuntia",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          231
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "8b8705a04f79ec68522633bcfc2a64c2814f8ea2a999a15eaf4ebb39ffc14d16"
+    },
+    "sanctoral-propre-05-01-te-pater-ioseph-opifex-colende": {
+      "sourceId": "propre-05-01-te-pater-ioseph-opifex-colende",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          230,
+          231
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "65857bd5a1f672254f011ca76eac02b9a936c33026db1287f7b20a7957bc3628"
+    },
+    "sanctoral-propre-05-03-philippe-summae-honoribus": {
+      "sourceId": "propre-05-03-philippe-summae-honoribus",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          232,
+          233
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "7d3f4165076670742239a011003a08fcad03e4b410515a1f75ebeef63b94303d"
+    },
+    "sanctoral-propre-05-14-matthia-sacratissimo": {
+      "sourceId": "propre-05-14-matthia-sacratissimo",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          233,
+          234
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "d43851eb9fd7dbe5a885a08ca6085b4efeb01966a579398fafbaf6b345c28915"
+    },
+    "sanctoral-propre-05-31-concito-gressu-petis-alta-montis": {
+      "sourceId": "propre-05-31-concito-gressu-petis-alta-montis",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          238,
+          239
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "4b9622b51eafc0f73e42c30a655e4862646a35e7b419265acf5a4a25de821a3c"
+    },
+    "sanctoral-propre-05-31-veni-praecelsa-domina": {
+      "sourceId": "propre-05-31-veni-praecelsa-domina",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          236
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "84ffa0b0f947771f7bc917309084d0b554e769d3cfd6535b047357ec7ac6b701"
+    },
+    "sanctoral-propre-05-31-veniens-mater-inclita": {
+      "sourceId": "propre-05-31-veniens-mater-inclita",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          237
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "bd6b1eaa75db0656431616380c0bb7fd3f876406a999f5c2340af2f2a3d80d1d"
+    },
+    "sanctoral-propre-06-11-barnabe-clarum-colimus-tropum": {
+      "sourceId": "propre-06-11-barnabe-clarum-colimus-tropum",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          240,
+          241
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "7f0cf10c54088a6b7f7f89691dbf245d426436a978b4535927d2af3e6a1c1876"
+    },
+    "sanctoral-propre-06-24-antra-deserti-teneris-sub-annis": {
+      "sourceId": "propre-06-24-antra-deserti-teneris-sub-annis",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          244,
+          245
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "0e9fb0a10e4151dc918bb81e5ab5f7261135c3ca3c04d497c478027b51eab62f"
+    },
+    "sanctoral-propre-06-24-ut-queant-laxis": {
+      "sourceId": "propre-06-24-ut-queant-laxis",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          242,
+          243
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "00771a8e3eb9bbe811cea69553b553967e11029662ced4ffbc74aa445de0bd7c"
+    },
+    "sanctoral-propre-06-29-apostolorum-passio": {
+      "sourceId": "propre-06-29-apostolorum-passio",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          249,
+          250
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "1415a39c45a108902aecab0f8cea56662b90cc8c391ded3bdbe2541af15c79ec"
+    },
+    "sanctoral-propre-06-29-aurea-luce-et-decore-roseo": {
+      "sourceId": "propre-06-29-aurea-luce-et-decore-roseo",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          246,
+          247
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "de9781a695ceb3bb375baee3b400358fab75f48dfbe298174d8979a3481e8d61"
+    },
+    "sanctoral-propre-06-29-felix-per-omnes-festum-mundi-cardines": {
+      "sourceId": "propre-06-29-felix-per-omnes-festum-mundi-cardines",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          248
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "9adc6e34cb06419a37842d6f763762860df91c7b3ad2d56e48d3598655e611aa"
+    },
+    "sanctoral-propre-06-29-o-roma-felix": {
+      "sourceId": "propre-06-29-o-roma-felix",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          250,
+          251
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "d8584685fb21d0d5d2e12ed7a5915d98380bb65ef243d006a5617917bee8d5ca"
+    },
+    "sanctoral-propre-07-03-qui-luce-splendes-ordinis": {
+      "sourceId": "propre-07-03-qui-luce-splendes-ordinis",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          251,
+          252
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "5f09da59833432c4094ed4a146471c494d75b54f7614bbf89549d774a37d702e"
+    },
+    "sanctoral-propre-07-11-inter-aeternas-superum-coronas": {
+      "sourceId": "propre-07-11-inter-aeternas-superum-coronas",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          254
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "b506c2520853a5c682e74e0c2d4baff3e118a92f70e84814c8e69bf8f658a473"
+    },
+    "sanctoral-propre-07-11-legifer-prudens-venerande-doctor": {
+      "sourceId": "propre-07-11-legifer-prudens-venerande-doctor",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          253
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "8b63264dd2280b0adf9c361aa0c1690a521ca81b7bac8a9c669e770e28f9d794"
+    },
+    "sanctoral-propre-07-22-magdalae-sidus-mulier-beata": {
+      "sourceId": "propre-07-22-magdalae-sidus-mulier-beata",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          256,
+          257
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "91c2b25a52a8e93e0f3d18bf3d4e8a5febdc12322b2f731388a023150e833075"
+    },
+    "sanctoral-propre-07-25-te-nostra-laetis-laudibus": {
+      "sourceId": "propre-07-25-te-nostra-laetis-laudibus",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          258,
+          259
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "3321ae4570490024df23afd92c5bb4dbe5e65316692be06c70b756616930add1"
+    },
+    "sanctoral-propre-07-26-dum-tuas-festo": {
+      "sourceId": "propre-07-26-dum-tuas-festo",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          261
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "483c7d6faddd6f5321435e8817bcfdb79dff0da4bff0e5c913be2f736466f7c6"
+    },
+    "sanctoral-propre-07-26-nocti-succedit-lucifer": {
+      "sourceId": "propre-07-26-nocti-succedit-lucifer",
+      "strophesNotees": [
+        1,
+        2
+      ],
+      "nonNotees": [
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          259,
+          260
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "f67704450125535d753594c42e0964c075f605daaa4141faf37383632d8069bd"
+    },
+    "sanctoral-propre-07-29-quas-tibi-laudes": {
+      "sourceId": "propre-07-29-quas-tibi-laudes",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          262,
+          263
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "8542f5cae4bb8e0c2649cf3d5474002a1fd45e07f7108a8d3366c3de632a6fac"
+    },
+    "sanctoral-propre-07-31-agnae-cohortis-principem": {
+      "sourceId": "propre-07-31-agnae-cohortis-principem",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          264,
+          265
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "e22e6f251e5d5b82a1882593e02b738e0d4fac4e3905f9bb93ee34aa8d23d23d"
+    },
+    "sanctoral-propre-08-06-caelestis-formam-gloriae": {
+      "sourceId": "propre-08-06-caelestis-formam-gloriae",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          266,
+          267
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "7dbf5cdfc788fbdff6143e125b01ff3a846af094b7d3dc2720ca242d77efadfa"
+    },
+    "sanctoral-propre-08-06-dulcis-iesu-memoria": {
+      "sourceId": "propre-08-06-dulcis-iesu-memoria",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          268
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "3be23c9870841580459e3c012f56e7c3cf2502e2b96373b3ec27fe5215e5dd9f"
+    },
+    "sanctoral-propre-08-06-o-nata-lux-de-lumine": {
+      "sourceId": "propre-08-06-o-nata-lux-de-lumine",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          269
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "d60cc2e341a94530151225667a48966a47a2117c10778d3188b81a28e8f37cc1"
+    },
+    "sanctoral-propre-08-08-novus-athleta-domini": {
+      "sourceId": "propre-08-08-novus-athleta-domini",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          270,
+          271
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "d5e1bb09bb9bc4d2e610a46c2fa9b195c49ac2be5c37837af96b06e4c607edd9"
+    },
+    "sanctoral-propre-08-10-in-martyris-laurentii": {
+      "sourceId": "propre-08-10-in-martyris-laurentii",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          271,
+          272
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "2b0ed264b80e5ab84d1dfe428eb725be9483885c109bface8b9144ae730823d8"
+    },
+    "sanctoral-propre-08-10-martyris-christi-colimus-triumphum": {
+      "sourceId": "propre-08-10-martyris-christi-colimus-triumphum",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          272,
+          273
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "79df8e9bc2b3c7f00f738a4116c9f6391a79419a044a00d357e8fc5e501a623e"
+    },
+    "sanctoral-quem-terra-pontus-aethera": {
+      "sourceId": "quem-terra-pontus-aethera",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          152
+        ],
+        "pages_imprimees": [
+          224
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "837560625897e5c089f7a64db5b4addae1c4b61b5e880b7e9d1389456211fc9f"
+    },
+    "sanctoral-qui-lacrimatus-lazarum-defunte-tierce": {
+      "sourceId": "qui-lacrimatus-lazarum-defunte-tierce",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          197,
+          198
+        ],
+        "pages_imprimees": [
+          275,
+          276
+        ],
+        "variant": "Texte et traduction alternatifs imprimés, p. 276",
+        "hourStrophes": [
+          1,
+          4,
+          5
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "d5ce136a210ad6677b8bcbc5735256c6012bc2ba28fa8fd17036219a044f83bc"
+    },
+    "sanctoral-qui-lacrimatus-lazarum-defunts-tierce": {
+      "sourceId": "qui-lacrimatus-lazarum-defunts-tierce",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          197,
+          198
+        ],
+        "pages_imprimees": [
+          275,
+          276
+        ],
+        "variant": "Texte et traduction alternatifs imprimés, p. 276",
+        "hourStrophes": [
+          1,
+          4,
+          5
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "d5ce136a210ad6677b8bcbc5735256c6012bc2ba28fa8fd17036219a044f83bc"
+    },
+    "sanctoral-qui-lacrimatus-lazarum-tierce": {
+      "sourceId": "qui-lacrimatus-lazarum-tierce",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          197,
+          198
+        ],
+        "pages_imprimees": [
+          275,
+          276
+        ],
+        "hourStrophes": [
+          1,
+          4,
+          5
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "d5ce136a210ad6677b8bcbc5735256c6012bc2ba28fa8fd17036219a044f83bc"
+    },
+    "sanctoral-qui-vivis-ante-saecula": {
+      "sourceId": "qui-vivis-ante-saecula",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          194
+        ],
+        "pages_imprimees": [
+          273
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "e23b9de18b7e46c9d1f7f38b4d943d64d701d3dc7da4da328ced38c2e2482896"
+    },
+    "sanctoral-qui-vivis-ante-saecula-defunte": {
+      "sourceId": "qui-vivis-ante-saecula-defunte",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          194
+        ],
+        "pages_imprimees": [
+          273
+        ],
+        "variant": "Texte et traduction alternatifs imprimés, p. 273"
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "e23b9de18b7e46c9d1f7f38b4d943d64d701d3dc7da4da328ced38c2e2482896"
+    },
+    "sanctoral-qui-vivis-ante-saecula-defunts": {
+      "sourceId": "qui-vivis-ante-saecula-defunts",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          194
+        ],
+        "pages_imprimees": [
+          273
+        ],
+        "variant": "Texte et traduction alternatifs imprimés, p. 273"
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "e23b9de18b7e46c9d1f7f38b4d943d64d701d3dc7da4da328ced38c2e2482896"
+    },
+    "sanctoral-regis-superni-nuntia": {
+      "sourceId": "regis-superni-nuntia",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          313
+        ],
+        "pages_imprimees": [
+          395
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "d90407e6889513e371c08a6be7895a3fb0647b0223c317b167e92dd4b768ec73"
+    },
+    "sanctoral-relucens-inter-principes": {
+      "sourceId": "relucens-inter-principes",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          283
+        ],
+        "pages_imprimees": [
+          363
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "024a6d8e405904914c00955ef63cad0ea5798dde2fd93055a7524f1ebc53c9d2"
+    },
+    "sanctoral-rerum-supremo-in-vertice": {
+      "sourceId": "rerum-supremo-in-vertice",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          280
+        ],
+        "pages_imprimees": [
+          360
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "df705b3973841272b681d1264e66e42ccc075626445411c205356e112a366e78"
+    },
+    "sanctoral-rex-gloriose-martyrum": {
+      "sourceId": "rex-gloriose-martyrum",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          161
+        ],
+        "pages_imprimees": [
+          235
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "023f582a090e4bc1dcd8b0c2f4139b26084a8e2aafc41a6cd7e80099e3abeabc"
+    },
+    "sanctoral-salve-crux-sancta-salve-mundi-gloria": {
+      "sourceId": "salve-crux-sancta-salve-mundi-gloria",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          292,
+          293
+        ],
+        "pages_imprimees": [
+          372,
+          373
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "29f1b2816a9a642c8d00f8052ac894382c0db15dc3e1cf816b1273274af22d7c"
+    },
+    "sanctoral-salve-mater-misericordiae-presentation": {
+      "sourceId": "salve-mater-misericordiae-presentation",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          327
+        ],
+        "pages_imprimees": [
+          409
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "de0c447a6a4521296f13a8e84f95fe89bc0890d0600d794fc1b2a050b3e3cac6"
+    },
+    "sanctoral-sanctorum-meritis": {
+      "sourceId": "sanctorum-meritis",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          163,
+          164
+        ],
+        "pages_imprimees": [
+          237,
+          238
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "fb410e883dc6a92600c0f375f3849493c194ffae943359c8e03693affae2e7b0"
+    },
+    "sanctoral-sanctorum-meritis-autre-ton": {
+      "sourceId": "sanctorum-meritis-autre-ton",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          163,
+          164
+        ],
+        "pages_imprimees": [
+          237,
+          238
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "6a68cb439c936f31d0beef5b3c91f38da258e094be7f8514134c1f10afab2253"
+    },
+    "sanctoral-solis-o-virgo-radiis-amicta": {
+      "sourceId": "solis-o-virgo-radiis-amicta",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          277
+        ],
+        "pages_imprimees": [
+          357
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "e87b149ec12e6374251c2b256ce328c63c17b39f41e172c32155b8af5c440601"
+    },
+    "sanctoral-spes-christe-nostrae-veniae": {
+      "sourceId": "spes-christe-nostrae-veniae",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          195,
+          197
+        ],
+        "pages_imprimees": [
+          274,
+          275
+        ],
+        "note": "P197 imprimé « cópore » : correction de la coquille évidente en « córpore », sans changement du nombre de syllabes. P196 doublon incomplet."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "4bd6e96c09351ff7670801a25fffbb21d384586f6e511db61ed22967764d549a"
+    },
+    "sanctoral-spes-christe-nostrae-veniae-defunte": {
+      "sourceId": "spes-christe-nostrae-veniae-defunte",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          195,
+          197
+        ],
+        "pages_imprimees": [
+          274,
+          275
+        ],
+        "note": "P197 imprimé « cópore » : correction de la coquille évidente en « córpore », sans changement du nombre de syllabes. P196 doublon incomplet.",
+        "variant": "Texte et traduction alternatifs imprimés, p. 275"
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "4bd6e96c09351ff7670801a25fffbb21d384586f6e511db61ed22967764d549a"
+    },
+    "sanctoral-spes-christe-nostrae-veniae-defunts": {
+      "sourceId": "spes-christe-nostrae-veniae-defunts",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          195,
+          197
+        ],
+        "pages_imprimees": [
+          274,
+          275
+        ],
+        "note": "P197 imprimé « cópore » : correction de la coquille évidente en « córpore », sans changement du nombre de syllabes. P196 doublon incomplet.",
+        "variant": "Texte et traduction alternatifs imprimés, p. 275"
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "4bd6e96c09351ff7670801a25fffbb21d384586f6e511db61ed22967764d549a"
+    },
+    "sanctoral-stabat-mater-dolorosa": {
+      "sourceId": "stabat-mater-dolorosa",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          295,
+          296,
+          297
+        ],
+        "pages_imprimees": [
+          375,
+          376,
+          377
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "6fd47585505bf3777be99d708df16f03b2b02266f82b2e7fe27dfa78e1fb5f99"
+    },
+    "sanctoral-stabat-mater-dolorosa-hii": {
+      "sourceId": "stabat-mater-dolorosa-hii",
+      "strophesNotees": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "nonNotees": [],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          295,
+          296,
+          297
+        ],
+        "pages_imprimees": [
+          375,
+          376,
+          377
+        ],
+        "note": "Mélodie principale entièrement notée dans le PDF; Amen final séparé."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "8b93d43a828960f151b710d77274bdd77a17640d4924ccd63f214297eb76e870"
+    },
+    "sanctoral-te-dicimus-praeconio": {
+      "sourceId": "te-dicimus-praeconio",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          332,
+          333
+        ],
+        "pages_imprimees": [
+          414,
+          415
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "06880b9e358af7e1d1a9df32132ea194b7edf1d899d1daef7e61c3c4abb0ec99"
+    },
+    "sanctoral-tibi-christe-splendor-patris": {
+      "sourceId": "tibi-christe-splendor-patris",
+      "strophesNotees": [
+        1,
+        2
+      ],
+      "nonNotees": [
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF et photographies fournis)",
+        "pages_imprimees": [
+          385,
+          386
+        ],
+        "pages_pdf": [
+          304
+        ],
+        "note": "Photographies des pages imprimées manquantes 384/385 fournies par Armand ; page 386 dans PDF304.",
+        "photographiesFournies": true
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "54c047de182d9833acb42d8949fcd7d36eff87b7014e5c9028ff235b3fa13f56"
+    },
+    "sanctoral-tristes-erant-apostoli": {
+      "sourceId": "tristes-erant-apostoli",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          160
+        ],
+        "pages_imprimees": [
+          233
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "7cd38596c6e858fa749ccc3f8cfd8cf83bb2d3629007e3afbbc324f40ab76b49"
+    },
+    "sanctoral-urbs-ierusalem-beata": {
+      "sourceId": "urbs-ierusalem-beata",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          146,
+          147
+        ],
+        "pages_imprimees": [
+          217,
+          218
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "ff2791041e8a71df4d8adddced7e4d668a7ab5604ed55e311349c901d745dbf3"
+    },
+    "sanctoral-vir-celse-forma-fulgida-virtutis-eveque": {
+      "sourceId": "vir-celse-forma-fulgida-virtutis-eveque",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          175,
+          176
+        ],
+        "pages_imprimees": [
+          250,
+          251
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "dd40bc27ff1759948c910a0c207cc48adc607b536f70125cc0529e1b017d60c7"
+    },
+    "sanctoral-vir-celse-forma-fulgida-virtutis-pape": {
+      "sourceId": "vir-celse-forma-fulgida-virtutis-pape",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          175,
+          176
+        ],
+        "pages_imprimees": [
+          250,
+          251
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "dd40bc27ff1759948c910a0c207cc48adc607b536f70125cc0529e1b017d60c7"
+    },
+    "sanctoral-vir-celse-forma-fulgida-virtutis-pretre": {
+      "sourceId": "vir-celse-forma-fulgida-virtutis-pretre",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          175,
+          176
+        ],
+        "pages_imprimees": [
+          250,
+          251
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "dd40bc27ff1759948c910a0c207cc48adc607b536f70125cc0529e1b017d60c7"
+    },
+    "sanctoral-virginis-proles-opifexque-matris": {
+      "sourceId": "virginis-proles-opifexque-matris",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          170
+        ],
+        "pages_imprimees": [
+          244
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "33426a53ca749b86f094c4660f4a8f4611a08369b6257a9be4511c3cb6e01180"
+    },
+    "sanctoral-virginis-virgo-venerande-custos": {
+      "sourceId": "virginis-virgo-venerande-custos",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          338,
+          339
+        ],
+        "pages_imprimees": [
+          420,
+          421
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "15fada6c94b9008880ef8841d5a250e640a1db3b9229bdad8c833f6a7c4d2161"
+    },
+    "sanctoral-virgo-virginum-praeclara": {
+      "sourceId": "virgo-virginum-praeclara",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          300,
+          301
+        ],
+        "pages_imprimees": [
+          380,
+          381
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "2f109a0357730bae45fe74654bb64367bd19718589fb5da3bdb92a7156dbf5d7"
+    },
+    "sanctoral-virgo-virginum-praeclara-hii": {
+      "sourceId": "virgo-virginum-praeclara-hii",
+      "strophesNotees": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "nonNotees": [],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          300,
+          301
+        ],
+        "pages_imprimees": [
+          380,
+          381
+        ],
+        "note": "Mélodie principale entièrement notée dans le PDF; Amen final séparé."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "d8f8f7cd7cb9f523537797f0e605fb94ac4b241ab1db890d96718fc3b2bebab1"
+    },
+    "sanctoral-angularis-fundamentum-sur-urbs-ierusalem-beata": {
+      "sourceId": "angularis-fundamentum-sur-urbs-ierusalem-beata",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          150
+        ],
+        "pages_imprimees": [
+          221
+        ],
+        "note": "Mélodie de l’hymne Urbs Ierúsalem ci-dessus, p. 217."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "99b4c825291d1b05d0a48dc5c6dd3425e6ef46a9133e080fde464419a564e5ee"
+    },
+    "sanctoral-beata-caeli-gaudia": {
+      "sourceId": "beata-caeli-gaudia",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          184
+        ],
+        "pages_imprimees": [
+          262
+        ],
+        "note": "Renvoi imprimé vers la mélodie du modèle iesu-corona-celsior."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "3ff598fa5fc25c9269562af3f678200fd1b0a9c4a4b8cb3c8322329055c5c4dc"
+    },
+    "sanctoral-beata-dei-genetrix": {
+      "sourceId": "beata-dei-genetrix",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          290
+        ],
+        "pages_imprimees": [
+          370
+        ],
+        "note": "Mélodie de l’hymne p. 369."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "6b43b34d123358fc72534d96f373741f9c08c03734345244867c1a9f92d3ea70"
+    },
+    "sanctoral-christe-cunctorum-sator-et-redemptor": {
+      "sourceId": "christe-cunctorum-sator-et-redemptor",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          190,
+          191
+        ],
+        "pages_imprimees": [
+          268,
+          269
+        ],
+        "note": "Renvoi imprimé vers la mélodie du modèle nobilem-christi-famulam."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "f6197d4dcc6329b074cab005e94b1396c23cf15218214b9b80469670ec533c59"
+    },
+    "sanctoral-dulci-depromat-carmine": {
+      "sourceId": "dulci-depromat-carmine",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          180
+        ],
+        "pages_imprimees": [
+          257
+        ],
+        "note": "Renvoi imprimé vers la mélodie du modèle iesu-corona-virginum."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "93369186ed4ae2dc5a21e86717a1b594dc8c1a6953decf4cc9740ceaf0fa1962"
+    },
+    "sanctoral-dum-sacerdotum-celebrant-fideles": {
+      "sourceId": "dum-sacerdotum-celebrant-fideles",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          172,
+          173
+        ],
+        "pages_imprimees": [
+          247,
+          248
+        ],
+        "note": "Renvoi explicite vers la mélodie précédente."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "aa6d78b2258817be7635df12f8bc4efd410826eae07b388a38a30d1a8ceff7e1"
+    },
+    "sanctoral-fortem-virili-pectore": {
+      "sourceId": "fortem-virili-pectore",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          190
+        ],
+        "pages_imprimees": [
+          268
+        ],
+        "note": "Renvoi imprimé vers la mélodie du modèle haec-femina-laudabilis."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "17d6bff4019f7187c76c7fe6e2aba5b0fb0a38929c4bcc77e5d1dae2e975d5d2"
+    },
+    "sanctoral-gaudentes-festum-colimus": {
+      "sourceId": "gaudentes-festum-colimus",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          180,
+          181
+        ],
+        "pages_imprimees": [
+          257,
+          258
+        ],
+        "note": "Renvoi imprimé vers la mélodie du modèle iesu-corona-virginum."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "a7265b7be1cb6bac83d04b5fcde10d0ed51737b5baf631046bcd4ac74ae65bf7"
+    },
+    "sanctoral-haec-est-dies-qua-candidae": {
+      "sourceId": "haec-est-dies-qua-candidae",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          314
+        ],
+        "pages_imprimees": [
+          396
+        ],
+        "note": "Mélodie de l’hymne p. 395."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "bdeee8d36593f3ce794579fd8c24fb5e1f90c27409967b1d627d6339b7732a71"
+    },
+    "sanctoral-hi-sacerdotes-domini-sacrati": {
+      "sourceId": "hi-sacerdotes-domini-sacrati",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          174,
+          175
+        ],
+        "pages_imprimees": [
+          249,
+          250
+        ],
+        "note": "Renvoi explicite vers la mélodie précédente."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "4e92318a348527e6189157977b3028d3bd152b00cc788c25af42e4c80c664c91"
+    },
+    "sanctoral-iesu-corona-virginum-laudes": {
+      "sourceId": "iesu-corona-virginum-laudes",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          182
+        ],
+        "pages_imprimees": [
+          259
+        ],
+        "note": "Renvoi imprimé vers la mélodie du modèle iesu-corona-virginum."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "4105f224d5ba510567edf78af2bfe60a46f5e6c9c67d7398ca2364420c3a480a"
+    },
+    "sanctoral-iesu-salvator-saeculi": {
+      "sourceId": "iesu-salvator-saeculi",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          321
+        ],
+        "pages_imprimees": [
+          403
+        ],
+        "note": "Mélodie de l’hymne p. 400."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "3539a635b61f127c97dc4b4c3139f897b0280ef0bec9ebc0ac08fbc521c29762"
+    },
+    "sanctoral-in-plausu-grati-carminis": {
+      "sourceId": "in-plausu-grati-carminis",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          333
+        ],
+        "pages_imprimees": [
+          415
+        ],
+        "note": "Mélodie de l’hymne O gloriósa Dómina, p. 225."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "6fdbcee56133dd27aaa495ddddc11a947763e53a3253bfa33c3acb3163deb0f9"
+    },
+    "sanctoral-laeti-colentes-famulum-lectures": {
+      "sourceId": "laeti-colentes-famulum-lectures",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          191,
+          193
+        ],
+        "pages_imprimees": [
+          269,
+          271
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "4189e7e7c4acb3412a1ce0d9b6e2e18cf2d601654070f27d8a2a85896de5cbab"
+    },
+    "sanctoral-maria-virgo-regia": {
+      "sourceId": "maria-virgo-regia",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          328
+        ],
+        "pages_imprimees": [
+          410
+        ],
+        "note": "Mélodie de l’hymne p. 225."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "8fb7778ad2e88b6f461a047b6b80e0b09d653e7f29314b6c46ac2b3e7a34176f"
+    },
+    "sanctoral-nobiles-christi-famulas": {
+      "sourceId": "nobiles-christi-famulas",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          189
+        ],
+        "pages_imprimees": [
+          267
+        ],
+        "note": "Renvoi imprimé vers la mélodie du modèle nobilem-christi-famulam."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "82fa826224b27a9fc266c8b041fe389826776720552b10f0d1944dc760a8febe"
+    },
+    "sanctoral-o-sempiternae-curiae-careme": {
+      "sourceId": "o-sempiternae-curiae-careme",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          157,
+          158
+        ],
+        "pages_imprimees": [
+          230,
+          231
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "9f1be4565089b5abf7e4380f65ee814116376977b7b761ec79b4a920819c4a59"
+    },
+    "sanctoral-o-virgo-mater-filia": {
+      "sourceId": "o-virgo-mater-filia",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          155,
+          156
+        ],
+        "pages_imprimees": [
+          227,
+          228
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "48b6df1e3d9ec771ad3c81764de08dd3d7bd9b97f96f9c184356c012e7ffbbf3"
+    },
+    "sanctoral-propre-01-25-doctor-egregie": {
+      "sourceId": "propre-01-25-doctor-egregie",
+      "strophesNotees": [
+        2
+      ],
+      "nonNotees": [
+        3
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF et photo fournis)",
+        "pages_pdf": [
+          326
+        ],
+        "pages_imprimees": [
+          408
+        ],
+        "note": "Photo complète p.408, collation avec PDF326 tronqué",
+        "photographiesFournies": true,
+        "referencePages": [
+          205
+        ],
+        "reference": "Renvoi imprimé explicite aux strophes 2, 3"
+      },
+      "editorialAdaptations": [
+        {
+          "numero": 2,
+          "preuve": {
+            "kind": "split-neume-hypermeter",
+            "sourceStrophe": 1,
+            "verse": 1,
+            "sourceGroup": "dfd",
+            "adaptedGroups": [
+              "d",
+              "fd"
+            ],
+            "sourceNoteCount": 82,
+            "adaptedNoteCount": 82,
+            "pitchSequenceIdentical": true,
+            "note": "Répartition éditoriale proposée pour l’hypermètre Doctor egrégie ; la source n’imprime que la première strophe."
+          }
+        }
+      ],
+      "sourceGabcSha256": "b5c24d6f8bcf65cf6b7d5aaf5bc0f668d7d5ac31475cb7f62a684dfd92dc01eb"
+    },
+    "sanctoral-propre-03-25-iam-caeca-vis-mortalium": {
+      "sourceId": "propre-03-25-iam-caeca-vis-mortalium",
+      "strophesNotees": [
+        1,
+        4
+      ],
+      "nonNotees": [
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          221,
+          222
+        ]
+      },
+      "editorialAdaptations": [
+        {
+          "numero": 1,
+          "preuve": {
+            "kind": "split-neume-hypermeter",
+            "verse": 2,
+            "sourceGroup": "ig",
+            "adaptedGroups": [
+              "i",
+              "g"
+            ],
+            "sourcePitchCount": 43,
+            "adaptedNoteCount": 43,
+            "why": "La clivis ig est distribuée sur ná puis nes d’inánes, avec le sommet i sur la syllabe accentuée. Le début vé conserve son neume initial, nǽ-ni-as conserve les trois syllabes et la finale; ne pas imposer de synizèse non indiquée.",
+            "sourceModel": "propre-03-25-agnoscat-omne-sculum"
+          }
+        },
+        {
+          "numero": 4,
+          "preuve": {
+            "kind": "split-neume-hypermeter",
+            "verse": 4,
+            "sourceGroup": "hg",
+            "adaptedGroups": [
+              "h",
+              "g"
+            ],
+            "sourcePitchCount": 43,
+            "adaptedNoteCount": 43,
+            "why": "La clivis hg est distribuée sur tá/ret de portáret (sommet h sur l’accent, résolution g sur ret), tandis que Patri conserve le pes fg initial et la finale g pointée. Le texte hominémque garde ses quatre syllabes.",
+            "sourceModel": "propre-03-25-agnoscat-omne-sculum"
+          }
+        }
+      ],
+      "sourceGabcSha256": "db069f3893c84ed6aa42940545d203b0aede2fc05a6ddf159ba4b95f13fde9fb"
+    },
+    "sanctoral-propre-06-24-o-nimis-felix-meritique-celsi": {
+      "sourceId": "propre-06-24-o-nimis-felix-meritique-celsi",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          245
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "bd7bb4a4594b8e413b1656adaf940f0d5204f5994b622b27f7fd019578703f51"
+    },
+    "sanctoral-propre-07-22-aurora-surgit-lucida": {
+      "sourceId": "propre-07-22-aurora-surgit-lucida",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          255,
+          256
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "161990e317ca60a88629593bfc25a5d87e1f8fc48571380abe16ec6189092f73"
+    },
+    "sanctoral-propre-07-29-te-gratulantes-pangimus": {
+      "sourceId": "propre-07-29-te-gratulantes-pangimus",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          263,
+          264
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "6d660737c6ca9354c97f8948738e1c18face1b7e82815272aa137919b927b93d"
+    },
+    "sanctoral-quae-caritatis-fulgidum": {
+      "sourceId": "quae-caritatis-fulgidum",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          156
+        ],
+        "pages_imprimees": [
+          228
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "689d4eaa52ac30b3edc98264f2a986c2fb236dd57efdcbcd21f0c7890ea06ee5"
+    },
+    "sanctoral-qui-lacrimatus-lazarum-defunte-none": {
+      "sourceId": "qui-lacrimatus-lazarum-defunte-none",
+      "strophesNotees": [
+        3
+      ],
+      "nonNotees": [
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          197,
+          198
+        ],
+        "pages_imprimees": [
+          275,
+          276
+        ],
+        "variant": "Texte et traduction alternatifs imprimés, p. 276",
+        "hourStrophes": [
+          3,
+          4,
+          5
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "cc8435948a4d75753704141580c9a16531f4f358947b7f935b8fa3faad2efab5"
+    },
+    "sanctoral-qui-lacrimatus-lazarum-defunte-sexte": {
+      "sourceId": "qui-lacrimatus-lazarum-defunte-sexte",
+      "strophesNotees": [
+        2
+      ],
+      "nonNotees": [
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          197,
+          198
+        ],
+        "pages_imprimees": [
+          275,
+          276
+        ],
+        "variant": "Texte et traduction alternatifs imprimés, p. 276",
+        "hourStrophes": [
+          2,
+          4,
+          5
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "96d19757ca12a81338ce3e16a21c9f6094cf58959f0669383ac829633f48d64d"
+    },
+    "sanctoral-qui-lacrimatus-lazarum-defunts-none": {
+      "sourceId": "qui-lacrimatus-lazarum-defunts-none",
+      "strophesNotees": [
+        3
+      ],
+      "nonNotees": [
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          197,
+          198
+        ],
+        "pages_imprimees": [
+          275,
+          276
+        ],
+        "variant": "Texte et traduction alternatifs imprimés, p. 276",
+        "hourStrophes": [
+          3,
+          4,
+          5
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "cc8435948a4d75753704141580c9a16531f4f358947b7f935b8fa3faad2efab5"
+    },
+    "sanctoral-qui-lacrimatus-lazarum-defunts-sexte": {
+      "sourceId": "qui-lacrimatus-lazarum-defunts-sexte",
+      "strophesNotees": [
+        2
+      ],
+      "nonNotees": [
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          197,
+          198
+        ],
+        "pages_imprimees": [
+          275,
+          276
+        ],
+        "variant": "Texte et traduction alternatifs imprimés, p. 276",
+        "hourStrophes": [
+          2,
+          4,
+          5
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "96d19757ca12a81338ce3e16a21c9f6094cf58959f0669383ac829633f48d64d"
+    },
+    "sanctoral-qui-lacrimatus-lazarum-none": {
+      "sourceId": "qui-lacrimatus-lazarum-none",
+      "strophesNotees": [
+        3
+      ],
+      "nonNotees": [
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          197,
+          198
+        ],
+        "pages_imprimees": [
+          275,
+          276
+        ],
+        "hourStrophes": [
+          3,
+          4,
+          5
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "cc8435948a4d75753704141580c9a16531f4f358947b7f935b8fa3faad2efab5"
+    },
+    "sanctoral-qui-lacrimatus-lazarum-sexte": {
+      "sourceId": "qui-lacrimatus-lazarum-sexte",
+      "strophesNotees": [
+        2
+      ],
+      "nonNotees": [
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          197,
+          198
+        ],
+        "pages_imprimees": [
+          275,
+          276
+        ],
+        "hourStrophes": [
+          2,
+          4,
+          5
+        ]
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "96d19757ca12a81338ce3e16a21c9f6094cf58959f0669383ac829633f48d64d"
+    },
+    "sanctoral-sacrata-nobis-gaudia": {
+      "sourceId": "sacrata-nobis-gaudia",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          177
+        ],
+        "pages_imprimees": [
+          252
+        ],
+        "note": "Renvoi explicite vers la mélodie précédente."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "41f206195f8ef84774de0483be8bb5d405567fa1bbd1465654932f36e25088d9"
+    },
+    "sanctoral-te-gestientem-gaudiis": {
+      "sourceId": "te-gestientem-gaudiis",
+      "strophesNotees": [
+        1
+      ],
+      "nonNotees": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "titre": "Hymnaire Solesmes (PDF fourni)",
+        "pages_pdf": [
+          312
+        ],
+        "pages_imprimees": [
+          394
+        ],
+        "note": "Mélodie de l’hymne p. 225."
+      },
+      "editorialAdaptations": [],
+      "sourceGabcSha256": "36b06252095b744372765b577bc82457d3418001f7a455c375b82f047f450686"
+    }
+  },
+  "excluded": {
+    "hae-feminae-laudabiles": "translation not an official supplied text; editorial review pending"
+  },
+  "aliases": [
+    {
+      "occurrenceId": "hs-sanctoral-alias-vexilla-regis-prodeunt-semaine-sainte-09-14-croix-glorieuse",
+      "target": "vexilla-regis-prodeunt-semaine-sainte",
+      "proof": [
+        {
+          "source": [
+            294
+          ],
+          "printedReference": 51,
+          "target": "vexilla-regis-prodeunt-semaine-sainte",
+          "explicit": true
+        }
+      ]
+    }
+  ],
+  "suppliedRenvois": [
+    {
+      "scoreId": "angularis-fundamentum-sur-urbs-ierusalem-beata",
+      "modelId": "urbs-ierusalem-beata",
+      "evidence": "Mélodie de l’hymne Urbs Ierúsalem ci-dessus, p. 217.; Renvoi explicite au modèle Urbs Ierúsalem ; répartition syllabique et élisions à vérifier."
+    },
+    {
+      "scoreId": "beata-caeli-gaudia",
+      "modelId": "iesu-corona-celsior",
+      "evidence": "Renvoi imprimé vers la mélodie du modèle iesu-corona-celsior.; Renvoi imprimé ; premier vers confirmé visuellement sur p184 ; syllabification à vérifier."
+    },
+    {
+      "scoreId": "beata-dei-genetrix",
+      "modelId": "o-sancta-mundi-domina",
+      "evidence": "Mélodie de l’hymne p. 369.; Renvoi explicite vers la mélodie p. 369 du scan, sans notation propre."
+    },
+    {
+      "scoreId": "christe-cunctorum-sator-et-redemptor",
+      "modelId": "nobilem-christi-famulam",
+      "evidence": "Renvoi imprimé vers la mélodie du modèle nobilem-christi-famulam.; Renvoi imprimé ; vérifier la syllabification."
+    },
+    {
+      "scoreId": "dulci-depromat-carmine",
+      "modelId": "iesu-corona-virginum",
+      "evidence": "Renvoi imprimé vers la mélodie du modèle iesu-corona-virginum.; Renvoi imprimé ; vérifier la syllabification."
+    },
+    {
+      "scoreId": "dum-sacerdotum-celebrant-fideles",
+      "modelId": "christe-pastorum-caput-atque-princeps-pretre",
+      "evidence": "Renvoi explicite vers la mélodie précédente.; Renvoi explicite au modèle fourni ; élisions et syllabification à vérifier."
+    },
+    {
+      "scoreId": "fortem-virili-pectore",
+      "modelId": "haec-femina-laudabilis",
+      "evidence": "Renvoi imprimé vers la mélodie du modèle haec-femina-laudabilis.; Renvoi imprimé ; vérifier la syllabification."
+    },
+    {
+      "scoreId": "gaudentes-festum-colimus",
+      "modelId": "iesu-corona-virginum",
+      "evidence": "Renvoi imprimé vers la mélodie du modèle iesu-corona-virginum.; Renvoi imprimé ; vérifier la syllabification."
+    },
+    {
+      "scoreId": "haec-est-dies-qua-candidae",
+      "modelId": "regis-superni-nuntia",
+      "evidence": "Mélodie de l’hymne p. 395.; Renvoi explicite vers la mélodie p. 395 du scan, sans notation propre."
+    },
+    {
+      "scoreId": "hi-sacerdotes-domini-sacrati",
+      "modelId": "inclitus-rector-pater-atque-prudens-pretre",
+      "evidence": "Renvoi explicite vers la mélodie précédente.; Renvoi explicite au modèle fourni ; élisions et syllabification à vérifier."
+    },
+    {
+      "scoreId": "iesu-corona-virginum-laudes",
+      "modelId": "iesu-corona-virginum",
+      "evidence": "Renvoi imprimé vers la mélodie du modèle iesu-corona-virginum.; Renvoi imprimé ; vérifier la syllabification."
+    },
+    {
+      "scoreId": "iesu-salvator-saeculi",
+      "modelId": "christe-redemptor-omnium-toussaint",
+      "evidence": "Mélodie de l’hymne p. 400.; Renvoi explicite vers la mélodie p. 400 du scan, sans notation propre."
+    },
+    {
+      "scoreId": "in-plausu-grati-carminis",
+      "modelId": "o-gloriosa-domina",
+      "evidence": "Mélodie de l’hymne O gloriósa Dómina, p. 225.; Renvoi explicite vers O gloriósa Dómina p. 225 du scan, sans notation propre."
+    },
+    {
+      "scoreId": "laeti-colentes-famulum-lectures",
+      "modelId": "laeti-colentes-famulum",
+      "evidence": "Renvoi imprimé ; vérifier la syllabification."
+    },
+    {
+      "scoreId": "maria-virgo-regia",
+      "modelId": "o-gloriosa-domina",
+      "evidence": "Mélodie de l’hymne p. 225.; Renvoi explicite vers la mélodie p. 225 du scan, sans notation propre."
+    },
+    {
+      "scoreId": "nobiles-christi-famulas",
+      "modelId": "nobilem-christi-famulam",
+      "evidence": "Renvoi imprimé vers la mélodie du modèle nobilem-christi-famulam.; Renvoi imprimé ; vérifier la syllabification."
+    },
+    {
+      "scoreId": "o-sempiternae-curiae-careme",
+      "modelId": "o-sempiternae-curiae",
+      "evidence": "Renvoi imprimé ; vérifier la syllabification."
+    },
+    {
+      "scoreId": "o-virgo-mater-filia",
+      "modelId": "quem-terra-pontus-aethera",
+      "evidence": "Renvoi imprimé ; vérifier la syllabification."
+    },
+    {
+      "scoreId": "propre-01-25-doctor-egregie",
+      "modelId": "iam-bone-pastor",
+      "evidence": "Photo complète p.408, collation avec PDF326 tronqué; Renvoi imprimé explicite aux strophes 2, 3; Collation visuelle de la photo utilisateur complète p.408 et scan incomplet PDF326 ; clef C4, 48 groupes syllabiques, note à note. Strophe 2 : répartition éditoriale d'un neume sur deux syllabes, hauteurs inchangées."
+    },
+    {
+      "scoreId": "propre-03-25-iam-caeca-vis-mortalium",
+      "modelId": "propre-03-25-agnoscat-omne-sculum",
+      "evidence": "Renvoi explicite imprimé PDF 221 : Mélodie de l’hymne des premières Vêpres, ci-dessus. Convention GABC d=ligne inférieure confirmée par contrôle Exsurge/OMR; conversion mécanique de la base locale (c) vers d, clefs et rythmes conservés."
+    },
+    {
+      "scoreId": "propre-06-24-o-nimis-felix-meritique-celsi",
+      "modelId": "propre-06-24-antra-deserti-teneris-sub-annis",
+      "evidence": "Renvoi explicite imprimé PDF 245 : mélodie de l’hymne ci-dessus, Antra desérti. Convention GABC d=ligne inférieure confirmée par contrôle Exsurge/OMR; conversion mécanique de la base locale (c) vers d, clefs et rythmes conservés."
+    },
+    {
+      "scoreId": "propre-07-22-aurora-surgit-lucida",
+      "modelId": "aurora-lucis-rutilat",
+      "evidence": "Renvoi explicite imprimé PDF255 : mélodie de l’hymne Auróra lucis rútilat, p.67. Convention GABC d=ligne inférieure confirmée par contrôle Exsurge/OMR; conversion mécanique de la base locale (c) vers d, clefs et rythmes conservés."
+    },
+    {
+      "scoreId": "propre-07-29-te-gratulantes-pangimus",
+      "modelId": "iesu-corona-virginum",
+      "evidence": "Renvoi explicite imprimé PDF263 : Mélodie de l’hymne Iesu, coróna vírginum, p.259. Convention GABC d=ligne inférieure confirmée par contrôle Exsurge/OMR; conversion mécanique de la base locale (c) vers d, clefs et rythmes conservés."
+    },
+    {
+      "scoreId": "quae-caritatis-fulgidum",
+      "modelId": "o-gloriosa-domina",
+      "evidence": "Renvoi imprimé ; vérifier la syllabification."
+    },
+    {
+      "scoreId": "qui-lacrimatus-lazarum-defunte-none",
+      "modelId": "qui-lacrimatus-lazarum-defunte-tierce",
+      "evidence": "Renvoi explicitement imprimé des strophes de Tierce, Sexte et None (listes de strophes attestées, mêmes pages du scan)"
+    },
+    {
+      "scoreId": "qui-lacrimatus-lazarum-defunte-sexte",
+      "modelId": "qui-lacrimatus-lazarum-defunte-tierce",
+      "evidence": "Renvoi explicitement imprimé des strophes de Tierce, Sexte et None (listes de strophes attestées, mêmes pages du scan)"
+    },
+    {
+      "scoreId": "qui-lacrimatus-lazarum-defunts-none",
+      "modelId": "qui-lacrimatus-lazarum-defunts-tierce",
+      "evidence": "Renvoi explicitement imprimé des strophes de Tierce, Sexte et None (listes de strophes attestées, mêmes pages du scan)"
+    },
+    {
+      "scoreId": "qui-lacrimatus-lazarum-defunts-sexte",
+      "modelId": "qui-lacrimatus-lazarum-defunts-tierce",
+      "evidence": "Renvoi explicitement imprimé des strophes de Tierce, Sexte et None (listes de strophes attestées, mêmes pages du scan)"
+    },
+    {
+      "scoreId": "qui-lacrimatus-lazarum-none",
+      "modelId": "qui-lacrimatus-lazarum-tierce",
+      "evidence": "Renvoi explicitement imprimé des strophes de Tierce, Sexte et None (listes de strophes attestées, mêmes pages du scan)"
+    },
+    {
+      "scoreId": "qui-lacrimatus-lazarum-sexte",
+      "modelId": "qui-lacrimatus-lazarum-tierce",
+      "evidence": "Renvoi explicitement imprimé des strophes de Tierce, Sexte et None (listes de strophes attestées, mêmes pages du scan)"
+    },
+    {
+      "scoreId": "sacrata-nobis-gaudia",
+      "modelId": "vir-celse-forma-fulgida-virtutis-pretre",
+      "evidence": "Renvoi explicite vers la mélodie précédente.; Renvoi explicite au modèle fourni ; élisions et syllabification à vérifier."
+    },
+    {
+      "scoreId": "te-gestientem-gaudiis",
+      "modelId": "o-gloriosa-domina",
+      "evidence": "Mélodie de l’hymne p. 225.; Renvoi explicite vers la mélodie p. 225 du scan, sans notation propre."
+    }
+  ]
+}

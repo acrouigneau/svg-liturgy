@@ -1,0 +1,289 @@
+{
+  "checkedStrophes": 212,
+  "checkedNotes": 10065,
+  "documentedClefDifferences": [
+    {
+      "id": "sanctoral-christe-cunctorum-sator-et-redemptor",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 39
+    },
+    {
+      "id": "sanctoral-eia-mater-fons-amoris-hii",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-eia-mater-fons-amoris-hii",
+      "stropheFile": "2.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-eia-mater-fons-amoris-hii",
+      "stropheFile": "3.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-eia-mater-fons-amoris-hii",
+      "stropheFile": "4.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-eia-mater-fons-amoris-hii",
+      "stropheFile": "5.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-eia-mater-fons-amoris-hii",
+      "stropheFile": "6.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-eia-mater-fons-amoris-hii",
+      "stropheFile": "7.gabc",
+      "clef": "f3",
+      "count": 5
+    },
+    {
+      "id": "sanctoral-fortem-virili-pectore",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 38
+    },
+    {
+      "id": "sanctoral-haec-femina-laudabilis",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 38
+    },
+    {
+      "id": "sanctoral-immensae-rex-potentiae",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 48
+    },
+    {
+      "id": "sanctoral-immensae-rex-potentiae-defunte",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 48
+    },
+    {
+      "id": "sanctoral-immensae-rex-potentiae-defunts",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 48
+    },
+    {
+      "id": "sanctoral-inclitos-christi-famulos-canamus",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 55
+    },
+    {
+      "id": "sanctoral-nobilem-christi-famulam",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 39
+    },
+    {
+      "id": "sanctoral-nobiles-christi-famulas",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 39
+    },
+    {
+      "id": "sanctoral-o-quam-glorifica-luce-coruscas",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 63
+    },
+    {
+      "id": "sanctoral-plausibus-luca-canimus-triumphum",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 55
+    },
+    {
+      "id": "sanctoral-propre-06-24-ut-queant-laxis",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 49
+    },
+    {
+      "id": "sanctoral-propre-07-11-inter-aeternas-superum-coronas",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 55
+    },
+    {
+      "id": "sanctoral-propre-07-22-magdalae-sidus-mulier-beata",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 39
+    },
+    {
+      "id": "sanctoral-propre-07-29-quas-tibi-laudes",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 39
+    },
+    {
+      "id": "sanctoral-qui-vivis-ante-saecula",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 48
+    },
+    {
+      "id": "sanctoral-qui-vivis-ante-saecula-defunte",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 48
+    },
+    {
+      "id": "sanctoral-qui-vivis-ante-saecula-defunts",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 48
+    },
+    {
+      "id": "sanctoral-salve-mater-misericordiae-presentation",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 63
+    },
+    {
+      "id": "sanctoral-spes-christe-nostrae-veniae",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 48
+    },
+    {
+      "id": "sanctoral-spes-christe-nostrae-veniae-defunte",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 48
+    },
+    {
+      "id": "sanctoral-spes-christe-nostrae-veniae-defunts",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 48
+    },
+    {
+      "id": "sanctoral-stabat-mater-dolorosa-hii",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-stabat-mater-dolorosa-hii",
+      "stropheFile": "2.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-stabat-mater-dolorosa-hii",
+      "stropheFile": "3.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-stabat-mater-dolorosa-hii",
+      "stropheFile": "4.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-stabat-mater-dolorosa-hii",
+      "stropheFile": "5.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-stabat-mater-dolorosa-hii",
+      "stropheFile": "6.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-stabat-mater-dolorosa-hii",
+      "stropheFile": "7.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-stabat-mater-dolorosa-hii",
+      "stropheFile": "8.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-stabat-mater-dolorosa-hii",
+      "stropheFile": "9.gabc",
+      "clef": "f3",
+      "count": 5
+    },
+    {
+      "id": "sanctoral-tibi-christe-splendor-patris",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 60
+    },
+    {
+      "id": "sanctoral-tibi-christe-splendor-patris",
+      "stropheFile": "2.gabc",
+      "clef": "f3",
+      "count": 60
+    },
+    {
+      "id": "sanctoral-virgo-virginum-praeclara-hii",
+      "stropheFile": "1.gabc",
+      "clef": "f3",
+      "count": 26
+    },
+    {
+      "id": "sanctoral-virgo-virginum-praeclara-hii",
+      "stropheFile": "2.gabc",
+      "clef": "f3",
+      "count": 26
+    },
+    {
+      "id": "sanctoral-virgo-virginum-praeclara-hii",
+      "stropheFile": "3.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-virgo-virginum-praeclara-hii",
+      "stropheFile": "4.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-virgo-virginum-praeclara-hii",
+      "stropheFile": "5.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-virgo-virginum-praeclara-hii",
+      "stropheFile": "6.gabc",
+      "clef": "f3",
+      "count": 25
+    },
+    {
+      "id": "sanctoral-virgo-virginum-praeclara-hii",
+      "stropheFile": "7.gabc",
+      "clef": "f3",
+      "count": 5
+    }
+  ],
+  "errors": []
+}

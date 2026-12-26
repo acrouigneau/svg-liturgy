@@ -1,0 +1,132 @@
+{
+  "sanctoral-eia-mater-fons-amoris-hii": {
+    "clef": "f3",
+    "changedNotes": 25,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-haec-femina-laudabilis": {
+    "clef": "f3",
+    "changedNotes": 38,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-immensae-rex-potentiae": {
+    "clef": "f3",
+    "changedNotes": 48,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-immensae-rex-potentiae-defunte": {
+    "clef": "f3",
+    "changedNotes": 48,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-immensae-rex-potentiae-defunts": {
+    "clef": "f3",
+    "changedNotes": 48,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-inclitos-christi-famulos-canamus": {
+    "clef": "f3",
+    "changedNotes": 55,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-nobilem-christi-famulam": {
+    "clef": "f3",
+    "changedNotes": 39,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-o-quam-glorifica-luce-coruscas": {
+    "clef": "f3",
+    "changedNotes": 63,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-plausibus-luca-canimus-triumphum": {
+    "clef": "f3",
+    "changedNotes": 55,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-propre-06-24-ut-queant-laxis": {
+    "clef": "f3",
+    "changedNotes": 49,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-propre-07-11-inter-aeternas-superum-coronas": {
+    "clef": "f3",
+    "changedNotes": 55,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-propre-07-22-magdalae-sidus-mulier-beata": {
+    "clef": "f3",
+    "changedNotes": 39,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-propre-07-29-quas-tibi-laudes": {
+    "clef": "f3",
+    "changedNotes": 39,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-qui-vivis-ante-saecula": {
+    "clef": "f3",
+    "changedNotes": 48,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-qui-vivis-ante-saecula-defunte": {
+    "clef": "f3",
+    "changedNotes": 48,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-qui-vivis-ante-saecula-defunts": {
+    "clef": "f3",
+    "changedNotes": 48,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-salve-mater-misericordiae-presentation": {
+    "clef": "f3",
+    "changedNotes": 63,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-spes-christe-nostrae-veniae": {
+    "clef": "f3",
+    "changedNotes": 48,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-spes-christe-nostrae-veniae-defunte": {
+    "clef": "f3",
+    "changedNotes": 48,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-spes-christe-nostrae-veniae-defunts": {
+    "clef": "f3",
+    "changedNotes": 48,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-stabat-mater-dolorosa-hii": {
+    "clef": "f3",
+    "changedNotes": 25,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-tibi-christe-splendor-patris": {
+    "clef": "f3",
+    "changedNotes": 60,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-virgo-virginum-praeclara-hii": {
+    "clef": "f3",
+    "changedNotes": 26,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-christe-cunctorum-sator-et-redemptor": {
+    "clef": "f3",
+    "changedNotes": 39,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-fortem-virili-pectore": {
+    "clef": "f3",
+    "changedNotes": 38,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  },
+  "sanctoral-nobiles-christi-famulas": {
+    "clef": "f3",
+    "changedNotes": 39,
+    "reason": "Explicit f3 clef: align absolute octave of practice player with existing Cantilo; intervals unchanged"
+  }
+}
